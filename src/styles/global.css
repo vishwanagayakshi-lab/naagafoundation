@@ -1,0 +1,132 @@
+/* Global Styles — Naaga Foundation */
+
+@import "tailwindcss";
+
+@theme {
+  --font-cinzel: "Cinzel", serif;
+  --font-jost: "Jost", sans-serif;
+}
+
+:root {
+  /* Primary surface — obsidian jungle depths, not temple cream/red, not corporate blue */
+  --bg-base: #0a0f0c;
+  --bg-alt: #0f1612;
+  --bg-elevated: #141f19;
+  --bg-panel: #182821;
+
+  --text-light: #eef5f0;
+  --text-muted: #a9bdb0;
+  --text-faint: #6f8579;
+
+  /* Serpent jade — the foundation's core identity color */
+  --jade: #1f6f54;
+  --jade-light: #3fae84;
+  --jade-dark: #0f3d2d;
+  --jade-glow: #7af0bf;
+
+  /* Antique bronze/gold — ritual metal, lamp-light, sacred ornament */
+  --bronze: #b4823e;
+  --bronze-light: #e2b566;
+  --bronze-dark: #7c5a28;
+
+  /* Mystic accent — used sparingly for cosmic/divination touches */
+  --amethyst: #8065a8;
+  --amethyst-glow: #b9a0e0;
+
+  --border-heavy: #3fae84;
+  --border-light: #243b31;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Jost', 'Inter', sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-light);
+  line-height: 1.7;
+  overflow-x: hidden;
+  display: block !important;
+  min-height: 0 !important;
+  align-items: normal !important;
+  justify-content: normal !important;
+  padding: 0 !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.02em;
+  color: var(--text-light);
+}
+
+a {
+  color: inherit;
+}
+
+/* Shared button base */
+.btn {
+  display: inline-block;
+  padding: 1rem 2.6rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-primary-gold {
+  background: linear-gradient(135deg, var(--bronze-light), var(--bronze));
+  color: var(--bg-base);
+  border-color: var(--bronze-light);
+}
+
+.btn-primary-gold:hover {
+  background: linear-gradient(135deg, var(--bronze), var(--bronze-dark));
+  box-shadow: 0 0 24px rgba(180, 130, 62, 0.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--jade-glow);
+  border-color: var(--jade);
+}
+
+.btn-outline:hover {
+  background: rgba(63, 174, 132, 0.1);
+  border-color: var(--jade-light);
+}
+
+/* Section rhythm */
+.section {
+  padding: 6rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-alt {
+  background: var(--bg-alt);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze-light);
+  margin-bottom: 1rem;
+}
+
+/* Subtle glowing scale/serpent-skin texture for section backgrounds */
+.texture-scales {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(63, 174, 132, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(180, 130, 62, 0.05) 0%, transparent 45%);
+}

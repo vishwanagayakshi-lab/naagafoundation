@@ -1,0 +1,39 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Naaga Foundation — coiled serpent emblem">
+  <defs>
+    <radialGradient id="auraGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3fae84" stop-opacity="0.22" />
+      <stop offset="70%" stop-color="#3fae84" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#3fae84" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bronzeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2b566" />
+      <stop offset="55%" stop-color="#b4823e" />
+      <stop offset="100%" stop-color="#7c5a28" />
+    </linearGradient>
+  </defs>
+
+  <circle cx="128" cy="128" r="120" fill="url(#auraGlow)" />
+
+  <!-- serpent body: ouroboros ring with a gap at the crown -->
+  <path d="M 111.0 47.8 A 82 82 0 1 1 52.0 97.3"
+        fill="none" stroke="url(#bronzeGrad)" stroke-width="7"
+        stroke-linecap="round" />
+
+  <!-- scale ticks along the belly -->
+  <g stroke="url(#bronzeGrad)" stroke-width="2.4" stroke-linecap="round" opacity="0.85">
+    <line x1="203.0" y1="128.0" x2="217.0" y2="128.0" />
+    <line x1="185.5" y1="176.2" x2="196.2" y2="185.2" />
+    <line x1="141.0" y1="201.9" x2="143.5" y2="215.6" />
+    <line x1="90.5"  y1="193.0" x2="83.5"  y2="205.1" />
+  </g>
+
+  <!-- tapering tail -->
+  <polygon points="55.3,98.6 48.6,95.9 60.2,76.9" fill="url(#bronzeGrad)" />
+
+  <!-- cobra hood at the head -->
+  <path d="M 103.9 14.5 L 122.0 49.5 Q 111.0 58.0 101.6 53.9 Z"
+        fill="url(#bronzeGrad)" />
+
+  <!-- third-eye / divination accent -->
+  <circle cx="114.1" cy="28.7" r="3.4" fill="#7af0bf" />
+</svg>

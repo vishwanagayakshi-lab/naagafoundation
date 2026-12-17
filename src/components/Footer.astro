@@ -1,0 +1,116 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tFooter } from '../i18n/componentMessages';
+
+const currentYear = new Date().getFullYear();
+const locale = Astro.currentLocale ?? 'en';
+const t = tFooter(locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
+---
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-about">
+      <a href={href('')} class="footer-logo">
+        <img src="/logo.svg" alt="" width="40" height="40" />
+        <span>NAAGA FOUNDATION</span>
+      </a>
+      <p>{t.tagline}</p>
+    </div>
+    <div class="footer-section">
+      <h4>Explore</h4>
+      <ul class="footer-links">
+        <li><a href={href('athmeeya-darsanam')}>{t.quickLinks.darsanam}</a></li>
+        <li><a href={href('naga-sarpa')}>{t.quickLinks.nagaSarpa}</a></li>
+        <li><a href={href('satsang')}>{t.quickLinks.satsang}</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Foundation</h4>
+      <ul class="footer-links">
+        <li><a href={href('about')}>{t.quickLinks.about}</a></li>
+        <li><a href={href('team')}>{t.quickLinks.team}</a></li>
+        <li><a href={href('contact')}>{t.quickLinks.contact}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; {currentYear} Naaga Foundation. {t.rights}</p>
+  </div>
+</footer>
+
+<style>
+footer {
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  padding: 4rem 2rem 2rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: var(--bronze-light);
+  margin-bottom: 1.2rem;
+}
+
+.footer-about p {
+  line-height: 1.8;
+  max-width: 34ch;
+}
+
+.footer-section h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bronze-light);
+  margin-bottom: 1.5rem;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--jade-glow);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border-light);
+  padding-top: 2rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

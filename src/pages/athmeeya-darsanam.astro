@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Athmeeya Darsanam by Ambotti Thampuran"
+  description="An individual spiritual consultation in which a devotee presents one important question concerning their life."
+>
+  <section class="page-hero">
+    <span class="eyebrow">The Consultation</span>
+    <h1>Athmeeya Darsanam</h1>
+    <p class="by-line">by Ambotti Thampuran</p>
+  </section>
+
+  <section class="section copy">
+    <p>
+      An individual spiritual consultation in which a devotee presents one important
+      question concerning their life. Through traditional methods of divination and
+      divine insight, Ambotti Thampuran offers predictions, interpretations and
+      guidance towards resolving the concern.
+    </p>
+    <p>
+      This is distinct from an ordinary Muttirakkal — Athmeeya Darsanam is built around
+      a single, focused question, and its uniqueness lies in this: you leave not merely
+      knowing what may happen, but with clarity about what to do next.
+    </p>
+    <p class="placeholder-note">
+      Booking flow coming in the next build phase — once the devotee/consultation
+      backend is wired up (Phase 2).
+    </p>
+  </section>
+</Layout>
+
+<style>
+.page-hero {
+  text-align: center;
+  padding: 10rem 1.5rem 3rem;
+}
+
+.page-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.6rem 0;
+}
+
+.by-line {
+  font-family: 'Cinzel', serif;
+  color: var(--bronze-light);
+  letter-spacing: 0.08em;
+}
+
+.copy {
+  max-width: 680px;
+  text-align: center;
+}
+
+.copy p {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.placeholder-note {
+  font-size: 0.85rem;
+  color: var(--text-faint);
+  font-style: italic;
+}
+</style>

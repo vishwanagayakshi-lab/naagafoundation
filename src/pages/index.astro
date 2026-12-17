@@ -1,0 +1,270 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Naaga Foundation — Reviving the Forgotten Wisdom of the Serpent"
+  description="A one-stop sanctuary for Naga and Sarpa traditions — homams, rituals, the private Athmeeya Darsanam consultation with Ambotti Thampuran, and Satsang gatherings."
+>
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <span class="eyebrow">Naaga Foundation</span>
+      <h1>Reviving the Forgotten<br />Wisdom of the Serpent</h1>
+      <p class="hero-tagline">
+        A one-stop sanctuary for Naga and Sarpa traditions — ancient homams and rituals,
+        private spiritual consultation, and the living fellowship of Satsang.
+      </p>
+      <div class="hero-ctas">
+        <a href="/athmeeya-darsanam" class="btn btn-primary-gold">Book Athmeeya Darsanam</a>
+        <a href="/naga-sarpa" class="btn btn-outline">Explore Naga &amp; Sarpa Vidya</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section mission texture-scales">
+    <span class="eyebrow">Our Purpose</span>
+    <h2>A Single Refuge for Every Naga &amp; Sarpa Need</h2>
+    <p class="mission-text">
+      Naaga Foundation exists to gather what has scattered and forgotten — the homams,
+      the rituals, the oral knowledge of Naga and Sarpa traditions — into one living
+      source. We serve the devotee who seeks a specific rite, the seeker who carries one
+      unresolved question, and the community that wishes to simply sit together in
+      remembrance of the sacred.
+    </p>
+  </section>
+
+  <section class="section-alt">
+    <div class="section pillars">
+      <div class="pillar-card">
+        <div class="pillar-icon" aria-hidden="true">&#9901;</div>
+        <h3>Athmeeya Darsanam</h3>
+        <p>
+          A private, one-question consultation with Ambotti Thampuran — traditional
+          divination and divine insight offered not just as prediction, but as clarity
+          on what to do next.
+        </p>
+        <a href="/athmeeya-darsanam" class="pillar-link">Begin your consultation &rarr;</a>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon" aria-hidden="true">&#937;</div>
+        <h3>Naga &amp; Sarpa Vidya</h3>
+        <p>
+          Homams, poojas, and rituals drawn from Naga and Sarpa tradition — knowledge
+          preserved and offered as it was always meant to be practiced.
+        </p>
+        <a href="/naga-sarpa" class="pillar-link">Explore the knowledge hub &rarr;</a>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon" aria-hidden="true">&#10022;</div>
+        <h3>Satsang</h3>
+        <p>
+          Gatherings in the company of the truth — shared reflection, remembrance, and
+          the quiet companionship of a community walking the same path.
+        </p>
+        <a href="/satsang" class="pillar-link">Join a Satsang &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section darsanam-highlight">
+    <div class="darsanam-copy">
+      <span class="eyebrow">The Consultation</span>
+      <h2>Athmeeya Darsanam</h2>
+      <p class="by-line">by Ambotti Thampuran</p>
+      <p>
+        An individual spiritual consultation in which a devotee presents one important
+        question concerning their life. Through traditional methods of divination and
+        divine insight, Ambotti Thampuran offers predictions, interpretations and
+        guidance towards resolving the concern.
+      </p>
+      <p class="emphasis">
+        You leave not merely knowing what may happen, but with clarity about what to do
+        next.
+      </p>
+      <a href="/athmeeya-darsanam" class="btn btn-primary-gold">Learn More &amp; Book</a>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section team-teaser">
+      <span class="eyebrow">Who We Are</span>
+      <h2>Guided by Those Who Carry the Tradition</h2>
+      <p>Meet the founder and the people who carry Naaga Foundation's work forward.</p>
+      <a href="/team" class="btn btn-outline">Meet Our Team</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 1.5rem 4rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, #122019 0%, var(--bg-base) 70%);
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(63, 174, 132, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(180, 130, 62, 0.1) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 800px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.25;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, var(--text-light), var(--bronze-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-tagline {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 56ch;
+  margin: 0 auto 2.5rem;
+  line-height: 1.8;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.mission {
+  text-align: center;
+}
+
+.mission h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 1.8rem;
+}
+
+.mission-text {
+  max-width: 68ch;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.pillar-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 2.5rem 2rem;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.pillar-card:hover {
+  border-color: var(--jade);
+  transform: translateY(-4px);
+}
+
+.pillar-icon {
+  font-size: 1.8rem;
+  color: var(--bronze-light);
+  margin-bottom: 1rem;
+}
+
+.pillar-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.9rem;
+}
+
+.pillar-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.3rem;
+}
+
+.pillar-link {
+  color: var(--jade-glow);
+  text-decoration: none;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.pillar-link:hover {
+  text-decoration: underline;
+}
+
+.darsanam-highlight {
+  text-align: center;
+}
+
+.darsanam-copy {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.darsanam-copy h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  margin-bottom: 0.4rem;
+}
+
+.by-line {
+  font-family: 'Cinzel', serif;
+  color: var(--bronze-light);
+  letter-spacing: 0.08em;
+  margin-bottom: 1.8rem;
+  font-size: 0.95rem;
+}
+
+.darsanam-copy p {
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 1.3rem;
+}
+
+.darsanam-copy .emphasis {
+  color: var(--text-light);
+  font-style: italic;
+  font-size: 1.1rem;
+  margin-bottom: 2.2rem;
+}
+
+.team-teaser {
+  text-align: center;
+}
+
+.team-teaser h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 1rem;
+}
+
+.team-teaser p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 900px) {
+  .pillars {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

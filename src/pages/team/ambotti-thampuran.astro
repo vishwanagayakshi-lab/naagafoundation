@@ -1,0 +1,63 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Ambotti Thampuran — Founder" description="Founder, Naaga Foundation.">
+  <section class="profile-hero">
+    <div class="avatar" aria-hidden="true">&#9673;</div>
+    <h1>Ambotti Thampuran</h1>
+    <p class="role">Founder</p>
+  </section>
+
+  <section class="section copy">
+    <p class="placeholder-note">Bio to be added.</p>
+    <a href="/team" class="back-link">&larr; Back to Our Team</a>
+  </section>
+</Layout>
+
+<style>
+.profile-hero {
+  text-align: center;
+  padding: 10rem 1.5rem 2rem;
+}
+
+.avatar {
+  font-size: 3rem;
+  color: var(--bronze-light);
+  margin-bottom: 1rem;
+}
+
+.profile-hero h1 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  margin-bottom: 0.4rem;
+}
+
+.role {
+  font-family: 'Cinzel', serif;
+  color: var(--bronze-light);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+}
+
+.copy {
+  text-align: center;
+}
+
+.placeholder-note {
+  font-size: 0.9rem;
+  color: var(--text-faint);
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+
+.back-link {
+  color: var(--jade-glow);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+</style>

@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Naga & Sarpa Vidya"
+  description="Homams, poojas, and rituals drawn from Naga and Sarpa tradition."
+>
+  <section class="page-hero">
+    <span class="eyebrow">Knowledge Hub</span>
+    <h1>Naga &amp; Sarpa Vidya</h1>
+    <p class="subtitle">
+      A one-stop home for homams, rituals, and the forgotten knowledge of Naga and
+      Sarpa tradition.
+    </p>
+  </section>
+
+  <section class="section copy">
+    <p class="placeholder-note">
+      This page will list rituals/homams one at a time, as content is confirmed.
+    </p>
+  </section>
+</Layout>
+
+<style>
+.page-hero {
+  text-align: center;
+  padding: 10rem 1.5rem 3rem;
+}
+
+.page-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.6rem 0;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  max-width: 56ch;
+  margin: 0 auto;
+}
+
+.copy {
+  text-align: center;
+}
+
+.placeholder-note {
+  font-size: 0.9rem;
+  color: var(--text-faint);
+  font-style: italic;
+}
+</style>
