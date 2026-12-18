@@ -1,0 +1,173 @@
+---
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  lastUpdated: string;
+  intro?: string;
+}
+
+const { eyebrow = 'Legal', title, lastUpdated, intro } = Astro.props;
+---
+
+<section class="legal-hero">
+  <div class="legal-hero-glow"></div>
+  <div class="legal-hero-content">
+    <span class="legal-eyebrow">{eyebrow}</span>
+    <h1>{title}</h1>
+    <p class="legal-updated">Last updated: {lastUpdated}</p>
+  </div>
+</section>
+
+<section class="legal-section">
+  <div class="legal-container">
+    {intro && <p class="legal-intro">{intro}</p>}
+    <div class="legal-body">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+.legal-hero {
+  position: relative;
+  padding: 10rem 1.5rem 3.5rem;
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 20%, #122019 0%, var(--bg-base) 70%);
+}
+
+.legal-hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 25% 20%, rgba(63, 174, 132, 0.12) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.legal-hero-content {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.legal-eyebrow {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze-light);
+  margin-bottom: 1rem;
+}
+
+.legal-hero h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 0.75rem;
+}
+
+.legal-updated {
+  font-size: 0.9rem;
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+.legal-section {
+  padding: 2rem 1.5rem 6rem;
+  background: var(--bg-base);
+}
+
+.legal-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.legal-intro {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--text-muted);
+  margin-bottom: 2.75rem;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.legal-body :global(section) {
+  margin-bottom: 2.5rem;
+}
+
+.legal-body :global(section:last-child) {
+  margin-bottom: 0;
+}
+
+.legal-body :global(h2) {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--bronze-light);
+  margin-bottom: 0.9rem;
+}
+
+.legal-body :global(p) {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.legal-body :global(p:last-child) {
+  margin-bottom: 0;
+}
+
+.legal-body :global(ul) {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-body :global(li) {
+  position: relative;
+  padding-left: 1.6rem;
+  margin-bottom: 0.7rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.legal-body :global(li::before) {
+  content: '\2726';
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  color: var(--jade-glow);
+  font-size: 0.8em;
+}
+
+.legal-body :global(strong) {
+  color: var(--text-light);
+}
+
+.legal-body :global(a) {
+  color: var(--jade-glow);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-body :global(.legal-contact-box) {
+  border: 1px solid var(--border-light);
+  background: var(--bg-panel);
+  border-left: 4px solid var(--bronze);
+  border-radius: 6px;
+  padding: 1.4rem 1.6rem;
+  margin-top: 1rem;
+}
+
+.legal-body :global(.legal-contact-box p) {
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 640px) {
+  .legal-hero { padding: 8rem 1.25rem 3rem; }
+  .legal-section { padding: 1.5rem 1.25rem 4rem; }
+}
+</style>

@@ -1,0 +1,69 @@
+---
+export const prerender = false;
+
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import AdminTable from '@/components/admin/AdminTable';
+import { supabaseAdmin } from '@/lib/supabase';
+
+const { data: rows, error } = await supabaseAdmin
+  .from('event_registrations')
+  .select('*')
+  .is('deleted_at', null)
+  .order('registered_at', { ascending: false });
+
+const totalAttendees = rows?.reduce((s, r: any) => s + (r.attendee_count ?? 0), 0) ?? 0;
+const totalDakshina  = rows?.reduce((s, r: any) => s + (r.amount_paise  ?? 0), 0) ?? 0;
+
+function fmtInr(paise: number) {
+  return (paise / 100).toLocaleString('en-IN', {
+    style: 'currency', currency: 'INR', maximumFractionDigits: 0,
+  });
+}
+
+const columns = [
+  { key: 'name',           label: 'Name',       filterable: true },
+  { key: 'email',          label: 'Email',      filterable: true },
+  { key: 'phone',          label: 'Phone' },
+  { key: 'event_name',     label: 'Event',      filterable: true },
+  { key: 'attendance_mode', label: 'Attending',  filterable: true },
+  { key: 'attendee_count', label: 'Attendees',  align: 'right' as const },
+  { key: 'amount_paise',   label: 'Dakshina',   type: 'currency' as const, align: 'right' as const },
+  { key: 'payment_id',     label: 'Payment ID', type: 'mono' as const },
+  { key: 'status',         label: 'Status',     type: 'badge' as const,    filterable: true },
+  { key: 'registered_at',  label: 'Registered', type: 'date' as const },
+];
+
+const stats = [
+  { label: 'Registrations',   value: String(rows?.length ?? 0),  accent: false },
+  { label: 'Total Attendees', value: String(totalAttendees),      accent: false },
+  { label: 'Total Dakshina',  value: fmtInr(totalDakshina),       accent: true  },
+];
+---
+
+<AdminLayout title="Registrations">
+
+  <!-- Stat cards -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px">
+    {stats.map(s => (
+      <div style="background:#182821;border:1px solid #243b31;border-radius:14px;padding:20px 24px;box-shadow:0 2px 8px rgba(0,0,0,0.25)">
+        <p style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#a9bdb0;margin-bottom:8px">{s.label}</p>
+        <p style={`font-family:'Cinzel',serif;font-size:28px;font-weight:600;letter-spacing:-0.02em;line-height:1;color:${s.accent ? '#7af0bf' : '#eef5f0'}`}>{s.value}</p>
+      </div>
+    ))}
+  </div>
+
+  {error && (
+    <div style="margin-bottom:16px;padding:12px 16px;border-radius:10px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);font-size:13px;color:#f87171">
+      Error loading data: {error.message}
+    </div>
+  )}
+
+  <AdminTable
+    client:load
+    data={rows ?? []}
+    columns={columns}
+    filename="event-registrations"
+    deleteEndpoint="/api/admin/registrations/delete"
+  />
+
+</AdminLayout>

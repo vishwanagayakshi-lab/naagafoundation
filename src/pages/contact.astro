@@ -6,17 +6,93 @@ import Layout from '../layouts/Layout.astro';
   <section class="page-hero">
     <span class="eyebrow">Get in Touch</span>
     <h1>Contact</h1>
+    <p class="subtitle">Questions about Athmeeya Darsanam, Satsang, or anything else — write to us below.</p>
   </section>
 
-  <section class="section copy">
-    <p class="placeholder-note">Contact form wiring comes in Phase 2, with the rest of the backend.</p>
+  <section class="section form-section">
+    <div id="success-panel" class="hidden success-panel">
+      <h2>Message Received</h2>
+      <p>Thank you for reaching out. We'll respond when the time is right.</p>
+    </div>
+
+    <form id="contact-form" novalidate>
+      <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" />
+
+      <div id="error-banner" class="hidden error-banner" role="alert">
+        Please check the fields below and try again.
+      </div>
+
+      <div class="field">
+        <label for="name">Full Name</label>
+        <input type="text" name="name" id="name" required minlength="2" autocomplete="name" />
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" name="email" id="email" required autocomplete="email" />
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone (optional)</label>
+        <input type="tel" name="phone" id="phone" autocomplete="tel" />
+      </div>
+
+      <div class="field">
+        <label for="topic">Topic</label>
+        <select name="topic" id="topic">
+          <option>General</option>
+          <option>Athmeeya Darsanam</option>
+          <option>Satsang</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea name="message" id="message" required minlength="10" rows="5"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary-gold">Send Message</button>
+    </form>
   </section>
 </Layout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const successPanel = document.getElementById('success-panel');
+  const errorBanner = document.getElementById('error-banner');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBanner?.classList.add('hidden');
+
+    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    try {
+      const res = await fetch('/api/contact-submit', { method: 'POST', body: new FormData(form) });
+      const json = await res.json();
+      if (!json.ok) {
+        errorBanner?.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+        return;
+      }
+      form.classList.add('hidden');
+      successPanel?.classList.remove('hidden');
+    } catch {
+      errorBanner?.classList.remove('hidden');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Message';
+    }
+  });
+</script>
 
 <style>
 .page-hero {
   text-align: center;
-  padding: 10rem 1.5rem 3rem;
+  padding: 10rem 1.5rem 2rem;
 }
 
 .page-hero h1 {
@@ -24,13 +100,90 @@ import Layout from '../layouts/Layout.astro';
   margin: 0.6rem 0;
 }
 
-.copy {
-  text-align: center;
+.subtitle {
+  color: var(--text-muted);
+  max-width: 50ch;
+  margin: 0 auto;
 }
 
-.placeholder-note {
+.form-section {
+  max-width: 560px;
+}
+
+.hidden {
+  display: none;
+}
+
+.success-panel {
+  text-align: center;
+  background: var(--bg-panel);
+  border: 1px solid var(--jade);
+  border-radius: 6px;
+  padding: 2.5rem;
+}
+
+.success-panel h2 {
+  color: var(--jade-glow);
+  font-size: 1.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.success-panel p {
+  color: var(--text-muted);
+}
+
+.error-banner {
+  background: rgba(139, 26, 26, 0.12);
+  border: 1px solid rgba(139, 26, 26, 0.4);
+  color: #e8a0a0;
+  padding: 1rem 1.2rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
   font-size: 0.9rem;
-  color: var(--text-faint);
-  font-style: italic;
+}
+
+.honeypot {
+  display: none !important;
+  position: absolute;
+  left: -9999px;
+}
+
+.field {
+  margin-bottom: 1.4rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  color: var(--text-light);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.95rem;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--jade);
+}
+
+form button[type="submit"] {
+  width: 100%;
+  border: none;
+  margin-top: 0.5rem;
 }
 </style>

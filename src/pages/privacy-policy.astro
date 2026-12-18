@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LegalDocument from '../components/LegalDocument.astro';
+
+const lastUpdated = 'December 17, 2026';
+---
+
+<Layout
+  title="Privacy Policy | Naaga Foundation"
+  description="How Naaga Foundation collects, uses, and protects the personal information of devotees who register for Athmeeya Darsanam, Private Consultation, Satsang, or contact the Foundation."
+>
+<LegalDocument
+  title="Privacy Policy"
+  lastUpdated={lastUpdated}
+  intro="Naaga Foundation respects the privacy of every devotee who visits naagafoundation.org, registers for Athmeeya Darsanam, Private Consultation, or a Satsang, or writes to us. This policy explains what information we collect, why we collect it, and how it is protected."
+>
+
+<section>
+  <h2>1. Information We Collect</h2>
+  <p>We collect personal information only when you voluntarily provide it, such as when you register for Athmeeya Darsanam, Private Consultation, or a Satsang, or write to us:</p>
+  <ul>
+    <li><strong>Devotee details:</strong> Name, Nakshatra (birth star, if known), phone number, email address, and city of residence — collected when you submit an application or registration.</li>
+    <li><strong>Your photo:</strong> For Athmeeya Darsanam and Private Consultation, we ask you to upload a photo, which helps Ambotti Thampuran recognise you at your session. Photos are stored securely with our storage provider and used only for this purpose.</li>
+    <li><strong>Payment confirmation:</strong> Where a Dakshina or other payment is made online, payment is processed securely by our payment gateway partner(s). We receive only the payment status, amount, and a transaction reference — we do not collect or store your card, UPI, or bank account details.</li>
+    <li><strong>Contact enquiries:</strong> Your name, email, phone number, and the content of your message when you contact us through the website.</li>
+    <li><strong>Account information:</strong> For devotees who create a login to manage bookings, we store your email address and application history.</li>
+    <li><strong>Browsing data:</strong> Standard server logs (IP address, browser type, pages visited) retained by our hosting provider for security purposes. We do not use this to identify individuals.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>2. How We Use Your Information</h2>
+  <ul>
+    <li>To process and review your Athmeeya Darsanam, Private Consultation, or Satsang registration, and to confirm your appointment or attendance.</li>
+    <li>To send confirmations, receipts, and updates related to a session or registration you have made.</li>
+    <li>To respond to enquiries submitted through our contact form.</li>
+    <li>To send occasional updates about Naaga Foundation's activities and events, only where you have shared your contact details with us. You may opt out at any time.</li>
+  </ul>
+  <p>We do not sell, rent, or share your personal information with third parties for any commercial or marketing purpose.</p>
+</section>
+
+<section>
+  <h2>3. Third-Party Service Providers</h2>
+  <ul>
+    <li><strong>Payment Gateway:</strong> Online payments are processed by our authorized, PCI-DSS compliant payment gateway partner. Your payment details are handled directly by the payment gateway under its own privacy policy — we never see or store your card or banking credentials.</li>
+    <li><strong>Supabase:</strong> Registration and application records are stored securely in our database, hosted by Supabase.</li>
+    <li><strong>Cloudflare:</strong> Uploaded photos are stored securely with Cloudflare's object storage.</li>
+    <li><strong>Resend:</strong> Confirmation and transactional emails are sent through Resend.</li>
+    <li><strong>Vercel:</strong> Our website is hosted on Vercel. See <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Vercel's Privacy Policy</a>.</li>
+    <li><strong>Google Fonts:</strong> Typefaces on this website are served by Google Fonts, subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>4. Cookies</h2>
+  <p>We do not use tracking or advertising cookies. A small, strictly necessary session cookie is used only to keep you signed in when managing your bookings. Your browser may also store basic session data as a standard part of website operation.</p>
+</section>
+
+<section>
+  <h2>5. Data Security &amp; Retention</h2>
+  <p>We take reasonable technical and organisational measures to protect your information from unauthorised access, alteration, or disclosure. Application, photo, and payment records are retained as long as necessary to fulfil your session, provide receipts, and meet our accounting and legal obligations, after which they are archived or securely deleted. You may request deletion of your personal data at any time by writing to us, subject to records we are required to retain by law.</p>
+</section>
+
+<section>
+  <h2>6. Your Rights</h2>
+  <p>You have the right to:</p>
+  <ul>
+    <li>Access the personal information we hold about you.</li>
+    <li>Request correction of inaccurate information.</li>
+    <li>Request deletion of your information, subject to our legal and accounting retention requirements.</li>
+    <li>Withdraw consent for non-essential communications at any time.</li>
+  </ul>
+  <p>To exercise any of these rights, write to us at <a href="mailto:connect@naagafoundation.org">connect@naagafoundation.org</a>.</p>
+</section>
+
+<section>
+  <h2>7. Children's Privacy</h2>
+  <p>Our online registration and payment features are intended for use by adults. We do not knowingly collect personal information online from children under 18. A registration made on behalf of a minor must be submitted by a parent or guardian.</p>
+</section>
+
+<section>
+  <h2>8. Changes to This Policy</h2>
+  <p>We may update this policy as our services evolve. Any changes will be reflected on this page with a revised "Last updated" date. Continued use of the website or a registration made after changes constitutes acceptance of the updated policy.</p>
+</section>
+
+<section>
+  <h2>9. Contact Us</h2>
+  <p>For any questions regarding this Privacy Policy or your personal information, please reach out to us:</p>
+  <div class="legal-contact-box">
+    <p><strong>Naaga Foundation</strong></p>
+    <p>Covai Tech Park, Desk 10, Cabin 105, Floor 1, Tower 4</p>
+    <p>S.F. No. 758/2 &amp; 759/2A, Site No. 86 &amp; 87, Kovai Thirunagar, Kalapatty Village</p>
+    <p>Coimbatore, Tamil Nadu &ndash; 641014</p>
+    <p>Email: <a href="mailto:connect@naagafoundation.org">connect@naagafoundation.org</a></p>
+  </div>
+</section>
+
+</LegalDocument>
+</Layout>

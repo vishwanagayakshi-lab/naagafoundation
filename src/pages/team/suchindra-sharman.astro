@@ -1,63 +1,40 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import ProfileLayout from '../../layouts/ProfileLayout.astro';
 ---
 
-<Layout title="Suchindra Sharman — Treasurer" description="Treasurer, Naaga Foundation.">
-  <section class="profile-hero">
-    <div class="avatar" aria-hidden="true">&#9673;</div>
-    <h1>Suchindra Sharman</h1>
-    <p class="role">Treasurer</p>
-  </section>
+<ProfileLayout
+  title="Suchindra Sharman — Treasurer | Naaga Foundation"
+  description="Treasurer, Naaga Foundation — fifteen years supporting Ambotti Thampuran's poojas and homams."
+  name="Suchindra Sharman"
+  role="Treasurer"
+  photo="/images/Suchindren.jpeg"
+  photoPosition="center 10%"
+>
+  <p class="profile-lead">
+    Suchindra Sharman has walked alongside the Sree Pulikkal Vishwanagayakshi tradition
+    for more than fifteen years — long before Naaga Foundation took its present form.
+    In that time, he has become the quiet hands behind nearly every pooja and homam
+    performed under Ambotti Thampuran's guidance, arranging materials, coordinating
+    priests, and ensuring each ritual unfolds exactly as tradition demands.
+  </p>
 
-  <section class="section copy">
-    <p class="placeholder-note">Bio to be added.</p>
-    <a href="/team" class="back-link">&larr; Back to Our Team</a>
-  </section>
-</Layout>
+  <p>
+    Devotees and volunteers alike know him as the person to turn to when a question
+    arises about a pooja or homam — patient, soft-spoken, and always willing to help,
+    whatever the hour or the size of the request. That same quiet dependability now
+    extends to his role as Treasurer, where he brings the same care and integrity to
+    the Foundation's finances that he has long brought to its rituals.
+  </p>
 
-<style>
-.profile-hero {
-  text-align: center;
-  padding: 10rem 1.5rem 2rem;
-}
+  <p>
+    Those who have worked alongside Suchindra describe him simply: a kind heart who
+    shows up, every time, for whatever is needed.
+  </p>
 
-.avatar {
-  font-size: 3rem;
-  color: var(--bronze-light);
-  margin-bottom: 1rem;
-}
-
-.profile-hero h1 {
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-  margin-bottom: 0.4rem;
-}
-
-.role {
-  font-family: 'Cinzel', serif;
-  color: var(--bronze-light);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 0.9rem;
-}
-
-.copy {
-  text-align: center;
-}
-
-.placeholder-note {
-  font-size: 0.9rem;
-  color: var(--text-faint);
-  font-style: italic;
-  margin-bottom: 2rem;
-}
-
-.back-link {
-  color: var(--jade-glow);
-  text-decoration: none;
-  font-size: 0.9rem;
-}
-
-.back-link:hover {
-  text-decoration: underline;
-}
-</style>
+  <ul class="profile-highlights">
+    <li>15+ years supporting Sree Pulikkal Vishwanagayakshi rituals</li>
+    <li>Treasurer, Naaga Foundation</li>
+    <li>Lead coordinator for poojas and homams supporting Ambotti Thampuran</li>
+    <li>The Foundation's first point of contact for ritual-related questions</li>
+  </ul>
+</ProfileLayout>

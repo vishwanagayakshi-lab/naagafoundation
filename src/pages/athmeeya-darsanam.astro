@@ -1,68 +1,617 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { supabaseAdmin } from '@/lib/supabase';
+
+const FAQ_ITEMS = [
+  {
+    q: 'Why just one question?',
+    a: 'Athmeeya Darsanam is built around a single, focused question — not a general reading. That concentration is what lets Ambotti Thampuran go deep into the one thing that actually matters to you, instead of skimming across many.',
+  },
+  {
+    q: 'How do I choose my question?',
+    a: 'Bring the question that genuinely bothers you — the one that keeps returning to your mind, or that feels most crucial in your life right now. Not a passing curiosity. Use this time well: one honest, specific question gets you far more than several vague ones ever could.',
+  },
+  {
+    q: 'How does Ambotti Thampuran arrive at the answer?',
+    a: 'Through traditional spiritual methods and direct insight in the present moment — reading the situation as it stands, and translating that into guidance you can act on.',
+  },
+  {
+    q: 'What should I expect?',
+    a: 'Not a script of guaranteed outcomes — clarity. You should leave not merely knowing what may happen, but with some sense of what to do next.',
+  },
+];
+
+// Active sessions from the Events admin page (category = "darsanam"), if any
+// are currently scheduled. Optional — an application doesn't require one;
+// an admin can assign a session after reviewing it.
+let darsanamEvents: any[] = [];
+try {
+  const today = new Date().toISOString().slice(0, 10);
+  const { data } = await supabaseAdmin
+    .from('events')
+    .select('id, name, event_date, location')
+    .eq('category', 'darsanam')
+    .eq('is_active', true)
+    .or(`event_date.is.null,event_date.gte.${today}`)
+    .order('event_date', { ascending: true, nullsFirst: false });
+  darsanamEvents = data ?? [];
+} catch (e) {
+  console.error('Athmeeya Darsanam: could not load events (Supabase not configured yet?)', e);
+}
 ---
 
 <Layout
   title="Athmeeya Darsanam by Ambotti Thampuran"
-  description="An individual spiritual consultation in which a devotee presents one important question concerning their life."
+  description="An individual spiritual audience in which a devotee presents one important question concerning their life."
 >
-  <section class="page-hero">
-    <span class="eyebrow">The Consultation</span>
-    <h1>Athmeeya Darsanam</h1>
-    <p class="by-line">by Ambotti Thampuran</p>
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <span class="eyebrow">One Question, One Answer</span>
+      <h1>Athmeeya Darsanam</h1>
+      <p class="by-line">by Ambotti Thampuran</p>
+      <p class="hero-copy">
+        An individual spiritual audience in which a devotee presents one important
+        question concerning their life — the question that genuinely bothers you, or
+        weighs on you, or matters most right now. Through traditional methods of
+        spiritual insight, Ambotti Thampuran offers predictions,
+        interpretations and guidance towards resolving the concern.
+      </p>
+      <p class="emphasis">
+        This is distinct from an ordinary Muttirakkal. You leave not merely knowing what
+        may happen, but with clarity about what to do next.
+      </p>
+      <p class="free-note">
+        Athmeeya Darsanam is offered free of charge. A Dakshina may be offered
+        entirely at your own discretion — there is no fixed amount and no obligation.
+      </p>
+      <a href="#apply" class="btn btn-primary-gold">Submit Your Question</a>
+    </div>
   </section>
 
-  <section class="section copy">
-    <p>
-      An individual spiritual consultation in which a devotee presents one important
-      question concerning their life. Through traditional methods of divination and
-      divine insight, Ambotti Thampuran offers predictions, interpretations and
-      guidance towards resolving the concern.
-    </p>
-    <p>
-      This is distinct from an ordinary Muttirakkal — Athmeeya Darsanam is built around
-      a single, focused question, and its uniqueness lies in this: you leave not merely
-      knowing what may happen, but with clarity about what to do next.
-    </p>
-    <p class="placeholder-note">
-      Booking flow coming in the next build phase — once the devotee/consultation
-      backend is wired up (Phase 2).
-    </p>
+  <section class="section quote-section">
+    <div class="quote-card">
+      <p>"The answer is already here. Athmeeya Darsanam is simply the discipline of listening."</p>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section">
+      <p class="eyebrow center">Open to Everyone</p>
+      <h2 class="center">Who Is This For?</h2>
+      <p class="intro-text">
+        Athmeeya Darsanam is for everyone — anyone may come. Some arrive with a problem
+        they've carried for years; others simply have one question they want real
+        clarity on. There is no bar to entry and no question too small. Whatever has
+        brought you here, you are welcome to bring it.
+      </p>
+      <div class="checklist">
+        {[
+          'A situation in your life has been stuck for years despite your genuine effort',
+          'A single question you want real clarity on, not just reassurance',
+          'You feel a deep inner exhaustion from carrying something alone',
+          'You sense that something beyond the visible is at play',
+          'You simply wish to place one question in the hands of the divine',
+        ].map((item) => (
+          <div class="checklist-item">
+            <span class="check">&#10003;</span>
+            <p>{item}</p>
+          </div>
+        ))}
+      </div>
+      <div class="callout">
+        <p><strong>Come as you are.</strong> Bring whatever question you carry — the sincerity you bring to it is what matters, not the size of the problem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow center">Questions We're Often Asked</p>
+    <h2 class="center">Understanding Athmeeya Darsanam</h2>
+    <div class="faq-list">
+      {FAQ_ITEMS.map((item) => (
+        <details class="faq-item">
+          <summary>
+            <span>{item.q}</span>
+            <span class="plus">+</span>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section">
+      <p class="eyebrow center">Before You Register</p>
+      <h2 class="center">Terms &amp; Conditions</h2>
+      <div class="terms-list">
+        {[
+          ['1', 'One Devotee, One Question', 'Athmeeya Darsanam is built around a single, focused question from a single devotee per booking. Choose the one question that genuinely bothers you or matters most right now — use this time well.'],
+          ['2', 'This Is Spiritual Guidance, Not Prediction', 'Athmeeya Darsanam offers guidance received through traditional spiritual insight in the present moment. It is not a prediction of future events, nor a guarantee of specific outcomes.'],
+          ['3', 'Outcomes Cannot Be Guaranteed', 'Guidance is given in good faith through a sacred process. The application of that guidance — and the karmic unfolding thereafter — remains in the hands of the individual and the divine.'],
+          ['4', 'Come Only When Ready', 'If you are not sure about the process, or do not trust it, please do not register yet. Wait until you feel genuinely called.'],
+          ['5', 'Sincere Intent Required', 'This space is held for those with genuine need. Registrations made out of curiosity, testing, or challenge will be respectfully declined.'],
+          ['6', 'Your Information is Sacred', 'All personal information shared during registration and your session is held in confidence. It will not be shared with any third party.'],
+          ['7', 'Offered Free — Dakshina Is Entirely Optional', 'Athmeeya Darsanam is offered free of charge. A Dakshina may be offered entirely at your own discretion, in whatever amount feels right to you — there is no fixed fee and no obligation.'],
+          ['8', 'Right to Decline, Reschedule, or Cancel', 'Naaga Foundation reserves the right to decline, reschedule, or cancel a session at its discretion. If a Dakshina was already offered for a session we need to cancel, it will be refunded in full within 14 working days.'],
+          ['9', 'Session Audio Recording', 'Naaga Foundation may record the session audio for internal purposes only. These recordings are kept strictly confidential and are not shared with any third party. Attendees are not permitted to make their own recording of the session.'],
+        ].map(([n, q, a]) => (
+          <details class="terms-item">
+            <summary>
+              <span class="num">{n}</span>
+              <span class="q">{q}</span>
+              <span class="plus">+</span>
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="apply" class="section apply-section">
+    <div class="apply-heading">
+      <h2>Ready to Bring Your Question?</h2>
+      <p>Fill in the form with care and honesty, naming the one question that genuinely bothers you or matters most right now. We will review your submission and reach out to confirm your appointment. Athmeeya Darsanam is offered free of charge — any Dakshina you wish to offer is entirely your own choice.</p>
+    </div>
+
+    <div id="success-panel" class="hidden success-panel">
+      <h3>Thank You!</h3>
+      <p>Your application has been received. We will review it and be in touch shortly to confirm your appointment. A confirmation has been sent to your email.</p>
+      <button type="button" id="submit-another" class="btn btn-outline">Submit Another Application</button>
+    </div>
+
+    <form id="darsanam-form" novalidate>
+      <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" />
+
+      <div id="error-banner" class="hidden error-banner" role="alert">
+        <strong>Please correct the errors below and resubmit.</strong>
+        <p id="err-duplicate" class="hidden">You already have an open Athmeeya Darsanam application. We'll be in touch about that one — no need to submit another.</p>
+        <p id="err-submit" class="hidden">An unexpected error occurred. Please try again.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="full_name">Full Name *</label>
+          <input type="text" name="full_name" id="full_name" required minlength="2" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="email_address">Email Address *</label>
+          <input type="email" name="email_address" id="email_address" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="contact_number">Contact Number *</label>
+          <input type="tel" name="contact_number" id="contact_number" required autocomplete="tel" />
+        </div>
+        <div class="field">
+          <label for="city_of_residence">City of Residence *</label>
+          <input type="text" name="city_of_residence" id="city_of_residence" required autocomplete="address-level2" />
+        </div>
+        <div class="field">
+          <label for="preferred_language">Preferred Language *</label>
+          <select id="preferred_language" name="preferred_language" required>
+            <option selected>English</option>
+            <option>Tamil</option>
+            <option>Malayalam</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nakshatra">Nakshatra (if known)</label>
+          <input type="text" name="nakshatra" id="nakshatra" />
+        </div>
+      </div>
+
+      {darsanamEvents.length > 0 && (
+        <div class="field">
+          <label for="event_id">Preferred Session (optional)</label>
+          <select name="event_id" id="event_id">
+            <option value="">No preference</option>
+            {darsanamEvents.map((ev) => (
+              <option value={ev.id}>{ev.name}{ev.event_date ? ` — ${ev.event_date}` : ''}</option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      <div class="field">
+        <label for="question_summary">Your Question *</label>
+        <textarea name="question_summary" id="question_summary" required minlength="5" rows="4" placeholder="Name the one thing that truly bothers you or feels most crucial right now — be specific and honest."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="photo">Your Photo (optional)</label>
+        <input type="file" name="photo" id="photo" accept="image/*" />
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" name="agreed_terms" required />
+        <span>I have read and agree to the <a href="#apply">Terms &amp; Conditions</a> above.</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" name="agreed_nature_of_reading" required />
+        <span>I understand this is spiritual guidance, not a guaranteed prediction.</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" name="agreed_arrival_time" required />
+        <span>I understand session timing details will be shared once my application is approved.</span>
+      </label>
+
+      <button type="submit" class="btn btn-primary-gold">Submit Application</button>
+    </form>
   </section>
 </Layout>
 
+<script>
+  const form = document.getElementById('darsanam-form') as HTMLFormElement;
+  const successPanel = document.getElementById('success-panel');
+  const errorBanner = document.getElementById('error-banner');
+  const submitAnother = document.getElementById('submit-another');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBanner?.classList.add('hidden');
+    document.getElementById('err-duplicate')?.classList.add('hidden');
+    document.getElementById('err-submit')?.classList.add('hidden');
+
+    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+
+    try {
+      const res = await fetch('/api/darsanam-submit', { method: 'POST', body: new FormData(form) });
+      const json = await res.json();
+      if (!json.ok) {
+        if (json.errors?.includes('duplicate')) {
+          document.getElementById('err-duplicate')?.classList.remove('hidden');
+        } else {
+          document.getElementById('err-submit')?.classList.remove('hidden');
+        }
+        errorBanner?.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Application';
+        return;
+      }
+      form.classList.add('hidden');
+      successPanel?.classList.remove('hidden');
+    } catch {
+      document.getElementById('err-submit')?.classList.remove('hidden');
+      errorBanner?.classList.remove('hidden');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Application';
+    }
+  });
+
+  submitAnother?.addEventListener('click', () => {
+    form?.reset();
+    form?.classList.remove('hidden');
+    successPanel?.classList.add('hidden');
+  });
+</script>
+
 <style>
-.page-hero {
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 10rem 1.5rem 3rem;
+  padding: 10rem 1.5rem 4rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 20%, #122019 0%, var(--bg-base) 70%);
 }
 
-.page-hero h1 {
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 25% 20%, rgba(63, 174, 132, 0.12) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 680px;
+}
+
+.hero h1 {
   font-size: clamp(2rem, 4vw, 3rem);
-  margin: 0.6rem 0;
+  margin: 0.6rem 0 0.2rem;
 }
 
 .by-line {
   font-family: 'Cinzel', serif;
   color: var(--bronze-light);
   letter-spacing: 0.08em;
+  margin-bottom: 1.8rem;
 }
 
-.copy {
-  max-width: 680px;
+.hero-copy {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+}
+
+.hero .emphasis {
+  color: var(--text-light);
+  font-style: italic;
+  margin-bottom: 1.4rem;
+}
+
+.hero .free-note {
+  color: var(--bronze-light);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+  max-width: 54ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.quote-section {
+  text-align: center;
+  max-width: 700px;
+}
+
+.quote-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+.quote-card p {
+  font-style: italic;
+  color: var(--text-light);
+  font-size: 1.1rem;
+}
+
+.center {
   text-align: center;
 }
 
-.copy p {
-  color: var(--text-muted);
-  line-height: 1.9;
-  margin-bottom: 1.5rem;
-  font-size: 1.05rem;
+h2.center, p.eyebrow.center {
+  display: block;
 }
 
-.placeholder-note {
+.section h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 1.8rem;
+}
+
+.intro-text {
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  text-align: center;
+}
+
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-width: 760px;
+  margin: 0 auto 2rem;
+}
+
+.checklist-item {
+  display: flex;
+  gap: 0.8rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+}
+
+.checklist-item .check {
+  color: var(--jade-glow);
+  flex-shrink: 0;
+}
+
+.checklist-item p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.callout {
+  max-width: 700px;
+  margin: 0 auto;
+  background: rgba(180, 130, 62, 0.08);
+  border: 1px solid rgba(180, 130, 62, 0.25);
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.callout p {
+  color: var(--text-muted);
+}
+
+.callout strong {
+  color: var(--bronze-light);
+}
+
+.faq-list, .terms-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.faq-item, .terms-item {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.faq-item summary, .terms-item summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.faq-item summary::-webkit-details-marker, .terms-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary span:first-child, .terms-item summary .q {
+  flex: 1;
+}
+
+.terms-item .num {
+  flex-shrink: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: rgba(180, 130, 62, 0.15);
+  color: var(--bronze-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.plus {
+  color: var(--bronze-light);
+  transition: transform 0.2s ease;
+}
+
+details[open] .plus {
+  transform: rotate(45deg);
+}
+
+.faq-item p, .terms-item p {
+  padding: 0 1.5rem 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.apply-section {
+  max-width: 700px;
+}
+
+.apply-heading {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.apply-heading p {
+  color: var(--text-muted);
+  margin-top: 0.8rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.success-panel {
+  text-align: center;
+  background: var(--bg-panel);
+  border: 1px solid var(--jade);
+  border-radius: 8px;
+  padding: 2.5rem;
+}
+
+.success-panel h3 {
+  color: var(--jade-glow);
+  margin-bottom: 0.8rem;
+}
+
+.success-panel p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.error-banner {
+  background: rgba(139, 26, 26, 0.12);
+  border: 1px solid rgba(139, 26, 26, 0.4);
+  color: #e8a0a0;
+  padding: 1rem 1.2rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.honeypot {
+  display: none !important;
+  position: absolute;
+  left: -9999px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+}
+
+.field {
+  margin-bottom: 1.4rem;
+}
+
+.field label {
+  display: block;
   font-size: 0.85rem;
-  color: var(--text-faint);
-  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  color: var(--text-light);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.95rem;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--jade);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  margin-top: 0.2rem;
+}
+
+.checkbox-row a {
+  color: var(--jade-glow);
+}
+
+form button[type="submit"] {
+  width: 100%;
+  border: none;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 700px) {
+  .checklist, .grid-2 {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

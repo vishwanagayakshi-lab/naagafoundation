@@ -1,0 +1,42 @@
+---
+import Layout from './Layout.astro';
+
+export interface Props {
+  title: string;
+  description?: string;
+  name: string;
+  role: string;
+  photo: string;
+  photoPosition?: string;
+}
+
+const { title, description, name, role, photo, photoPosition = 'center 15%' } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <div class="profile-page">
+    <section class="profile-hero">
+      <div class="profile-photo-frame">
+        <img
+          src={photo}
+          alt={name}
+          class="profile-photo"
+          style={`object-position:${photoPosition}`}
+          width="420"
+          height="500"
+        />
+      </div>
+      <p class="profile-role">{role}</p>
+      <h1 class="profile-name">{name}</h1>
+      <div class="profile-rule"></div>
+    </section>
+
+    <section class="profile-body">
+      <slot />
+    </section>
+
+    <div class="profile-back">
+      <a href="/team" class="back-link">&larr; Back to Our Team</a>
+    </div>
+  </div>
+</Layout>

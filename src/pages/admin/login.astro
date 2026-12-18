@@ -1,0 +1,200 @@
+---
+export const prerender = false;
+
+const error = Astro.url.searchParams.get('error');
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Login — Naaga Foundation</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Cinzel:wght@600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <div class="page-center">
+    <div class="card-wrap">
+
+      <div class="brand">
+        <img src="/logo.svg" alt="" width="42" height="42" />
+        <div>
+          <p class="brand-label">Naaga Foundation</p>
+          <p class="brand-sub">Admin Portal</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h1 class="card-title">Sign in</h1>
+        <p class="card-desc">Enter your credentials to access the dashboard.</p>
+
+        {error && (
+          <div class="error-banner">
+            {decodeURIComponent(error)}
+          </div>
+        )}
+
+        <form id="loginForm" class="form">
+          <div class="field">
+            <label for="email" class="label">Email address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder="you@example.com"
+              class="input"
+            />
+          </div>
+
+          <div class="field">
+            <label for="password" class="label">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              autocomplete="current-password"
+              class="input"
+            />
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn">
+            Sign in
+          </button>
+        </form>
+      </div>
+
+      <p class="footer-note">Naaga Foundation</p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm') as HTMLFormElement;
+    const btn  = document.getElementById('submitBtn') as HTMLButtonElement;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = 'Signing in…';
+
+      const fd  = new FormData(form);
+      const res = await fetch('/api/admin/login', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ email: fd.get('email'), password: fd.get('password') }),
+      });
+
+      if (res.ok) {
+        window.location.href = '/admin';
+      } else {
+        const body = await res.json().catch(() => ({}));
+        window.location.href = '/admin/login?error=' + encodeURIComponent(body.error ?? 'unknown');
+      }
+    });
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0a0f0c; color: #eef5f0; min-height: 100svh;
+      font-family: 'Jost', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .grid-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(circle, #243b31 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.4;
+    }
+
+    .page-center {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 400px;
+      padding: 24px 20px;
+    }
+
+    .card-wrap { display: flex; flex-direction: column; gap: 20px; }
+
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      justify-content: center;
+    }
+    .brand-label {
+      font-family: 'Cinzel', serif; font-size: 15px; font-weight: 600; color: #eef5f0; line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 11px; color: #a9bdb0; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-top: 2px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #141f19 0%, #0f1612 100%);
+      border: 1px solid #243b31;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4);
+    }
+    .card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 20px; font-weight: 600; color: #eef5f0;
+      letter-spacing: -0.01em; margin-bottom: 4px;
+    }
+    .card-desc {
+      font-size: 13px; color: #a9bdb0; margin-bottom: 24px; line-height: 1.5;
+    }
+
+    .error-banner {
+      padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 500;
+      background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3);
+      color: #f87171; margin-bottom: 18px;
+    }
+
+    .form { display: flex; flex-direction: column; gap: 16px; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+
+    .label { font-size: 12px; font-weight: 500; color: #a9bdb0; letter-spacing: 0.02em; }
+
+    .input {
+      width: 100%; padding: 10px 13px; border-radius: 8px; font-size: 14px;
+      background: #0a0f0c; border: 1.5px solid #243b31; color: #eef5f0;
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+      font-family: inherit;
+    }
+    .input::placeholder { color: #6f8579; }
+    .input:focus {
+      border-color: rgba(63,174,132,0.7);
+      box-shadow: 0 0 0 3px rgba(63,174,132,0.15);
+    }
+
+    .btn {
+      width: 100%; padding: 11px; border-radius: 8px;
+      font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer;
+      color: #0a0f0c; border: none; margin-top: 4px;
+      background: linear-gradient(135deg, #e2b566, #b4823e);
+      box-shadow: 0 2px 8px rgba(180,130,62,0.35);
+      transition: opacity 0.15s, transform 0.1s, box-shadow 0.15s;
+    }
+    .btn:hover  { opacity: 0.9; box-shadow: 0 4px 14px rgba(180,130,62,0.45); }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .footer-note {
+      text-align: center; font-size: 11px; color: #6f8579;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</body>
+</html>

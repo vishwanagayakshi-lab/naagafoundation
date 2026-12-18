@@ -1,63 +1,41 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import ProfileLayout from '../../layouts/ProfileLayout.astro';
 ---
 
-<Layout title="Anitha Mohandoss — Translator" description="Translator, Naaga Foundation.">
-  <section class="profile-hero">
-    <div class="avatar" aria-hidden="true">&#9673;</div>
-    <h1>Anitha Mohandoss</h1>
-    <p class="role">Translator</p>
-  </section>
+<ProfileLayout
+  title="Anitha Mohandoss — Director of Communications | Naaga Foundation"
+  description="Director of Communications, Naaga Foundation."
+  name="Anitha Mohandoss"
+  role="Director of Communications"
+  photo="/images/Anitha.jpeg"
+  photoPosition="center 18%"
+>
+  <p class="profile-lead">
+    To everyone at Naaga Foundation, Anitha Mohandoss is simply amma — a warm,
+    motherly presence whose energy belies the two decades of devoted service behind
+    her.
+  </p>
 
-  <section class="section copy">
-    <p class="placeholder-note">Bio to be added.</p>
-    <a href="/team" class="back-link">&larr; Back to Our Team</a>
-  </section>
-</Layout>
+  <p>
+    For more than twenty years, Anitha has volunteered her time across numerous
+    spiritual organisations and temples, quietly building a depth of experience few
+    can match. That long apprenticeship in service shows in everything she does
+    today — an agility and enthusiasm for the work that would be remarkable at any
+    age, and is nothing short of inspiring at hers.
+  </p>
 
-<style>
-.profile-hero {
-  text-align: center;
-  padding: 10rem 1.5rem 2rem;
-}
+  <p>
+    As Director of Communications, Anitha brings this rare combination — decades of
+    spiritual grounding paired with a genuinely contemporary eye for content and
+    messaging — to how Naaga Foundation speaks to the world. She is, by instinct, a
+    helper: the first to show up, the last to tire, and the person everyone turns to
+    when something needs doing with heart.
+  </p>
 
-.avatar {
-  font-size: 3rem;
-  color: var(--bronze-light);
-  margin-bottom: 1rem;
-}
-
-.profile-hero h1 {
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-  margin-bottom: 0.4rem;
-}
-
-.role {
-  font-family: 'Cinzel', serif;
-  color: var(--bronze-light);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 0.9rem;
-}
-
-.copy {
-  text-align: center;
-}
-
-.placeholder-note {
-  font-size: 0.9rem;
-  color: var(--text-faint);
-  font-style: italic;
-  margin-bottom: 2rem;
-}
-
-.back-link {
-  color: var(--jade-glow);
-  text-decoration: none;
-  font-size: 0.9rem;
-}
-
-.back-link:hover {
-  text-decoration: underline;
-}
-</style>
+  <ul class="profile-highlights">
+    <li>20+ years volunteering across spiritual organisations and temples</li>
+    <li>Director of Communications, Naaga Foundation</li>
+    <li>Content advisor shaping the Foundation's voice and public messaging</li>
+    <li>Known across the community for her energy and readiness to help</li>
+  </ul>
+</ProfileLayout>

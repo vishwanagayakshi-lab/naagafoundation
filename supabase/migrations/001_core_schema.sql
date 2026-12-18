@@ -134,6 +134,22 @@ CREATE TABLE receipt_counter (
 );
 INSERT INTO receipt_counter (id, last_seq) VALUES (1, 0);
 
+-- Atomically claims the next receipt sequence number (used to build
+-- "NF-YYYYMMDD-###" receipt numbers) — the UPDATE...RETURNING is what makes
+-- two concurrent receipts never collide on the same number.
+CREATE OR REPLACE FUNCTION increment_receipt_counter()
+RETURNS INTEGER
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  new_seq INTEGER;
+BEGIN
+  UPDATE receipt_counter SET last_seq = last_seq + 1 WHERE id = 1
+  RETURNING last_seq INTO new_seq;
+  RETURN new_seq;
+END;
+$$;
+
 -- ============================================================
 -- ATHMEEYA DARSANAM — private one-question consultation with
 -- Ambotti Thampuran (table names kept as "prasna_*" from the
@@ -264,10 +280,14 @@ CREATE POLICY "Admin manage prasna_participants" ON prasna_participants FOR ALL 
 CREATE OR REPLACE FUNCTION handle_new_user()
 RETURNS TRIGGER AS $$
 BEGIN
-  INSERT INTO profiles (id, email) VALUES (NEW.id, NEW.email);
+  INSERT INTO public.profiles (id, email) VALUES (NEW.id, NEW.email);
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
+-- search_path is pinned explicitly because Supabase's auth service (GoTrue)
+-- fires this trigger from a role whose default search_path excludes
+-- "public" — without this, "profiles" fails to resolve and user signup
+-- errors with a generic "Database error creating new user".
 
 CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users

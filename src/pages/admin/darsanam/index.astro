@@ -1,0 +1,118 @@
+---
+export const prerender = false;
+
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import DarsanamManager from '@/components/admin/DarsanamManager';
+import { supabaseAdmin } from '@/lib/supabase';
+
+const today = new Date().toISOString().slice(0, 10);
+const [{ data: appsRaw, error }, { data: paymentRows }, { data: allEventRows }] = await Promise.all([
+  // Joins events(category) so Private Consultation applications (category
+  // 'consultation', managed at /admin/private-consultation) can be filtered
+  // out below — prasna_applications is shared between the two offerings.
+  supabaseAdmin
+    .from('prasna_applications')
+    .select('*, contacts(*), events(category)')
+    .neq('status', 'archived')
+    .order('created_at', { ascending: false }),
+  supabaseAdmin
+    .from('payments')
+    .select('*')
+    .eq('source_type', 'prasna'),
+  // All Darsanam events, active or not — deactivating an event only blocks
+  // NEW requests on the public page; admin still needs full access to a
+  // deactivated event here (reassign dropdown, matched-event lookups for
+  // venue/dakshina/date-range validation, filter pills) to keep managing
+  // whoever already applied to it.
+  supabaseAdmin
+    .from('events')
+    .select('id, name, event_date, event_end_date, dakshina_paise, currency, location_address, location_map_url, is_active')
+    .eq('category', 'darsanam')
+    .order('event_date', { ascending: false, nullsFirst: true }),
+]);
+
+// Exclude Private Consultation applications — same shared table, different
+// offering, managed at /admin/private-consultation.
+const apps = (appsRaw ?? []).filter((app: any) => app.events?.category !== 'consultation');
+
+// All Darsanam events (active or not), mapped
+const allPrasnaEvents = (allEventRows ?? []).map((e: any) => ({
+  id:   String(e.id),
+  name: String(e.name),
+  event_date: (e.event_date as string) ?? null,
+  event_end_date: (e.event_end_date as string) ?? null,
+  dakshina_paise: (e.dakshina_paise as number) ?? 0,
+  currency: (e.currency as string) ?? 'INR',
+  location_address: (e.location_address as string) ?? null,
+  location_map_url: (e.location_map_url as string) ?? null,
+  is_active: (e.is_active as boolean) ?? true,
+}));
+
+// Future/undated events, derived from the same fetch — for the filter pills on the table
+const prasnaEvents = allPrasnaEvents
+  .filter(e => !e.event_date || e.event_date >= today)
+  .sort((a, b) => (a.event_date ?? '9999-99-99').localeCompare(b.event_date ?? '9999-99-99'));
+
+// Build a map of prasna_application.id → payment record
+const paymentMap: Record<string, any> = {};
+for (const p of (paymentRows ?? [])) {
+  paymentMap[String(p.source_id)] = p;
+}
+
+// Flatten into the shape DarsanamManager expects
+const rows = (apps ?? []).map((app: any) => {
+  const contact = app.contacts ?? {};
+  const payment = paymentMap[String(app.id)] ?? {};
+  return {
+    id:                  app.id,
+    contact_id:          app.contact_id,
+    event_id:            app.event_id ?? null,
+    status:              app.status,
+    question_summary:    app.question_summary ?? null,
+    preferred_dates:     app.preferred_dates,
+    confirmed_slot:      app.confirmed_slot,
+    confirmed_date:      app.confirmed_date      ?? null,
+    preferred_date:      app.preferred_date      ?? null,
+    preferred_slot:      app.preferred_slot      ?? null,
+    payment_requested_at: app.payment_requested_at ?? null,
+    practitioner_notes:  app.practitioner_notes,
+    photo_url:           app.photo_url           ?? null,
+    created_at:          app.created_at,
+    // Contact fields — mapped to names DarsanamManager uses
+    full_name:           contact.full_name,
+    email_address:       contact.email,
+    contact_number:      contact.phone,
+    city_of_residence:   contact.city,
+    nakshatra:           contact.nakshatra,
+    preferred_language:  contact.preferred_language,
+    // Payment fields
+    payment_status:      payment.payment_status  ?? 'unpaid',
+    payment_method:      payment.payment_method  ?? 'online',
+    payment_link:        payment.payment_link    ?? null,
+    payment_link_id:     payment.payment_link_id ?? null,
+    payment_id:          payment.payment_id      ?? null,
+    dakshina_amount:     payment.amount_paise    != null ? payment.amount_paise / 100 : null,
+    currency:            payment.currency        ?? 'INR',
+    receipt_no:          payment.receipt_no      ?? null,
+    receipt_sent_at:     payment.receipt_sent_at ?? null,
+  };
+});
+---
+
+<AdminLayout title="Athmeeya Darsanam">
+
+  {error && (
+    <div style="margin-bottom:16px;padding:12px 16px;border-radius:10px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);font-size:13px;color:#f87171">
+      Error loading data: {error.message}
+    </div>
+  )}
+
+  <DarsanamManager
+    client:load
+    data={rows}
+    filename="darsanam-applications"
+    prasnaEvents={prasnaEvents}
+    allPrasnaEvents={allPrasnaEvents}
+  />
+
+</AdminLayout>

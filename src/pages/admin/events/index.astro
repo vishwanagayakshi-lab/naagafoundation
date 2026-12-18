@@ -1,0 +1,40 @@
+---
+export const prerender = false;
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import { supabaseAdmin } from '@/lib/supabase';
+import EventsManager from '@/components/admin/EventsManager';
+
+const [{ data: events, error }, { data: regRows }] = await Promise.all([
+  supabaseAdmin
+    .from('events')
+    .select('*')
+    .order('event_date', { ascending: false }),
+  // Aggregate registration counts and totals per event_id in one query
+  supabaseAdmin
+    .from('event_registrations')
+    .select('event_id, amount_paise')
+    .not('event_id', 'is', null),
+]);
+
+const regByEvent: Record<string, { count: number; total: number }> = {};
+for (const r of (regRows ?? [])) {
+  const key = r.event_id as string;
+  if (!regByEvent[key]) regByEvent[key] = { count: 0, total: 0 };
+  regByEvent[key].count++;
+  regByEvent[key].total += (r.amount_paise as number) ?? 0;
+}
+
+const eventsWithCounts = (events ?? []).map((ev: any) => ({
+  ...ev,
+  registration_count: regByEvent[ev.id]?.count ?? 0,
+  total_collected:    regByEvent[ev.id]?.total ?? 0,
+}));
+---
+
+<AdminLayout title="Events & Satsang">
+  <EventsManager
+    client:load
+    initialEvents={eventsWithCounts}
+    tableError={error?.message ?? null}
+  />
+</AdminLayout>

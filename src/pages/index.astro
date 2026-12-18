@@ -3,31 +3,31 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout
-  title="Naaga Foundation — Reviving the Forgotten Wisdom of the Serpent"
-  description="A one-stop sanctuary for Naga and Sarpa traditions — homams, rituals, the private Athmeeya Darsanam consultation with Ambotti Thampuran, and Satsang gatherings."
+  title="Naaga Foundation — Reviving the Forgotten Wisdom of the Naaga"
+  description="A one-stop sanctuary for Naaga traditions — homams, rituals, the private Athmeeya Darsanam consultation with Ambotti Thampuran, and Satsang gatherings."
 >
   <section class="hero">
     <div class="hero-glow"></div>
     <div class="hero-content">
       <span class="eyebrow">Naaga Foundation</span>
-      <h1>Reviving the Forgotten<br />Wisdom of the Serpent</h1>
+      <h1>Reviving the Forgotten<br />Wisdom of the Naaga</h1>
       <p class="hero-tagline">
-        A one-stop sanctuary for Naga and Sarpa traditions — ancient homams and rituals,
+        A one-stop sanctuary for Naaga traditions — ancient homams and rituals,
         private spiritual consultation, and the living fellowship of Satsang.
       </p>
       <div class="hero-ctas">
         <a href="/athmeeya-darsanam" class="btn btn-primary-gold">Book Athmeeya Darsanam</a>
-        <a href="/naga-sarpa" class="btn btn-outline">Explore Naga &amp; Sarpa Vidya</a>
+        <a href="/naaga-vidya" class="btn btn-outline">Explore Naaga Vidya</a>
       </div>
     </div>
   </section>
 
   <section class="section mission texture-scales">
     <span class="eyebrow">Our Purpose</span>
-    <h2>A Single Refuge for Every Naga &amp; Sarpa Need</h2>
+    <h2>A Single Refuge for Every Naaga Need</h2>
     <p class="mission-text">
       Naaga Foundation exists to gather what has scattered and forgotten — the homams,
-      the rituals, the oral knowledge of Naga and Sarpa traditions — into one living
+      the rituals, the oral knowledge of Naaga traditions — into one living
       source. We serve the devotee who seeks a specific rite, the seeker who carries one
       unresolved question, and the community that wishes to simply sit together in
       remembrance of the sacred.
@@ -37,23 +37,33 @@ import Layout from '../layouts/Layout.astro';
   <section class="section-alt">
     <div class="section pillars">
       <div class="pillar-card">
+        <div class="pillar-icon" aria-hidden="true">&#9670;</div>
+        <h3>Private Consultation</h3>
+        <p>
+          An in-person Prasna sitting with Ambotti Thampuran for long-carried,
+          deep-rooted problems — health, relationships, career — that have not
+          resolved through conventional means.
+        </p>
+        <a href="/private-consultation" class="pillar-link">Learn more &rarr;</a>
+      </div>
+      <div class="pillar-card">
         <div class="pillar-icon" aria-hidden="true">&#9901;</div>
         <h3>Athmeeya Darsanam</h3>
         <p>
-          A private, one-question consultation with Ambotti Thampuran — traditional
-          divination and divine insight offered not just as prediction, but as clarity
+          A private, one-question audience with Ambotti Thampuran — traditional
+          spiritual insight offered not just as prediction, but as clarity
           on what to do next.
         </p>
-        <a href="/athmeeya-darsanam" class="pillar-link">Begin your consultation &rarr;</a>
+        <a href="/athmeeya-darsanam" class="pillar-link">Begin your Darsanam &rarr;</a>
       </div>
       <div class="pillar-card">
         <div class="pillar-icon" aria-hidden="true">&#937;</div>
-        <h3>Naga &amp; Sarpa Vidya</h3>
+        <h3>Naaga Vidya</h3>
         <p>
-          Homams, poojas, and rituals drawn from Naga and Sarpa tradition — knowledge
+          Homams, poojas, and rituals drawn from Naaga tradition — knowledge
           preserved and offered as it was always meant to be practiced.
         </p>
-        <a href="/naga-sarpa" class="pillar-link">Explore the knowledge hub &rarr;</a>
+        <a href="/naaga-vidya" class="pillar-link">Explore the knowledge hub &rarr;</a>
       </div>
       <div class="pillar-card">
         <div class="pillar-icon" aria-hidden="true">&#10022;</div>
@@ -69,13 +79,13 @@ import Layout from '../layouts/Layout.astro';
 
   <section class="section darsanam-highlight">
     <div class="darsanam-copy">
-      <span class="eyebrow">The Consultation</span>
+      <span class="eyebrow">One Question, One Answer</span>
       <h2>Athmeeya Darsanam</h2>
       <p class="by-line">by Ambotti Thampuran</p>
       <p>
         An individual spiritual consultation in which a devotee presents one important
-        question concerning their life. Through traditional methods of divination and
-        divine insight, Ambotti Thampuran offers predictions, interpretations and
+        question concerning their life. Through traditional methods of
+        spiritual insight, Ambotti Thampuran offers predictions, interpretations and
         guidance towards resolving the concern.
       </p>
       <p class="emphasis">
@@ -166,8 +176,8 @@ import Layout from '../layouts/Layout.astro';
 
 .pillars {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6rem;
 }
 
 .pillar-card {
@@ -187,6 +197,15 @@ import Layout from '../layouts/Layout.astro';
   font-size: 1.8rem;
   color: var(--bronze-light);
   margin-bottom: 1rem;
+}
+
+.pillar-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--jade-glow);
+  margin-bottom: 0.5rem;
 }
 
 .pillar-card h3 {
@@ -262,7 +281,13 @@ import Layout from '../layouts/Layout.astro';
   margin-bottom: 2rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
+  .pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
   .pillars {
     grid-template-columns: 1fr;
   }

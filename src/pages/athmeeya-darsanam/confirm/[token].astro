@@ -1,0 +1,361 @@
+---
+export const prerender = false;
+
+import Layout from '../../../layouts/Layout.astro';
+import { supabaseAdmin } from '@/lib/supabase';
+import { slotsWithinRange } from '@/lib/prasnaSlots';
+
+// The URL param is participants_token, NOT the application's own bigint id
+// (trivially enumerable) — this token is the public handle, emailed to the
+// devotee once an admin approves their application and requests payment.
+const { token } = Astro.params;
+
+const { data: app, error: appError } = await supabaseAdmin
+  .from('prasna_applications')
+  .select('id, event_id, preferred_date, preferred_slot, question_summary, contacts(full_name)')
+  .eq('participants_token', token)
+  .maybeSingle();
+
+if (appError) {
+  console.error('Darsanam confirm page — application lookup error:', appError.message);
+}
+if (!app) {
+  return Astro.redirect('/athmeeya-darsanam');
+}
+
+const contact = (app.contacts ?? {}) as { full_name?: string };
+
+const { data: paymentRow } = await supabaseAdmin
+  .from('payments')
+  .select('payment_method, payment_status, payment_link')
+  .eq('source_type', 'prasna')
+  .eq('source_id', String(app.id))
+  .maybeSingle();
+
+// Per-day operating hours (admin-configured, see prasna_event_days). For
+// each day, work out which fixed slots fall within that day's hours,
+// exclude ones already locked by another application, and offer a random
+// available morning + afternoon option — different devotees see different
+// pairs, so slots thin out naturally rather than everyone competing for the
+// same two times. The real lock is checked again server-side at submit.
+const { data: eventDays } = app.event_id
+  ? await supabaseAdmin
+      .from('prasna_event_days')
+      .select('session_date, start_time, end_time')
+      .eq('event_id', app.event_id)
+      .order('session_date', { ascending: true })
+  : { data: null };
+
+const { data: takenRows } = await supabaseAdmin
+  .from('prasna_applications')
+  .select('preferred_date, preferred_slot')
+  .eq('event_id', app.event_id)
+  .not('status', 'in', '(rejected,cancelled,archived)')
+  .not('preferred_slot', 'is', null)
+  .neq('id', app.id);
+const takenSet = new Set((takenRows ?? []).map((r) => `${r.preferred_date}|${r.preferred_slot}`));
+
+function pickRandom<T>(arr: T[]): T {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+const dayConfigs = (eventDays ?? [])
+  .filter((d) => d.start_time && d.end_time)
+  .map((d) => {
+    const date = d.session_date as string;
+    const available = slotsWithinRange(d.start_time as string, d.end_time as string)
+      .filter((s) => !takenSet.has(`${date}|${s.time}`));
+    const amAvailable = available.filter((s) => s.time.includes('AM'));
+    const pmAvailable = available.filter((s) => s.time.includes('PM'));
+
+    const chosen: string[] = [];
+    if (amAvailable.length) chosen.push(pickRandom(amAvailable).time);
+    if (pmAvailable.length) chosen.push(pickRandom(pmAvailable).time);
+    if (chosen.length === 1) {
+      const pool = (amAvailable.length ? amAvailable : pmAvailable).filter((s) => s.time !== chosen[0]);
+      if (pool.length) chosen.push(pickRandom(pool).time);
+    }
+
+    return {
+      date,
+      label: new Date(date + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }),
+      slots: chosen,
+    };
+  });
+
+const isSlotLocked = !!app.preferred_slot;
+const lockedDateLabel = app.preferred_date
+  ? new Date((app.preferred_date as string) + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
+  : '';
+---
+
+<Layout title="Confirm Your Athmeeya Darsanam Time" description="Pick your preferred time for your Athmeeya Darsanam session.">
+  <section class="page">
+    <div class="card-wrap">
+      <div class="header">
+        <span class="eyebrow">Athmeeya Darsanam</span>
+        <h1>Confirm Your Time</h1>
+        <p class="subtitle">Namaskaram {contact.full_name ?? ''}, please pick your preferred day and time below.</p>
+      </div>
+
+      <div id="success-panel" class="hidden success-panel">
+        <h3>Saved — thank you!</h3>
+        <p>You can revisit this link any time before your session.</p>
+
+        {paymentRow?.payment_status === 'paid' ? (
+          <p class="paid-note">Dakshina received — thank you!</p>
+        ) : paymentRow?.payment_method === 'online' && paymentRow?.payment_link ? (
+          <>
+            <p class="pay-note">One last step — please complete your Dakshina payment to secure your appointment.</p>
+            <a href={paymentRow.payment_link} class="btn btn-primary-gold pay-link">Proceed to Payment &rarr;</a>
+          </>
+        ) : paymentRow?.payment_method === 'venue' ? (
+          <p class="venue-note">Your Dakshina may be paid at the venue on the day of your session.</p>
+        ) : null}
+      </div>
+
+      <form id="confirm-form">
+        <div id="error-banner" class="hidden error-banner" role="alert"></div>
+
+        {isSlotLocked ? (
+          <div class="locked-box">
+            <h2>Your Preferred Time</h2>
+            <p class="locked-value">{lockedDateLabel} &middot; {app.preferred_slot}</p>
+            <p class="locked-note">This is locked in — if you need to change it, please contact us directly rather than resubmitting.</p>
+          </div>
+        ) : dayConfigs.length > 0 ? (
+          <div class="slot-box">
+            <h2>Preferred Time</h2>
+            <p class="slot-note">Pick a day and time. Once you save, this is locked in for you.</p>
+            <select id="preferred-date-select">
+              <option value="">— choose a day —</option>
+              {dayConfigs.map((d) => <option value={d.date}>{d.label}</option>)}
+            </select>
+            <div id="slot-options" class="slot-options"></div>
+          </div>
+        ) : (
+          <p class="no-slots-note">No scheduled sessions yet — we'll be in touch to arrange a time directly.</p>
+        )}
+
+        {!isSlotLocked && dayConfigs.length > 0 && (
+          <button type="submit" id="submit-button" class="btn btn-primary-gold submit-btn">Save</button>
+        )}
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<script define:vars={{ token, dayConfigs, isSlotLocked }}>
+  const form = document.getElementById('confirm-form');
+  const errorBanner = document.getElementById('error-banner');
+  const successPanel = document.getElementById('success-panel');
+  const submitBtn = document.getElementById('submit-button');
+  const dateSelect = document.getElementById('preferred-date-select');
+  const slotOptionsEl = document.getElementById('slot-options');
+
+  function renderSlotOptions(date) {
+    if (!slotOptionsEl) return;
+    slotOptionsEl.innerHTML = '';
+    const day = dayConfigs.find((d) => d.date === date);
+    if (!day) return;
+    if (day.slots.length === 0) {
+      slotOptionsEl.innerHTML = '<p class="no-slot-text">No times currently available on this day — please choose another, or contact us.</p>';
+      return;
+    }
+    for (const time of day.slots) {
+      const label = document.createElement('label');
+      label.className = 'slot-option';
+      label.innerHTML = `<input type="radio" name="preferred_slot" value="${time}" /><span>${time}</span>`;
+      slotOptionsEl.appendChild(label);
+    }
+  }
+
+  dateSelect?.addEventListener('change', () => renderSlotOptions(dateSelect.value));
+
+  if (!isSlotLocked) {
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBanner?.classList.add('hidden');
+
+      const preferred_date = dateSelect ? dateSelect.value || null : null;
+      const preferredSlotInput = document.querySelector('input[name="preferred_slot"]:checked');
+      const preferred_slot = preferredSlotInput ? preferredSlotInput.value : null;
+
+      if (!preferred_date || !preferred_slot) {
+        errorBanner.textContent = 'Please choose a day and a time.';
+        errorBanner.classList.remove('hidden');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving…';
+
+      try {
+        const res = await fetch('/api/darsanam-confirm-slot', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token, preferred_date, preferred_slot }),
+        });
+        const json = await res.json();
+        if (!json.ok) {
+          errorBanner.textContent = json.error || 'Something went wrong. Please try again.';
+          errorBanner.classList.remove('hidden');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Save';
+          return;
+        }
+        form.classList.add('hidden');
+        successPanel?.classList.remove('hidden');
+      } catch {
+        errorBanner.textContent = 'Network error. Please try again.';
+        errorBanner.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Save';
+      }
+    });
+  }
+</script>
+
+<style>
+.page {
+  min-height: 80vh;
+  padding: 10rem 1.5rem 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.card-wrap {
+  max-width: 560px;
+  width: 100%;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.header h1 {
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  margin: 0.5rem 0;
+}
+
+.subtitle {
+  color: var(--text-muted);
+}
+
+.hidden {
+  display: none;
+}
+
+.success-panel {
+  text-align: center;
+  background: var(--bg-panel);
+  border: 1px solid var(--jade);
+  border-radius: 8px;
+  padding: 2.5rem;
+}
+
+.success-panel h3 {
+  color: var(--jade-glow);
+  margin-bottom: 0.6rem;
+}
+
+.success-panel p {
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+}
+
+.paid-note {
+  color: var(--jade-glow) !important;
+}
+
+.pay-link {
+  display: block;
+  text-align: center;
+  border: none;
+}
+
+.venue-note {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.error-banner {
+  background: rgba(139, 26, 26, 0.12);
+  border: 1px solid rgba(139, 26, 26, 0.4);
+  color: #e8a0a0;
+  padding: 1rem 1.2rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.locked-box, .slot-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.locked-box h2, .slot-box h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.locked-value {
+  color: var(--jade-glow);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.locked-note, .slot-note {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.slot-box select {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  color: var(--text-light);
+  font-family: 'Jost', sans-serif;
+  margin: 1rem 0;
+}
+
+.slot-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.slot-options :global(.slot-option) {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.slot-options :global(.slot-option:hover) {
+  border-color: var(--jade);
+}
+
+.no-slots-note, .no-slot-text {
+  color: var(--text-faint);
+  font-size: 0.9rem;
+}
+
+.submit-btn {
+  width: 100%;
+  border: none;
+}
+</style>

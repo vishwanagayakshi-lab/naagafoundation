@@ -1,0 +1,90 @@
+---
+export const prerender = false;
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import DevoteeCRM from '@/components/admin/DevoteeCRM';
+import { supabaseAdmin } from '@/lib/supabase';
+
+const [
+  { data: contactRows },
+  { data: darsanamApps },
+  { data: eventRegs },
+  { data: paidPayments },
+] = await Promise.all([
+  supabaseAdmin
+    .from('contacts')
+    .select('id, full_name, email, phone, city, nakshatra, preferred_language, created_at')
+    .is('deleted_at', null)
+    .order('created_at', { ascending: false }),
+  supabaseAdmin
+    .from('prasna_applications')
+    .select('contact_id, created_at, photo_url'),
+  supabaseAdmin
+    .from('event_registrations')
+    .select('contact_id, registered_at')
+    .not('contact_id', 'is', null),
+  supabaseAdmin
+    .from('payments')
+    .select('contact_id, amount_paise')
+    .eq('payment_status', 'paid'),
+]);
+
+// Aggregate per contact
+const darsanamCountMap: Record<string, number> = {};
+const darsanamLastMap:  Record<string, string>  = {};
+const photoMap:         Record<string, string>  = {};
+
+for (const a of (darsanamApps ?? [])) {
+  const cid = a.contact_id as string;
+  darsanamCountMap[cid] = (darsanamCountMap[cid] ?? 0) + 1;
+  if (!darsanamLastMap[cid] || (a.created_at as string) > darsanamLastMap[cid])
+    darsanamLastMap[cid] = a.created_at as string;
+  // Keep the most recent photo per contact
+  if (a.photo_url && (!photoMap[cid] || (a.created_at as string) > darsanamLastMap[cid]))
+    photoMap[cid] = a.photo_url as string;
+}
+
+const eventCountMap: Record<string, number> = {};
+const eventLastMap:  Record<string, string>  = {};
+for (const r of (eventRegs ?? [])) {
+  const cid = r.contact_id as string;
+  if (!cid) continue;
+  eventCountMap[cid] = (eventCountMap[cid] ?? 0) + 1;
+  if (!eventLastMap[cid] || (r.registered_at as string) > eventLastMap[cid])
+    eventLastMap[cid] = r.registered_at as string;
+}
+
+const dakshinaMap: Record<string, number> = {};
+for (const p of (paidPayments ?? [])) {
+  const cid = p.contact_id as string;
+  dakshinaMap[cid] = (dakshinaMap[cid] ?? 0) + ((p.amount_paise as number) ?? 0);
+}
+
+const devotees = (contactRows ?? []).map((c: any) => {
+  const lastDarsanam = darsanamLastMap[c.id];
+  const lastEvent     = eventLastMap[c.id];
+  const lastSeen      = [c.created_at, lastDarsanam, lastEvent].filter(Boolean).sort().reverse()[0] as string;
+  return {
+    id:                  String(c.id),
+    name:                c.full_name ?? '',
+    email:               (c.email ?? '').toLowerCase(),
+    phone:               c.phone ?? '',
+    city:                c.city ?? '',
+    nakshatra:           c.nakshatra ?? '',
+    preferred_language:  c.preferred_language ?? '',
+    firstSeen:           c.created_at as string,
+    lastSeen,
+    darsanamCount:       darsanamCountMap[c.id] ?? 0,
+    eventCount:          eventCountMap[c.id]    ?? 0,
+    totalDakshina:       dakshinaMap[c.id]      ?? 0,
+    photoUrl:            photoMap[c.id]         ?? null,
+    tags: [
+      ...(darsanamCountMap[c.id] ? ['Darsanam'] : []),
+      ...(eventCountMap[c.id]    ? ['Event']    : []),
+    ],
+  };
+}).sort((a: any, b: any) => b.lastSeen.localeCompare(a.lastSeen));
+---
+
+<AdminLayout title="Devotee CRM">
+  <DevoteeCRM client:load data={devotees} />
+</AdminLayout>

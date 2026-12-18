@@ -1,63 +1,50 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import ProfileLayout from '../../layouts/ProfileLayout.astro';
 ---
 
-<Layout title="Ambotti Thampuran — Founder" description="Founder, Naaga Foundation.">
-  <section class="profile-hero">
-    <div class="avatar" aria-hidden="true">&#9673;</div>
-    <h1>Ambotti Thampuran</h1>
-    <p class="role">Founder</p>
-  </section>
+<ProfileLayout
+  title="Ambotti Thampuran — Founder | Naaga Foundation"
+  description="Founder of Naaga Foundation and custodian of a sacred Naaga lineage."
+  name="Ambotti Thampuran"
+  role="Founder"
+  photo="/images/Ambotti.jpeg"
+  photoPosition="center 10%"
+>
+  <p class="profile-lead">
+    Ambotti Thampuran carries forward a sacred lineage devoted to the protection and
+    continuation of Naaga tradition. Born into a family entrusted for
+    generations with temple guardianship and ritual authority, he has spent his life
+    preserving ancient rites exactly as they were handed down — the mantras, the
+    offerings, the sacred procedures that keep these practices alive and effective for
+    the devotees who come seeking them.
+  </p>
 
-  <section class="section copy">
-    <p class="placeholder-note">Bio to be added.</p>
-    <a href="/team" class="back-link">&larr; Back to Our Team</a>
-  </section>
-</Layout>
+  <p>
+    Naaga Foundation was founded in that same spirit: to gather what has scattered —
+    the homams, the rituals, the oral knowledge of Naaga worship — into one
+    living source, available to every devotee who seeks it, wherever they are.
+  </p>
 
-<style>
-.profile-hero {
-  text-align: center;
-  padding: 10rem 1.5rem 2rem;
-}
+  <p>
+    Beyond ritual, Ambotti Thampuran is known for his compassionate, patient presence
+    with devotees who arrive carrying long-unresolved burdens. Through
+    <a href="/athmeeya-darsanam">Athmeeya Darsanam</a> and
+    <a href="/private-consultation">Private Consultation</a>, he offers not just
+    prediction but clarity — helping each person understand not only what may lie
+    ahead, but what to do next.
+  </p>
 
-.avatar {
-  font-size: 3rem;
-  color: var(--bronze-light);
-  margin-bottom: 1rem;
-}
+  <blockquote class="profile-quote">
+    "Our duty is to preserve what the ancestors entrusted to us — not just the
+    rituals, but the living spiritual power that flows through them. When someone
+    comes seeking help, they are seeking more than a ceremony. We hold that trust,
+    and we pass it forward."
+  </blockquote>
 
-.profile-hero h1 {
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-  margin-bottom: 0.4rem;
-}
-
-.role {
-  font-family: 'Cinzel', serif;
-  color: var(--bronze-light);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 0.9rem;
-}
-
-.copy {
-  text-align: center;
-}
-
-.placeholder-note {
-  font-size: 0.9rem;
-  color: var(--text-faint);
-  font-style: italic;
-  margin-bottom: 2rem;
-}
-
-.back-link {
-  color: var(--jade-glow);
-  text-decoration: none;
-  font-size: 0.9rem;
-}
-
-.back-link:hover {
-  text-decoration: underline;
-}
-</style>
+  <ul class="profile-highlights">
+    <li>Custodian of a multi-generational Naaga ritual lineage</li>
+    <li>Founder, Naaga Foundation</li>
+    <li>Conducts Athmeeya Darsanam and Private Consultation</li>
+    <li>Oversees homams, poojas, and Kavu (sacred grove) preservation guidance</li>
+  </ul>
+</ProfileLayout>

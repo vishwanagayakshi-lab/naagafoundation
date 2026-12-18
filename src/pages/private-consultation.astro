@@ -1,0 +1,762 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { supabaseAdmin } from '@/lib/supabase';
+
+const FAQ_ITEMS = [
+  {
+    q: 'What is a Private Consultation, really?',
+    a: 'It is not a horoscope reading, and it does not require your birth details or your past. The moment you bring a sincere question — held with real intent — becomes what is read. What Ambotti Thampuran sees at that exact moment is treated as a mirror of the actual state of the situation you are asking about.',
+  },
+  {
+    q: 'How do the answers arrive?',
+    a: 'Not through calculation alone, and not through cold reading. Ambotti Thampuran reads the configuration of that moment while in direct connection with the divine. What is seen is translated into guidance you can actually use.',
+  },
+  {
+    q: 'How should I frame my question?',
+    a: 'Specific and honest, not vague. "Why does this keep happening in my career" works better than "will I be successful." Naming the actual situation — the relationship, the decision, the recurring block — gives the reading something real to address.',
+  },
+  {
+    q: 'What kinds of things can I ask about?',
+    a: 'Health that doesn’t resolve. Relationships that repeat the same pattern. Business or career decisions you can’t get clarity on. Family and ancestral patterns. Any point in life where something keeps stalling and you don’t know why.',
+  },
+  {
+    q: 'Why do I face problems I don’t feel I caused in this life?',
+    a: 'Not everything you carry originated with something you did. Some patterns are inherited — carried through ancestral lines, or from before this birth — and surface in your life as blocks you had no direct hand in creating. This is one of the most common things a session like this uncovers: the cause sits further back than the person expects.',
+  },
+  {
+    q: 'Can all problems be solved?',
+    a: 'No — and that honesty matters more than a reassuring yes. Some problems resolve once their root is understood and the right corrective action is taken. Others are not meant to be solved at all — they are meant to be gone through. This process’s value is in telling you which is which.',
+  },
+  {
+    q: 'Can I ask about more than myself?',
+    a: 'Yes. One person registers and attends the session, but you may bring a question concerning yourself and up to three immediate family members — father, mother, son, daughter, brother, or sister. This is not for extended family or friends; anyone outside your immediate family is warmly welcome to register for a session of their own.',
+  },
+];
+
+const today = new Date().toISOString().slice(0, 10);
+let consultationEvents: any[] = [];
+try {
+  const { data } = await supabaseAdmin
+    .from('events')
+    .select('id, name, event_date, event_end_date, event_time, location')
+    .eq('category', 'consultation')
+    .eq('is_active', true)
+    .or(`event_date.is.null,event_end_date.gte.${today},and(event_end_date.is.null,event_date.gte.${today})`)
+    .order('event_date', { ascending: true, nullsFirst: false });
+  consultationEvents = data ?? [];
+} catch (e) {
+  console.error('Private Consultation: could not load events (Supabase not configured yet?)', e);
+}
+---
+
+<Layout
+  title="Private Consultation with Ambotti Thampuran"
+  description="An in-person consultation with Ambotti Thampuran for long-carried, deep-rooted problems — health, relationships, career — that have not resolved through conventional means."
+>
+  <section class="hero">
+    <div class="hero-photo" style="background-image:url('/images/Ambotti-consultation-hero.jpg')"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <span class="eyebrow">Private Consultation</span>
+      <h1>Private Consultation</h1>
+      <p class="by-line">by Ambotti Thampuran</p>
+      <p class="hero-copy">
+        For when you have carried a problem for too long — and you alone can no longer
+        carry it further. Through traditional methods of spiritual insight, Ambotti Thampuran
+        reads the configuration of the present moment and offers guidance drawn from it.
+      </p>
+      <p class="emphasis">
+        One 45-minute in-person session, for you — and, if you wish, a question on
+        behalf of your immediate family (parents, children, or siblings).
+      </p>
+      <a href="#apply" class="btn btn-primary-gold">Apply for a Session</a>
+    </div>
+  </section>
+
+  <section class="portrait-section">
+    <div class="portrait-frame">
+      <img src="/images/Ambotti-consultation-portrait-centered.jpg" alt="Ambotti Thampuran" />
+      <p class="portrait-caption">Ambotti Thampuran &middot; Naaga Foundation</p>
+    </div>
+  </section>
+
+  <section class="section quote-section">
+    <div class="quote-card">
+      <p>"The answer is already here. This is simply the discipline of listening."</p>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section">
+      <p class="eyebrow center">Open to Everyone</p>
+      <h2 class="center">Who Is This For?</h2>
+      <p class="intro-text">
+        This consultation is for everyone — anyone may come. Some arrive carrying a
+        problem they've lived with for years; others simply want clarity on a decision
+        or a situation that feels unclear. There is no bar to entry and no situation
+        too small. Whatever has brought you here, you are welcome.
+      </p>
+      <div class="checklist">
+        {[
+          'A situation in your life that has felt stuck despite your genuine effort',
+          'A decision you would like more clarity on before you act',
+          'A long-carried concern you have never had the chance to put into words',
+          'A sense that something beyond the visible may be at play',
+          'Simply a wish to place a question in the hands of the divine',
+        ].map((item) => (
+          <div class="checklist-item">
+            <span class="check">&#10003;</span>
+            <p>{item}</p>
+          </div>
+        ))}
+      </div>
+      <div class="callout">
+        <p><strong>Come as you are.</strong> Bring whatever you are carrying, large or small — the sincerity you bring is what matters, not the size of the problem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow center">Questions We're Often Asked</p>
+    <h2 class="center">Understanding the Process</h2>
+    <div class="faq-list">
+      {FAQ_ITEMS.map((item) => (
+        <details class="faq-item">
+          <summary>
+            <span>{item.q}</span>
+            <span class="plus">+</span>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section">
+      <p class="eyebrow center">Before You Register</p>
+      <h2 class="center">Terms &amp; Conditions</h2>
+      <div class="terms-list">
+        {[
+          ['1', 'One Registrant, Immediate Family Only', 'One person registers and attends each session. You may bring a question concerning yourself and up to 3 immediate family members only — father, mother, son, daughter, brother, or sister. Extended family, friends, or anyone else is warmly welcome to register for a session of their own.'],
+          ['2', 'Session Duration — 45 Minutes', 'Each session is allocated a maximum of 45 minutes. Come prepared with your questions written down.'],
+          ['3', 'Arrive 30 Minutes Before Your Appointment', 'All attendees must arrive 30 minutes prior to their scheduled session — this time is used by a translator to sit with you. Late arrivals may result in rescheduling.'],
+          ['4', 'Translation &amp; Language', 'The session is conducted in Malayalam or Tamil. A translator is available for those who need it. Please indicate your language at the time of registration.'],
+          ['5', 'This Is Spiritual Guidance, Not Prediction', 'The session offers guidance received through traditional spiritual insight in the present moment. It is not a prediction of future events, nor a guarantee of specific outcomes.'],
+          ['6', 'Outcomes Cannot Be Guaranteed', 'Guidance is given in good faith through a sacred process. The application of that guidance — and the karmic unfolding thereafter — remains in the hands of the individual and the divine.'],
+          ['7', 'Come Only When Ready', 'If you are not sure about the process, or do not trust it, please do not register yet. Wait until you feel genuinely called.'],
+          ['8', 'Sincere Intent Required', 'This space is held for those with genuine need. Registrations made out of curiosity, testing, or challenge will be respectfully declined.'],
+          ['9', 'Your Information is Sacred', 'All personal information shared during registration is held in confidence. It will not be shared with any third party.'],
+          ['10', 'Right to Decline, Reschedule, or Cancel', 'Naaga Foundation reserves the right to decline, reschedule, or cancel a session at its discretion. If we cancel a confirmed session for any reason, any Dakshina already paid will be refunded in full within 14 working days.'],
+          ['11', 'Dakshina', 'A Dakshina (offering) is requested for each session — the amount is shared with you once your application is reviewed.'],
+          ['12', 'Cancellation &amp; Refund', 'Dakshina is a voluntary sacred offering and is non-refundable if you cancel, except in genuine exceptional circumstances (illness, bereavement, and similar), which we review compassionately case by case.'],
+          ['13', 'In Person Only', 'All private consultations take place in person — the exact location is shared once your session is confirmed. Online consultations are not available for this service.'],
+          ['14', 'Session Audio Recording', 'Naaga Foundation may record the session audio for internal purposes only. These recordings are kept strictly confidential and are not shared with any third party. Attendees are not permitted to make their own recording of the session.'],
+        ].map(([n, q, a]) => (
+          <details class="terms-item">
+            <summary>
+              <span class="num">{n}</span>
+              <span class="q" set:html={q} />
+              <span class="plus">+</span>
+            </summary>
+            <p set:html={a} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="apply" class="section apply-section">
+    <div class="apply-heading">
+      <h2>Ready to Register?</h2>
+      <p>Fill in the form with care and honesty — your own question is required; questions for up to 3 immediate family members are optional. We will review your submission and reach out to confirm your appointment. The Dakshina amount will be shared with you once your application is reviewed.</p>
+    </div>
+
+    <div id="success-panel" class="hidden success-panel">
+      <h3>Thank You!</h3>
+      <p>Your application has been received. We will review it and be in touch shortly to confirm your appointment. A confirmation has been sent to your email.</p>
+      <button type="button" id="submit-another" class="btn btn-outline">Submit Another Application</button>
+    </div>
+
+    <form id="consultation-form" novalidate>
+      <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" />
+
+      <div id="error-banner" class="hidden error-banner" role="alert">
+        <strong>Please correct the errors below and resubmit.</strong>
+        <p id="err-duplicate" class="hidden">You've already applied for this session with this email/phone. You're welcome to apply for a different session.</p>
+        <p id="err-preferred_dates" class="hidden">Please select a session.</p>
+        <p id="err-photo" class="hidden">Please upload a clear face photo (max 5 MB).</p>
+        <p id="err-question" class="hidden">Please enter your question.</p>
+        <p id="err-family" class="hidden">Please fill in a name, relation, and question for each family member you add (or leave all three blank).</p>
+        <p id="err-submit" class="hidden">An unexpected error occurred. Please try again.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="full_name">Full Name *</label>
+          <input type="text" name="full_name" id="full_name" required minlength="2" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="email_address">Email Address *</label>
+          <input type="email" name="email_address" id="email_address" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="contact_number">Contact Number *</label>
+          <input type="tel" name="contact_number" id="contact_number" required autocomplete="tel" />
+        </div>
+        <div class="field">
+          <label for="city_of_residence">City of Residence *</label>
+          <input type="text" name="city_of_residence" id="city_of_residence" required autocomplete="address-level2" />
+        </div>
+        <div class="field">
+          <label for="preferred_language">Preferred Language *</label>
+          <select id="preferred_language" name="preferred_language" required>
+            <option selected>English</option>
+            <option>Tamil</option>
+            <option>Malayalam</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nakshatra">Nakshatra (if known)</label>
+          <input type="text" name="nakshatra" id="nakshatra" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="question">Your Question *</label>
+        <textarea name="question" id="question" required minlength="5" rows="3" placeholder="Name the situation you want guidance on — specific and honest."></textarea>
+      </div>
+
+      <div class="family-section">
+        <p class="family-heading">Asking on Behalf of Immediate Family <span class="hint">(optional, up to 3 more — father, mother, son, daughter, brother, or sister only)</span></p>
+        {[1, 2, 3].map((n) => (
+          <div class="family-block">
+            <div class="grid-2">
+              <div class="field">
+                <label for={`family_${n}_name`}>Name</label>
+                <input type="text" name={`family_${n}_name`} id={`family_${n}_name`} />
+              </div>
+              <div class="field">
+                <label for={`family_${n}_relation`}>Relation</label>
+                <select name={`family_${n}_relation`} id={`family_${n}_relation`}>
+                  <option value="" selected>— Select —</option>
+                  <option value="father">Father</option>
+                  <option value="mother">Mother</option>
+                  <option value="son">Son</option>
+                  <option value="daughter">Daughter</option>
+                  <option value="brother">Brother</option>
+                  <option value="sister">Sister</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for={`family_${n}_question`}>Their Question</label>
+              <textarea name={`family_${n}_question`} id={`family_${n}_question`} rows="2" placeholder="Their question — specific and honest."></textarea>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="field">
+        <label for="event_id">Upcoming Session *</label>
+        {consultationEvents.length > 0 ? (
+          <select name="event_id" id="event_id" required>
+            <option value="" disabled selected>— Select a session —</option>
+            {consultationEvents.map((ev) => (
+              <option value={ev.id}>
+                {ev.name}{ev.event_date ? ` — ${ev.event_date}` : ''}{ev.location ? ` · ${ev.location}` : ''}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <div class="field-placeholder">No upcoming sessions scheduled — please check back soon.</div>
+        )}
+      </div>
+
+      <div class="field">
+        <label for="photo">Your Photo * <span class="hint">— helps Ambotti Thampuran recognise you</span></label>
+        <input type="file" name="photo" id="photo" accept="image/*" required />
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" name="agreed_terms" required />
+        <span>I have read and agree to the <a href="#apply">Terms &amp; Conditions</a> above.</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" name="agreed_nature_of_reading" required />
+        <span>I understand this is a consultation grounded in spiritual insight and guidance, not a guaranteed prediction.</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" name="agreed_arrival_time" required />
+        <span>I understand I must arrive 30 minutes before my scheduled appointment.</span>
+      </label>
+
+      <button type="submit" class="btn btn-primary-gold">Submit Application</button>
+    </form>
+  </section>
+</Layout>
+
+<script>
+  const form = document.getElementById('consultation-form') as HTMLFormElement;
+  const successPanel = document.getElementById('success-panel');
+  const errorBanner = document.getElementById('error-banner');
+  const submitAnother = document.getElementById('submit-another');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBanner?.classList.add('hidden');
+    document.getElementById('err-duplicate')?.classList.add('hidden');
+    document.getElementById('err-preferred_dates')?.classList.add('hidden');
+    document.getElementById('err-photo')?.classList.add('hidden');
+    document.getElementById('err-question')?.classList.add('hidden');
+    document.getElementById('err-family')?.classList.add('hidden');
+    document.getElementById('err-submit')?.classList.add('hidden');
+
+    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+
+    try {
+      const res = await fetch('/api/private-consultation-submit', { method: 'POST', body: new FormData(form) });
+      const json = await res.json();
+      if (!json.ok) {
+        const errs: string[] = json.errors ?? ['submit'];
+        let shown = false;
+        for (const key of ['duplicate', 'preferred_dates', 'photo', 'question', 'family']) {
+          if (errs.includes(key)) { document.getElementById(`err-${key}`)?.classList.remove('hidden'); shown = true; }
+        }
+        if (!shown) document.getElementById('err-submit')?.classList.remove('hidden');
+        errorBanner?.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Application';
+        return;
+      }
+      form.classList.add('hidden');
+      successPanel?.classList.remove('hidden');
+    } catch {
+      document.getElementById('err-submit')?.classList.remove('hidden');
+      errorBanner?.classList.remove('hidden');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Application';
+    }
+  });
+
+  submitAnother?.addEventListener('click', () => {
+    form?.reset();
+    form?.classList.remove('hidden');
+    successPanel?.classList.add('hidden');
+  });
+</script>
+
+<style>
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10rem 1.5rem 4rem;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 20%;
+  opacity: 0.4;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 15, 12, 0.55) 0%, rgba(10, 15, 12, 0.88) 60%, var(--bg-base) 100%);
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 25% 20%, rgba(63, 174, 132, 0.18) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-content {
+  z-index: 2;
+}
+
+.portrait-section {
+  background: var(--bg-base);
+  padding: 0 1.5rem 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.portrait-frame {
+  max-width: clamp(280px, 32vw, 480px);
+  text-align: center;
+}
+
+.portrait-frame img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--border-light), 0 20px 45px rgba(0, 0, 0, 0.5);
+}
+
+.portrait-caption {
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+
+.hero-content {
+  position: relative;
+  max-width: 680px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.6rem 0 0.2rem;
+}
+
+.by-line {
+  font-family: 'Cinzel', serif;
+  color: var(--bronze-light);
+  letter-spacing: 0.08em;
+  margin-bottom: 1.8rem;
+}
+
+.hero-copy {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+}
+
+.hero .emphasis {
+  color: var(--text-light);
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+
+.quote-section {
+  text-align: center;
+  max-width: 700px;
+}
+
+.quote-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+.quote-card p {
+  font-style: italic;
+  color: var(--text-light);
+  font-size: 1.1rem;
+}
+
+.center {
+  text-align: center;
+}
+
+h2.center, p.eyebrow.center {
+  display: block;
+}
+
+.section h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 1.8rem;
+}
+
+.intro-text {
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  text-align: center;
+}
+
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-width: 760px;
+  margin: 0 auto 2rem;
+}
+
+.checklist-item {
+  display: flex;
+  gap: 0.8rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+}
+
+.checklist-item .check {
+  color: var(--jade-glow);
+  flex-shrink: 0;
+}
+
+.checklist-item p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.callout {
+  max-width: 700px;
+  margin: 0 auto;
+  background: rgba(180, 130, 62, 0.08);
+  border: 1px solid rgba(180, 130, 62, 0.25);
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.callout p {
+  color: var(--text-muted);
+}
+
+.callout strong {
+  color: var(--bronze-light);
+}
+
+.faq-list, .terms-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.faq-item, .terms-item {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.faq-item summary, .terms-item summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.faq-item summary::-webkit-details-marker, .terms-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary span:first-child, .terms-item summary .q {
+  flex: 1;
+}
+
+.terms-item .num {
+  flex-shrink: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: rgba(180, 130, 62, 0.15);
+  color: var(--bronze-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.plus {
+  color: var(--bronze-light);
+  transition: transform 0.2s ease;
+}
+
+details[open] .plus {
+  transform: rotate(45deg);
+}
+
+.faq-item p, .terms-item p {
+  padding: 0 1.5rem 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.apply-section {
+  max-width: 700px;
+}
+
+.apply-heading {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.apply-heading p {
+  color: var(--text-muted);
+  margin-top: 0.8rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.success-panel {
+  text-align: center;
+  background: var(--bg-panel);
+  border: 1px solid var(--jade);
+  border-radius: 8px;
+  padding: 2.5rem;
+}
+
+.success-panel h3 {
+  color: var(--jade-glow);
+  margin-bottom: 0.8rem;
+}
+
+.success-panel p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.error-banner {
+  background: rgba(139, 26, 26, 0.12);
+  border: 1px solid rgba(139, 26, 26, 0.4);
+  color: #e8a0a0;
+  padding: 1rem 1.2rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.honeypot {
+  display: none !important;
+  position: absolute;
+  left: -9999px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+}
+
+.field {
+  margin-bottom: 1.4rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.field label .hint {
+  text-transform: none;
+  letter-spacing: normal;
+  opacity: 0.7;
+  font-size: 0.8rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  color: var(--text-light);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.95rem;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--jade);
+}
+
+.family-section {
+  margin-bottom: 1.4rem;
+  padding: 1.2rem 1.4rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+}
+
+.family-heading {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.family-heading .hint {
+  display: block;
+  text-transform: none;
+  letter-spacing: normal;
+  opacity: 0.7;
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+}
+
+.family-block {
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.family-block:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.field-placeholder {
+  padding: 0.75rem 1rem;
+  color: var(--text-faint);
+  font-size: 0.9rem;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  margin-top: 0.2rem;
+}
+
+.checkbox-row a {
+  color: var(--jade-glow);
+}
+
+form button[type="submit"] {
+  width: 100%;
+  border: none;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 700px) {
+  .checklist, .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
