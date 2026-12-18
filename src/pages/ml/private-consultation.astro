@@ -1,0 +1,764 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { supabaseAdmin } from '@/lib/supabase';
+
+const FAQ_ITEMS = [
+  {
+    q: 'ഒരു സ്വകാര്യ കൂടിയാലോചന എന്താണ്, യഥാർത്ഥത്തിൽ?',
+    a: 'ഇത് ഒരു ജാതകം നോക്കലല്ല, നിങ്ങളുടെ ജനന വിവരങ്ങളോ ഭൂതകാലമോ ആവശ്യമില്ല. നിങ്ങൾ ആത്മാർത്ഥമായ ഉദ്ദേശത്തോടെ കൊണ്ടുവരുന്ന ചോദ്യത്തിന്റെ നിമിഷമാണ് വായിക്കപ്പെടുന്നത്. ആ കൃത്യ നിമിഷത്തിൽ അംബോട്ടി തമ്പുരാൻ കാണുന്നത്, നിങ്ങൾ ചോദിക്കുന്ന സാഹചര്യത്തിന്റെ യഥാർത്ഥ അവസ്ഥയുടെ ഒരു കണ്ണാടിയായി കണക്കാക്കപ്പെടുന്നു.',
+  },
+  {
+    q: 'ഉത്തരങ്ങൾ എങ്ങനെയാണ് ലഭിക്കുന്നത്?',
+    a: 'കേവലം കണക്കുകൂട്ടലിലൂടെയല്ല, തണുത്ത വായനയിലൂടെയുമല്ല. ദിവ്യവുമായി നേരിട്ട് ബന്ധപ്പെട്ടിരിക്കെ അംബോട്ടി തമ്പുരാൻ ആ നിമിഷത്തിന്റെ ക്രമീകരണം വായിക്കുന്നു. കാണപ്പെടുന്നത് നിങ്ങൾക്ക് യഥാർത്ഥത്തിൽ ഉപയോഗിക്കാവുന്ന മാർഗനിർദേശമായി വിവർത്തനം ചെയ്യപ്പെടുന്നു.',
+  },
+  {
+    q: 'എന്റെ ചോദ്യം എങ്ങനെ രൂപപ്പെടുത്തണം?',
+    a: 'വ്യക്തവും സത്യസന്ധവുമായിരിക്കണം, അവ്യക്തമാകരുത്. "ഞാൻ വിജയിക്കുമോ" എന്നതിനേക്കാൾ "എന്റെ തൊഴിലിൽ ഇത് വീണ്ടും വീണ്ടും സംഭവിക്കുന്നത് എന്തുകൊണ്ട്" എന്നത് കൂടുതൽ ഫലപ്രദമാണ്. യഥാർത്ഥ സാഹചര്യം — ബന്ധം, തീരുമാനം, ആവർത്തിച്ചുവരുന്ന തടസ്സം — പേരെടുത്തു പറയുന്നത് വായനയ്ക്ക് അഭിസംബോധന ചെയ്യാൻ യഥാർത്ഥമായ എന്തെങ്കിലും നൽകുന്നു.',
+  },
+  {
+    q: 'ഏതൊക്കെ കാര്യങ്ങളെക്കുറിച്ച് എനിക്ക് ചോദിക്കാം?',
+    a: 'പരിഹരിക്കപ്പെടാത്ത ആരോഗ്യപ്രശ്നങ്ങൾ. ഒരേ രീതി ആവർത്തിക്കുന്ന ബന്ധങ്ങൾ. വ്യക്തത ലഭിക്കാത്ത ബിസിനസ് അല്ലെങ്കിൽ തൊഴിൽ തീരുമാനങ്ങൾ. കുടുംബപരവും പൈതൃകപരവുമായ രീതികൾ. എന്തുകൊണ്ടെന്നറിയാതെ എന്തെങ്കിലും മുടങ്ങിനിൽക്കുന്ന ജീവിതത്തിലെ ഏത് ഘട്ടവും.',
+  },
+  {
+    q: 'ഈ ജന്മത്തിൽ ഞാൻ ഉണ്ടാക്കിയെന്ന് തോന്നാത്ത പ്രശ്നങ്ങൾ എന്തുകൊണ്ട് നേരിടേണ്ടിവരുന്നു?',
+    a: 'നിങ്ങൾ വഹിക്കുന്നതെല്ലാം നിങ്ങൾ ചെയ്ത എന്തെങ്കിലുമൊന്നിൽ നിന്ന് ഉത്ഭവിച്ചതല്ല. ചില രീതികൾ പൈതൃകമായി ലഭിച്ചതാണ് — പൂർവിക പരമ്പരയിലൂടെയോ ഈ ജന്മത്തിനു മുമ്പിൽ നിന്നോ കൈമാറിവന്നത് — നിങ്ങൾ നേരിട്ട് സൃഷ്ടിക്കാത്ത തടസ്സങ്ങളായി നിങ്ങളുടെ ജീവിതത്തിൽ പ്രത്യക്ഷപ്പെടുന്നു. ഇത്തരമൊരു സെഷൻ വെളിപ്പെടുത്തുന്ന ഏറ്റവും സാധാരണമായ കാര്യങ്ങളിലൊന്നാണിത്: കാരണം ഒരാൾ പ്രതീക്ഷിക്കുന്നതിലും പിന്നിലാണ്.',
+  },
+  {
+    q: 'എല്ലാ പ്രശ്നങ്ങളും പരിഹരിക്കാൻ കഴിയുമോ?',
+    a: 'ഇല്ല — ആ സത്യസന്ധത ആശ്വാസകരമായ ഒരു "ഉവ്വ്" എന്നതിനേക്കാൾ പ്രധാനമാണ്. ചില പ്രശ്നങ്ങൾ അവയുടെ മൂലകാരണം മനസ്സിലാക്കുകയും ശരിയായ തിരുത്തൽ നടപടി സ്വീകരിക്കുകയും ചെയ്യുമ്പോൾ പരിഹരിക്കപ്പെടുന്നു. മറ്റുചിലത് ഒരിക്കലും പരിഹരിക്കാൻ ഉദ്ദേശിച്ചുള്ളതല്ല — അവ അനുഭവിച്ചുതീർക്കാൻ ഉദ്ദേശിച്ചുള്ളതാണ്. ഏതാണ് ഏതെന്ന് പറഞ്ഞുതരുന്നതിലാണ് ഈ പ്രക്രിയയുടെ മൂല്യം.',
+  },
+  {
+    q: 'എനിക്ക് മാത്രമല്ലാതെ മറ്റുള്ളവർക്കുവേണ്ടിയും ചോദിക്കാമോ?',
+    a: 'അതെ. ഒരാൾ രജിസ്റ്റർ ചെയ്ത് സെഷനിൽ പങ്കെടുക്കുന്നു, എന്നാൽ നിങ്ങൾക്കും പരമാവധി മൂന്ന് അടുത്ത കുടുംബാംഗങ്ങൾക്കുംവേണ്ടി — അച്ഛൻ, അമ്മ, മകൻ, മകൾ, സഹോദരൻ, അല്ലെങ്കിൽ സഹോദരി — ഒരു ചോദ്യം കൊണ്ടുവരാം. ഇത് വിപുലമായ കുടുംബത്തിനോ സുഹൃത്തുക്കൾക്കോ ഉള്ളതല്ല; നിങ്ങളുടെ അടുത്ത കുടുംബത്തിനു പുറത്തുള്ള ആർക്കും സ്വന്തമായി ഒരു സെഷനിൽ രജിസ്റ്റർ ചെയ്യാൻ സ്വാഗതം.',
+  },
+];
+
+const today = new Date().toISOString().slice(0, 10);
+let consultationEvents: any[] = [];
+try {
+  const { data } = await supabaseAdmin
+    .from('events')
+    .select('id, name, event_date, event_end_date, event_time, location')
+    .eq('category', 'consultation')
+    .eq('is_active', true)
+    .or(`event_date.is.null,event_end_date.gte.${today},and(event_end_date.is.null,event_date.gte.${today})`)
+    .order('event_date', { ascending: true, nullsFirst: false });
+  consultationEvents = data ?? [];
+} catch (e) {
+  console.error('Private Consultation (ml): could not load events (Supabase not configured yet?)', e);
+}
+---
+
+<Layout
+  title="അംബോട്ടി തമ്പുരാനുമായുള്ള സ്വകാര്യ കൂടിയാലോചന"
+  description="ആരോഗ്യം, ബന്ധങ്ങൾ, തൊഴിൽ തുടങ്ങി പരമ്പരാഗത മാർഗങ്ങളിലൂടെ പരിഹരിക്കപ്പെടാത്ത, ദീർഘകാലമായി നിലനിൽക്കുന്ന ആഴത്തിലുള്ള പ്രശ്നങ്ങൾക്കായി അംബോട്ടി തമ്പുരാനുമായി നേരിട്ടുള്ള കൂടിയാലോചന."
+>
+  <section class="hero">
+    <div class="hero-photo" style="background-image:url('/images/Ambotti-consultation-hero.jpg')"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <span class="eyebrow">സ്വകാര്യ കൂടിയാലോചന</span>
+      <h1>സ്വകാര്യ കൂടിയാലോചന</h1>
+      <p class="by-line">അംബോട്ടി തമ്പുരാൻ നൽകുന്നത്</p>
+      <p class="hero-copy">
+        വളരെക്കാലമായി ഒരു പ്രശ്നം വഹിച്ചുനടക്കുകയും, ഇനി ഒറ്റയ്ക്ക് അത് മുന്നോട്ടുകൊണ്ടുപോകാൻ
+        കഴിയാതിരിക്കുകയും ചെയ്യുമ്പോൾ. പരമ്പരാഗത ആത്മീയ ഉൾക്കാഴ്ചയുടെ രീതികളിലൂടെ, അംബോട്ടി
+        തമ്പുരാൻ വർത്തമാന നിമിഷത്തിന്റെ ക്രമീകരണം വായിക്കുകയും അതിൽ നിന്ന് മാർഗനിർദേശം
+        നൽകുകയും ചെയ്യുന്നു.
+      </p>
+      <p class="emphasis">
+        നിങ്ങൾക്കായി ഒരു 45 മിനിറ്റ് നേരിട്ടുള്ള സെഷൻ — കൂടാതെ, നിങ്ങൾ ആഗ്രഹിക്കുന്നെങ്കിൽ,
+        നിങ്ങളുടെ അടുത്ത കുടുംബാംഗത്തിന് (മാതാപിതാക്കൾ, മക്കൾ, സഹോദരങ്ങൾ) വേണ്ടി ഒരു ചോദ്യം.
+      </p>
+      <a href="#apply" class="btn btn-primary-gold">സെഷനായി അപേക്ഷിക്കൂ</a>
+    </div>
+  </section>
+
+  <section class="portrait-section">
+    <div class="portrait-frame">
+      <img src="/images/Ambotti-consultation-portrait-centered.jpg" alt="അംബോട്ടി തമ്പുരാൻ" />
+      <p class="portrait-caption">അംബോട്ടി തമ്പുരാൻ &middot; നാഗ ഫൗണ്ടേഷൻ</p>
+    </div>
+  </section>
+
+  <section class="section quote-section">
+    <div class="quote-card">
+      <p>"ഉത്തരം ഇതിനകം ഇവിടെയുണ്ട്. ഇത് കേൾക്കാനുള്ള അച്ചടക്കം മാത്രമാണ്."</p>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section">
+      <p class="eyebrow center">എല്ലാവർക്കുമായി തുറന്നത്</p>
+      <h2 class="center">ഇത് ആർക്കുവേണ്ടിയാണ്?</h2>
+      <p class="intro-text">
+        ഈ കൂടിയാലോചന എല്ലാവർക്കുമായുള്ളതാണ് — ആർക്കും വരാം. ചിലർ വർഷങ്ങളായി
+        ജീവിച്ചുവരുന്ന ഒരു പ്രശ്നവുമായി എത്തുന്നു; മറ്റുചിലർക്ക് അവ്യക്തമായി തോന്നുന്ന
+        ഒരു തീരുമാനത്തിലോ സാഹചര്യത്തിലോ വ്യക്തത വേണം. പ്രവേശനത്തിന് തടസ്സമില്ല,
+        ചെറുതായ ഒരു സാഹചര്യവുമില്ല. നിങ്ങളെ ഇവിടെ എത്തിച്ചത് എന്തായാലും, നിങ്ങൾക്ക്
+        സ്വാഗതം.
+      </p>
+      <div class="checklist">
+        {[
+          'ആത്മാർത്ഥമായ ശ്രമം നടത്തിയിട്ടും കുടുങ്ങിനിൽക്കുന്നതായി തോന്നുന്ന ഒരു ജീവിത സാഹചര്യം',
+          'പ്രവർത്തിക്കുന്നതിനുമുമ്പ് കൂടുതൽ വ്യക്തത വേണമെന്ന് ആഗ്രഹിക്കുന്ന ഒരു തീരുമാനം',
+          'വാക്കുകളിലാക്കാൻ ഇതുവരെ അവസരം ലഭിക്കാത്ത, വളരെക്കാലമായി വഹിക്കുന്ന ഒരു ആശങ്ക',
+          'ദൃശ്യമായതിനപ്പുറം എന്തോ ഒന്ന് പ്രവർത്തിക്കുന്നുണ്ടെന്ന തോന്നൽ',
+          'ഒരു ചോദ്യം ദൈവത്തിന്റെ കൈകളിൽ സമർപ്പിക്കാനുള്ള വെറും ആഗ്രഹം',
+        ].map((item) => (
+          <div class="checklist-item">
+            <span class="check">&#10003;</span>
+            <p>{item}</p>
+          </div>
+        ))}
+      </div>
+      <div class="callout">
+        <p><strong>നിങ്ങൾ ആയിരിക്കുന്നതുപോലെ വരിക.</strong> നിങ്ങൾ വഹിക്കുന്നതെന്തും കൊണ്ടുവരിക, വലുതോ ചെറുതോ ആകട്ടെ — പ്രശ്നത്തിന്റെ വലിപ്പമല്ല, നിങ്ങൾ കൊണ്ടുവരുന്ന ആത്മാർത്ഥതയാണ് പ്രധാനം.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow center">പതിവായി ചോദിക്കുന്ന ചോദ്യങ്ങൾ</p>
+    <h2 class="center">പ്രക്രിയ മനസ്സിലാക്കുക</h2>
+    <div class="faq-list">
+      {FAQ_ITEMS.map((item) => (
+        <details class="faq-item">
+          <summary>
+            <span>{item.q}</span>
+            <span class="plus">+</span>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section">
+      <p class="eyebrow center">രജിസ്റ്റർ ചെയ്യുന്നതിനുമുമ്പ്</p>
+      <h2 class="center">നിബന്ധനകളും വ്യവസ്ഥകളും</h2>
+      <div class="terms-list">
+        {[
+          ['1', 'ഒരു രജിസ്ട്രന്റ്, അടുത്ത കുടുംബാംഗങ്ങൾ മാത്രം', 'ഓരോ സെഷനും ഒരാൾ രജിസ്റ്റർ ചെയ്ത് പങ്കെടുക്കുന്നു. നിങ്ങൾക്കും പരമാവധി 3 അടുത്ത കുടുംബാംഗങ്ങൾക്കുംവേണ്ടി മാത്രം — അച്ഛൻ, അമ്മ, മകൻ, മകൾ, സഹോദരൻ, അല്ലെങ്കിൽ സഹോദരി — ഒരു ചോദ്യം കൊണ്ടുവരാം. വിപുലമായ കുടുംബം, സുഹൃത്തുക്കൾ, അല്ലെങ്കിൽ മറ്റാർക്കും സ്വന്തമായി ഒരു സെഷനിൽ രജിസ്റ്റർ ചെയ്യാൻ സ്വാഗതം.'],
+          ['2', 'സെഷൻ ദൈർഘ്യം — 45 മിനിറ്റ്', 'ഓരോ സെഷനും പരമാവധി 45 മിനിറ്റ് അനുവദിച്ചിരിക്കുന്നു. നിങ്ങളുടെ ചോദ്യങ്ങൾ എഴുതി തയ്യാറായി വരിക.'],
+          ['3', 'നിങ്ങളുടെ അപ്പോയിന്റ്മെന്റിന് 30 മിനിറ്റ് മുമ്പ് എത്തുക', 'എല്ലാ പങ്കാളികളും അവരുടെ നിശ്ചിത സെഷന് 30 മിനിറ്റ് മുമ്പ് എത്തണം — ഈ സമയം ഒരു പരിഭാഷകൻ നിങ്ങളോടൊപ്പം ഇരിക്കാൻ ഉപയോഗിക്കുന്നു. വൈകി എത്തുന്നത് പുനഃക്രമീകരണത്തിന് കാരണമായേക്കാം.'],
+          ['4', 'പരിഭാഷയും ഭാഷയും', 'സെഷൻ മലയാളത്തിലോ തമിഴിലോ നടത്തപ്പെടുന്നു. ആവശ്യമുള്ളവർക്ക് ഒരു പരിഭാഷകൻ ലഭ്യമാണ്. രജിസ്ട്രേഷൻ സമയത്ത് നിങ്ങളുടെ ഭാഷ സൂചിപ്പിക്കുക.'],
+          ['5', 'ഇത് ആത്മീയ മാർഗനിർദേശമാണ്, പ്രവചനമല്ല', 'പരമ്പരാഗത ആത്മീയ ഉൾക്കാഴ്ചയിലൂടെ വർത്തമാന നിമിഷത്തിൽ ലഭിക്കുന്ന മാർഗനിർദേശമാണ് സെഷൻ നൽകുന്നത്. ഇത് ഭാവി സംഭവങ്ങളുടെ പ്രവചനമോ നിർദ്ദിഷ്ട ഫലങ്ങളുടെ ഉറപ്പോ അല്ല.'],
+          ['6', 'ഫലങ്ങൾ ഉറപ്പുനൽകാനാവില്ല', 'ഒരു പവിത്ര പ്രക്രിയയിലൂടെ നല്ല വിശ്വാസത്തോടെയാണ് മാർഗനിർദേശം നൽകുന്നത്. ആ മാർഗനിർദേശത്തിന്റെ പ്രയോഗവും അതിനുശേഷമുള്ള കർമ്മപരമായ വികാസവും വ്യക്തിയുടെയും ദൈവത്തിന്റെയും കൈകളിൽ തന്നെ നിലകൊള്ളുന്നു.'],
+          ['7', 'തയ്യാറായതിനുശേഷം മാത്രം വരിക', 'പ്രക്രിയയെക്കുറിച്ച് നിങ്ങൾക്ക് ഉറപ്പില്ലെങ്കിലോ അതിൽ വിശ്വാസമില്ലെങ്കിലോ, ദയവായി ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യരുത്. നിങ്ങൾക്ക് യഥാർത്ഥത്തിൽ തോന്നുന്നതുവരെ കാത്തിരിക്കുക.'],
+          ['8', 'ആത്മാർത്ഥമായ ഉദ്ദേശ്യം ആവശ്യമാണ്', 'യഥാർത്ഥ ആവശ്യമുള്ളവർക്കുവേണ്ടിയാണ് ഈ ഇടം കരുതിവച്ചിരിക്കുന്നത്. ജിജ്ഞാസയ്ക്കോ പരീക്ഷണത്തിനോ വെല്ലുവിളിക്കോ വേണ്ടി നടത്തുന്ന രജിസ്ട്രേഷനുകൾ മാന്യമായി നിരസിക്കപ്പെടും.'],
+          ['9', 'നിങ്ങളുടെ വിവരങ്ങൾ പവിത്രമാണ്', 'രജിസ്ട്രേഷൻ സമയത്ത് പങ്കിടുന്ന എല്ലാ വ്യക്തിഗത വിവരങ്ങളും രഹസ്യമായി സൂക്ഷിക്കുന്നു. അത് ഒരു മൂന്നാം കക്ഷിക്കും കൈമാറില്ല.'],
+          ['10', 'നിരസിക്കാനോ പുനഃക്രമീകരിക്കാനോ റദ്ദാക്കാനോ ഉള്ള അവകാശം', 'ഒരു സെഷൻ നിരസിക്കാനോ പുനഃക്രമീകരിക്കാനോ സ്വന്തം വിവേചനാധികാരപ്രകാരം റദ്ദാക്കാനോ നാഗ ഫൗണ്ടേഷൻ അവകാശം സംരക്ഷിക്കുന്നു. ഏതെങ്കിലും കാരണത്താൽ സ്ഥിരീകരിച്ച ഒരു സെഷൻ ഞങ്ങൾ റദ്ദാക്കിയാൽ, ഇതിനകം നൽകിയ ഏതൊരു ദക്ഷിണയും 14 പ്രവൃത്തി ദിവസങ്ങൾക്കുള്ളിൽ പൂർണ്ണമായി തിരികെ നൽകും.'],
+          ['11', 'ദക്ഷിണ', 'ഓരോ സെഷനും ഒരു ദക്ഷിണ (വഴിപാട്) അഭ്യർത്ഥിക്കുന്നു — നിങ്ങളുടെ അപേക്ഷ അവലോകനം ചെയ്തതിനുശേഷം തുക നിങ്ങളുമായി പങ്കിടും.'],
+          ['12', 'റദ്ദാക്കലും തിരിച്ചടവും', 'ദക്ഷിണ ഒരു സ്വമേധയാ ഉള്ള പവിത്ര വഴിപാടാണ്, നിങ്ങൾ റദ്ദാക്കിയാൽ തിരികെ ലഭിക്കില്ല, യഥാർത്ഥ അസാധാരണ സാഹചര്യങ്ങളൊഴികെ (രോഗം, വിയോഗം, സമാനമായവ), അവ ഞങ്ങൾ ഓരോ കേസും കരുണയോടെ അവലോകനം ചെയ്യുന്നു.'],
+          ['13', 'നേരിട്ട് മാത്രം', 'എല്ലാ സ്വകാര്യ കൂടിയാലോചനകളും നേരിട്ട് നടക്കുന്നു — നിങ്ങളുടെ സെഷൻ സ്ഥിരീകരിച്ചതിനുശേഷം കൃത്യമായ സ്ഥലം പങ്കിടും. ഈ സേവനത്തിന് ഓൺലൈൻ കൂടിയാലോചനകൾ ലഭ്യമല്ല.'],
+          ['14', 'സെഷൻ ഓഡിയോ റെക്കോർഡിംഗ്', 'ആന്തരിക ആവശ്യങ്ങൾക്കായി മാത്രം നാഗ ഫൗണ്ടേഷൻ സെഷൻ ഓഡിയോ റെക്കോർഡ് ചെയ്തേക്കാം. ഈ റെക്കോർഡിംഗുകൾ കർശനമായി രഹസ്യമായി സൂക്ഷിക്കുന്നു, ഒരു മൂന്നാം കക്ഷിക്കും കൈമാറില്ല. പങ്കാളികൾക്ക് സെഷന്റെ സ്വന്തം റെക്കോർഡിംഗ് നടത്താൻ അനുവാദമില്ല.'],
+        ].map(([n, q, a]) => (
+          <details class="terms-item">
+            <summary>
+              <span class="num">{n}</span>
+              <span class="q" set:html={q} />
+              <span class="plus">+</span>
+            </summary>
+            <p set:html={a} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="apply" class="section apply-section">
+    <div class="apply-heading">
+      <h2>രജിസ്റ്റർ ചെയ്യാൻ തയ്യാറാണോ?</h2>
+      <p>ശ്രദ്ധയോടെയും സത്യസന്ധതയോടെയും ഫോം പൂരിപ്പിക്കുക — നിങ്ങളുടെ സ്വന്തം ചോദ്യം ആവശ്യമാണ്; പരമാവധി 3 അടുത്ത കുടുംബാംഗങ്ങൾക്കുള്ള ചോദ്യങ്ങൾ ഐച്ഛികമാണ്. നിങ്ങളുടെ സമർപ്പണം ഞങ്ങൾ അവലോകനം ചെയ്ത് നിങ്ങളുടെ അപ്പോയിന്റ്മെന്റ് സ്ഥിരീകരിക്കാൻ ബന്ധപ്പെടും. അപേക്ഷ അവലോകനം ചെയ്തതിനുശേഷം ദക്ഷിണ തുക നിങ്ങളുമായി പങ്കിടും.</p>
+    </div>
+
+    <div id="success-panel" class="hidden success-panel">
+      <h3>നന്ദി!</h3>
+      <p>നിങ്ങളുടെ അപേക്ഷ ലഭിച്ചു. ഞങ്ങൾ അത് അവലോകനം ചെയ്ത് ഉടൻ നിങ്ങളുടെ അപ്പോയിന്റ്മെന്റ് സ്ഥിരീകരിക്കാൻ ബന്ധപ്പെടും. നിങ്ങളുടെ ഇമെയിലിലേക്ക് ഒരു സ്ഥിരീകരണം അയച്ചിട്ടുണ്ട്.</p>
+      <button type="button" id="submit-another" class="btn btn-outline">മറ്റൊരു അപേക്ഷ സമർപ്പിക്കൂ</button>
+    </div>
+
+    <form id="consultation-form" novalidate>
+      <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" />
+
+      <div id="error-banner" class="hidden error-banner" role="alert">
+        <strong>ദയവായി താഴെയുള്ള പിശകുകൾ ശരിയാക്കി വീണ്ടും സമർപ്പിക്കുക.</strong>
+        <p id="err-duplicate" class="hidden">ഈ ഇമെയിൽ/ഫോൺ ഉപയോഗിച്ച് നിങ്ങൾ ഇതിനകം ഈ സെഷനായി അപേക്ഷിച്ചിട്ടുണ്ട്. മറ്റൊരു സെഷനായി അപേക്ഷിക്കാൻ നിങ്ങൾക്ക് സ്വാഗതം.</p>
+        <p id="err-preferred_dates" class="hidden">ദയവായി ഒരു സെഷൻ തിരഞ്ഞെടുക്കുക.</p>
+        <p id="err-photo" class="hidden">ദയവായി വ്യക്തമായ മുഖഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക (പരമാവധി 5 MB).</p>
+        <p id="err-question" class="hidden">ദയവായി നിങ്ങളുടെ ചോദ്യം നൽകുക.</p>
+        <p id="err-family" class="hidden">നിങ്ങൾ ചേർക്കുന്ന ഓരോ കുടുംബാംഗത്തിനും പേര്, ബന്ധം, ചോദ്യം എന്നിവ പൂരിപ്പിക്കുക (അല്ലെങ്കിൽ മൂന്നും ശൂന്യമായി വിടുക).</p>
+        <p id="err-submit" class="hidden">അപ്രതീക്ഷിതമായ ഒരു പിശക് സംഭവിച്ചു. ദയവായി വീണ്ടും ശ്രമിക്കുക.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="full_name">മുഴുവൻ പേര് *</label>
+          <input type="text" name="full_name" id="full_name" required minlength="2" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="email_address">ഇമെയിൽ വിലാസം *</label>
+          <input type="email" name="email_address" id="email_address" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="contact_number">ബന്ധപ്പെടേണ്ട നമ്പർ *</label>
+          <input type="tel" name="contact_number" id="contact_number" required autocomplete="tel" />
+        </div>
+        <div class="field">
+          <label for="city_of_residence">താമസിക്കുന്ന നഗരം *</label>
+          <input type="text" name="city_of_residence" id="city_of_residence" required autocomplete="address-level2" />
+        </div>
+        <div class="field">
+          <label for="preferred_language">ഇഷ്ടപ്പെട്ട ഭാഷ *</label>
+          <select id="preferred_language" name="preferred_language" required>
+            <option value="English" selected>ഇംഗ്ലീഷ്</option>
+            <option value="Tamil">തമിഴ്</option>
+            <option value="Malayalam">മലയാളം</option>
+            <option value="Other">മറ്റുള്ളവ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nakshatra">നക്ഷത്രം (അറിയാമെങ്കിൽ)</label>
+          <input type="text" name="nakshatra" id="nakshatra" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="question">നിങ്ങളുടെ ചോദ്യം *</label>
+        <textarea name="question" id="question" required minlength="5" rows="3" placeholder="നിങ്ങൾക്ക് മാർഗനിർദേശം വേണ്ട സാഹചര്യം പറയുക — വ്യക്തവും സത്യസന്ധവുമായി."></textarea>
+      </div>
+
+      <div class="family-section">
+        <p class="family-heading">അടുത്ത കുടുംബത്തിനുവേണ്ടി ചോദിക്കുന്നു <span class="hint">(ഐച്ഛികം, പരമാവധി 3 പേർക്കുകൂടി — അച്ഛൻ, അമ്മ, മകൻ, മകൾ, സഹോദരൻ, അല്ലെങ്കിൽ സഹോദരി മാത്രം)</span></p>
+        {[1, 2, 3].map((n) => (
+          <div class="family-block">
+            <div class="grid-2">
+              <div class="field">
+                <label for={`family_${n}_name`}>പേര്</label>
+                <input type="text" name={`family_${n}_name`} id={`family_${n}_name`} />
+              </div>
+              <div class="field">
+                <label for={`family_${n}_relation`}>ബന്ധം</label>
+                <select name={`family_${n}_relation`} id={`family_${n}_relation`}>
+                  <option value="" selected>— തിരഞ്ഞെടുക്കുക —</option>
+                  <option value="father">അച്ഛൻ</option>
+                  <option value="mother">അമ്മ</option>
+                  <option value="son">മകൻ</option>
+                  <option value="daughter">മകൾ</option>
+                  <option value="brother">സഹോദരൻ</option>
+                  <option value="sister">സഹോദരി</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for={`family_${n}_question`}>അവരുടെ ചോദ്യം</label>
+              <textarea name={`family_${n}_question`} id={`family_${n}_question`} rows="2" placeholder="അവരുടെ ചോദ്യം — വ്യക്തവും സത്യസന്ധവുമായി."></textarea>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="field">
+        <label for="event_id">വരാനിരിക്കുന്ന സെഷൻ *</label>
+        {consultationEvents.length > 0 ? (
+          <select name="event_id" id="event_id" required>
+            <option value="" disabled selected>— ഒരു സെഷൻ തിരഞ്ഞെടുക്കുക —</option>
+            {consultationEvents.map((ev) => (
+              <option value={ev.id}>
+                {ev.name}{ev.event_date ? ` — ${ev.event_date}` : ''}{ev.location ? ` · ${ev.location}` : ''}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <div class="field-placeholder">വരാനിരിക്കുന്ന സെഷനുകളൊന്നും ഷെഡ്യൂൾ ചെയ്തിട്ടില്ല — ദയവായി പിന്നീട് പരിശോധിക്കുക.</div>
+        )}
+      </div>
+
+      <div class="field">
+        <label for="photo">നിങ്ങളുടെ ഫോട്ടോ * <span class="hint">— അംബോട്ടി തമ്പുരാന് നിങ്ങളെ തിരിച്ചറിയാൻ സഹായിക്കുന്നു</span></label>
+        <input type="file" name="photo" id="photo" accept="image/*" required />
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" name="agreed_terms" required />
+        <span>ഞാൻ മുകളിലുള്ള <a href="#apply">നിബന്ധനകളും വ്യവസ്ഥകളും</a> വായിക്കുകയും സമ്മതിക്കുകയും ചെയ്തു.</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" name="agreed_nature_of_reading" required />
+        <span>ഇത് ആത്മീയ ഉൾക്കാഴ്ചയിലും മാർഗനിർദേശത്തിലും അധിഷ്ഠിതമായ ഒരു കൂടിയാലോചനയാണെന്നും, ഉറപ്പുനൽകുന്ന പ്രവചനമല്ലെന്നും ഞാൻ മനസ്സിലാക്കുന്നു.</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" name="agreed_arrival_time" required />
+        <span>എന്റെ നിശ്ചിത അപ്പോയിന്റ്മെന്റിന് 30 മിനിറ്റ് മുമ്പ് ഞാൻ എത്തണമെന്ന് ഞാൻ മനസ്സിലാക്കുന്നു.</span>
+      </label>
+
+      <button type="submit" class="btn btn-primary-gold">അപേക്ഷ സമർപ്പിക്കൂ</button>
+    </form>
+  </section>
+</Layout>
+
+<script>
+  const form = document.getElementById('consultation-form') as HTMLFormElement;
+  const successPanel = document.getElementById('success-panel');
+  const errorBanner = document.getElementById('error-banner');
+  const submitAnother = document.getElementById('submit-another');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBanner?.classList.add('hidden');
+    document.getElementById('err-duplicate')?.classList.add('hidden');
+    document.getElementById('err-preferred_dates')?.classList.add('hidden');
+    document.getElementById('err-photo')?.classList.add('hidden');
+    document.getElementById('err-question')?.classList.add('hidden');
+    document.getElementById('err-family')?.classList.add('hidden');
+    document.getElementById('err-submit')?.classList.add('hidden');
+
+    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'സമർപ്പിക്കുന്നു…';
+
+    try {
+      const res = await fetch('/api/private-consultation-submit', { method: 'POST', body: new FormData(form) });
+      const json = await res.json();
+      if (!json.ok) {
+        const errs: string[] = json.errors ?? ['submit'];
+        let shown = false;
+        for (const key of ['duplicate', 'preferred_dates', 'photo', 'question', 'family']) {
+          if (errs.includes(key)) { document.getElementById(`err-${key}`)?.classList.remove('hidden'); shown = true; }
+        }
+        if (!shown) document.getElementById('err-submit')?.classList.remove('hidden');
+        errorBanner?.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'അപേക്ഷ സമർപ്പിക്കൂ';
+        return;
+      }
+      form.classList.add('hidden');
+      successPanel?.classList.remove('hidden');
+    } catch {
+      document.getElementById('err-submit')?.classList.remove('hidden');
+      errorBanner?.classList.remove('hidden');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'അപേക്ഷ സമർപ്പിക്കൂ';
+    }
+  });
+
+  submitAnother?.addEventListener('click', () => {
+    form?.reset();
+    form?.classList.remove('hidden');
+    successPanel?.classList.add('hidden');
+  });
+</script>
+
+<style>
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10rem 1.5rem 4rem;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 20%;
+  opacity: 0.4;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 15, 12, 0.55) 0%, rgba(10, 15, 12, 0.88) 60%, var(--bg-base) 100%);
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 25% 20%, rgba(63, 174, 132, 0.18) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-content {
+  z-index: 2;
+}
+
+.portrait-section {
+  background: var(--bg-base);
+  padding: 0 1.5rem 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.portrait-frame {
+  max-width: clamp(280px, 32vw, 480px);
+  text-align: center;
+}
+
+.portrait-frame img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--border-light), 0 20px 45px rgba(0, 0, 0, 0.5);
+}
+
+.portrait-caption {
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+
+.hero-content {
+  position: relative;
+  max-width: 680px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.6rem 0 0.2rem;
+}
+
+.by-line {
+  font-family: 'Cinzel', serif;
+  color: var(--bronze-light);
+  letter-spacing: 0.08em;
+  margin-bottom: 1.8rem;
+}
+
+.hero-copy {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+}
+
+.hero .emphasis {
+  color: var(--text-light);
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+
+.quote-section {
+  text-align: center;
+  max-width: 700px;
+}
+
+.quote-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+.quote-card p {
+  font-style: italic;
+  color: var(--text-light);
+  font-size: 1.1rem;
+}
+
+.center {
+  text-align: center;
+}
+
+h2.center, p.eyebrow.center {
+  display: block;
+}
+
+.section h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 1.8rem;
+}
+
+.intro-text {
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  text-align: center;
+}
+
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-width: 760px;
+  margin: 0 auto 2rem;
+}
+
+.checklist-item {
+  display: flex;
+  gap: 0.8rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+}
+
+.checklist-item .check {
+  color: var(--jade-glow);
+  flex-shrink: 0;
+}
+
+.checklist-item p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.callout {
+  max-width: 700px;
+  margin: 0 auto;
+  background: rgba(180, 130, 62, 0.08);
+  border: 1px solid rgba(180, 130, 62, 0.25);
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.callout p {
+  color: var(--text-muted);
+}
+
+.callout strong {
+  color: var(--bronze-light);
+}
+
+.faq-list, .terms-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.faq-item, .terms-item {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.faq-item summary, .terms-item summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.faq-item summary::-webkit-details-marker, .terms-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary span:first-child, .terms-item summary .q {
+  flex: 1;
+}
+
+.terms-item .num {
+  flex-shrink: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: rgba(180, 130, 62, 0.15);
+  color: var(--bronze-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.plus {
+  color: var(--bronze-light);
+  transition: transform 0.2s ease;
+}
+
+details[open] .plus {
+  transform: rotate(45deg);
+}
+
+.faq-item p, .terms-item p {
+  padding: 0 1.5rem 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.apply-section {
+  max-width: 700px;
+}
+
+.apply-heading {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.apply-heading p {
+  color: var(--text-muted);
+  margin-top: 0.8rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.success-panel {
+  text-align: center;
+  background: var(--bg-panel);
+  border: 1px solid var(--jade);
+  border-radius: 8px;
+  padding: 2.5rem;
+}
+
+.success-panel h3 {
+  color: var(--jade-glow);
+  margin-bottom: 0.8rem;
+}
+
+.success-panel p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.error-banner {
+  background: rgba(139, 26, 26, 0.12);
+  border: 1px solid rgba(139, 26, 26, 0.4);
+  color: #e8a0a0;
+  padding: 1rem 1.2rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.honeypot {
+  display: none !important;
+  position: absolute;
+  left: -9999px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+}
+
+.field {
+  margin-bottom: 1.4rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.field label .hint {
+  text-transform: none;
+  letter-spacing: normal;
+  opacity: 0.7;
+  font-size: 0.8rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  color: var(--text-light);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.95rem;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--jade);
+}
+
+.family-section {
+  margin-bottom: 1.4rem;
+  padding: 1.2rem 1.4rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+}
+
+.family-heading {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.family-heading .hint {
+  display: block;
+  text-transform: none;
+  letter-spacing: normal;
+  opacity: 0.7;
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+}
+
+.family-block {
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.family-block:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.field-placeholder {
+  padding: 0.75rem 1rem;
+  color: var(--text-faint);
+  font-size: 0.9rem;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  margin-top: 0.2rem;
+}
+
+.checkbox-row a {
+  color: var(--jade-glow);
+}
+
+form button[type="submit"] {
+  width: 100%;
+  border: none;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 700px) {
+  .checklist, .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

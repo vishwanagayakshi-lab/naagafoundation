@@ -1,5 +1,6 @@
 ---
 import Layout from './Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
 
 export interface Props {
   title: string;
@@ -11,6 +12,9 @@ export interface Props {
 }
 
 const { title, description, name, role, photo, photoPosition = 'center 15%' } = Astro.props;
+const locale = Astro.currentLocale ?? 'en';
+const teamHref = getRelativeLocaleUrl(locale, 'team');
+const backLabel = locale === 'ml' ? '← ഞങ്ങളുടെ ടീമിലേക്ക് മടങ്ങുക' : '← Back to Our Team';
 ---
 
 <Layout title={title} description={description}>
@@ -36,7 +40,7 @@ const { title, description, name, role, photo, photoPosition = 'center 15%' } = 
     </section>
 
     <div class="profile-back">
-      <a href="/team" class="back-link">&larr; Back to Our Team</a>
+      <a href={teamHref} class="back-link" set:html={backLabel} />
     </div>
   </div>
 </Layout>

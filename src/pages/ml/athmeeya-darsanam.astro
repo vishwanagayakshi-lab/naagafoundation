@@ -1,0 +1,617 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { supabaseAdmin } from '@/lib/supabase';
+
+const FAQ_ITEMS = [
+  {
+    q: 'എന്തുകൊണ്ട് ഒരു ചോദ്യം മാത്രം?',
+    a: 'ആത്മീയ ദർശനം ഒരു പൊതുവായ വായനയല്ല, ഒരൊറ്റ, കേന്ദ്രീകൃതമായ ചോദ്യത്തെ ചുറ്റിപ്പറ്റിയാണ് ഇത് രൂപകൽപ്പന ചെയ്തിരിക്കുന്നത്. ആ ഏകാഗ്രതയാണ് പലതിലൂടെ ഓടിച്ചു നോക്കുന്നതിനുപകരം, നിങ്ങൾക്ക് യഥാർത്ഥത്തിൽ പ്രധാനപ്പെട്ട ഒരൊറ്റ കാര്യത്തിലേക്ക് ആഴത്തിൽ ഇറങ്ങിച്ചെല്ലാൻ അംബോട്ടി തമ്പുരാനെ അനുവദിക്കുന്നത്.',
+  },
+  {
+    q: 'എന്റെ ചോദ്യം ഞാൻ എങ്ങനെ തിരഞ്ഞെടുക്കും?',
+    a: 'നിങ്ങളെ യഥാർത്ഥത്തിൽ അലട്ടുന്ന ചോദ്യം കൊണ്ടുവരിക — നിങ്ങളുടെ മനസ്സിലേക്ക് തിരികെ വരുന്നത്, അല്ലെങ്കിൽ ഇപ്പോൾ നിങ്ങളുടെ ജീവിതത്തിൽ ഏറ്റവും നിർണായകമായി തോന്നുന്നത്. വെറുമൊരു ക്ഷണിക ജിജ്ഞാസയല്ല. ഈ സമയം നന്നായി ഉപയോഗിക്കുക: ഒരു സത്യസന്ധവും നിർദ്ദിഷ്ടവുമായ ചോദ്യം, അവ്യക്തമായ പലതിനേക്കാളും നിങ്ങളെ ഏറെ മുന്നോട്ട് കൊണ്ടുപോകും.',
+  },
+  {
+    q: 'അംബോട്ടി തമ്പുരാൻ എങ്ങനെയാണ് ഉത്തരത്തിലെത്തുന്നത്?',
+    a: 'പരമ്പരാഗത ആത്മീയ രീതികളിലൂടെയും വർത്തമാന നിമിഷത്തിലെ നേരിട്ടുള്ള ഉൾക്കാഴ്ചയിലൂടെയും — സാഹചര്യം അത് നിൽക്കുന്നതുപോലെ വായിക്കുകയും, അതിനെ നിങ്ങൾക്ക് പ്രവർത്തിക്കാവുന്ന മാർഗനിർദേശമായി വിവർത്തനം ചെയ്യുകയും ചെയ്യുന്നു.',
+  },
+  {
+    q: 'ഞാൻ എന്താണ് പ്രതീക്ഷിക്കേണ്ടത്?',
+    a: 'ഉറപ്പുനൽകുന്ന ഫലങ്ങളുടെ ഒരു തിരക്കഥയല്ല — വ്യക്തതയാണ്. എന്ത് സംഭവിക്കാം എന്നറിയുക മാത്രമല്ല, അടുത്തതായി എന്ത് ചെയ്യണമെന്ന ചില ബോധ്യത്തോടെയാണ് നിങ്ങൾ മടങ്ങേണ്ടത്.',
+  },
+];
+
+let darsanamEvents: any[] = [];
+try {
+  const today = new Date().toISOString().slice(0, 10);
+  const { data } = await supabaseAdmin
+    .from('events')
+    .select('id, name, event_date, location')
+    .eq('category', 'darsanam')
+    .eq('is_active', true)
+    .or(`event_date.is.null,event_date.gte.${today}`)
+    .order('event_date', { ascending: true, nullsFirst: false });
+  darsanamEvents = data ?? [];
+} catch (e) {
+  console.error('Athmeeya Darsanam (ml): could not load events (Supabase not configured yet?)', e);
+}
+---
+
+<Layout
+  title="അംബോട്ടി തമ്പുരാന്റെ ആത്മീയ ദർശനം"
+  description="ഒരു ഭക്തൻ തന്റെ ജീവിതത്തെ സംബന്ധിച്ച ഒരു പ്രധാന ചോദ്യം അവതരിപ്പിക്കുന്ന വ്യക്തിഗത ആത്മീയ കൂടിക്കാഴ്ച."
+>
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <span class="eyebrow">ഒരു ചോദ്യം, ഒരു ഉത്തരം</span>
+      <h1>ആത്മീയ ദർശനം</h1>
+      <p class="by-line">അംബോട്ടി തമ്പുരാൻ നൽകുന്നത്</p>
+      <p class="hero-copy">
+        ഒരു ഭക്തൻ തന്റെ ജീവിതത്തെ സംബന്ധിച്ച ഒരു പ്രധാന ചോദ്യം അവതരിപ്പിക്കുന്ന
+        വ്യക്തിഗത ആത്മീയ കൂടിക്കാഴ്ച — നിങ്ങളെ യഥാർത്ഥത്തിൽ അലട്ടുന്ന, അല്ലെങ്കിൽ
+        ഭാരമായി തോന്നുന്ന, അല്ലെങ്കിൽ ഇപ്പോൾ ഏറ്റവും പ്രധാനപ്പെട്ട ചോദ്യം.
+        പരമ്പരാഗത ആത്മീയ ഉൾക്കാഴ്ചയുടെ രീതികളിലൂടെ, അംബോട്ടി തമ്പുരാൻ
+        പ്രവചനങ്ങളും വ്യാഖ്യാനങ്ങളും ആശങ്ക പരിഹരിക്കുന്നതിനുള്ള മാർഗനിർദേശവും
+        നൽകുന്നു.
+      </p>
+      <p class="emphasis">
+        ഇത് ഒരു സാധാരണ Muttirakkal-ൽ നിന്ന് വ്യത്യസ്തമാണ്. എന്ത് സംഭവിക്കാം
+        എന്നറിയുക മാത്രമല്ല, അടുത്തതായി എന്ത് ചെയ്യണമെന്ന വ്യക്തതയോടെയാണ്
+        നിങ്ങൾ മടങ്ങുന്നത്.
+      </p>
+      <p class="free-note">
+        ആത്മീയ ദർശനം സൗജന്യമായി നൽകുന്നു. ഒരു ദക്ഷിണ പൂർണ്ണമായും നിങ്ങളുടെ
+        സ്വന്തം വിവേചനാധികാരപ്രകാരം സമർപ്പിക്കാം — നിശ്ചിത തുകയോ നിർബന്ധമോ ഇല്ല.
+      </p>
+      <a href="#apply" class="btn btn-primary-gold">നിങ്ങളുടെ ചോദ്യം സമർപ്പിക്കൂ</a>
+    </div>
+  </section>
+
+  <section class="section quote-section">
+    <div class="quote-card">
+      <p>"ഉത്തരം ഇതിനകം ഇവിടെയുണ്ട്. ആത്മീയ ദർശനം കേൾക്കാനുള്ള അച്ചടക്കം മാത്രമാണ്."</p>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section">
+      <p class="eyebrow center">എല്ലാവർക്കുമായി തുറന്നത്</p>
+      <h2 class="center">ഇത് ആർക്കുവേണ്ടിയാണ്?</h2>
+      <p class="intro-text">
+        ആത്മീയ ദർശനം എല്ലാവർക്കുമായുള്ളതാണ് — ആർക്കും വരാം. ചിലർ വർഷങ്ങളായി
+        വഹിച്ചുവന്ന ഒരു പ്രശ്നവുമായി എത്തുന്നു; മറ്റുചിലർക്ക് യഥാർത്ഥ വ്യക്തത
+        വേണ്ട ഒരൊറ്റ ചോദ്യം മാത്രമേയുള്ളൂ. പ്രവേശനത്തിന് തടസ്സമില്ല, ചെറുതായ
+        ഒരു ചോദ്യവുമില്ല. നിങ്ങളെ ഇവിടെ എത്തിച്ചത് എന്തായാലും, അത്
+        കൊണ്ടുവരാൻ നിങ്ങൾക്ക് സ്വാഗതം.
+      </p>
+      <div class="checklist">
+        {[
+          'ആത്മാർത്ഥമായ ശ്രമം നടത്തിയിട്ടും വർഷങ്ങളായി കുടുങ്ങിനിൽക്കുന്ന ഒരു ജീവിത സാഹചര്യം',
+          'കേവലം ആശ്വാസമല്ല, യഥാർത്ഥ വ്യക്തത വേണ്ട ഒരൊറ്റ ചോദ്യം',
+          'ഒറ്റയ്ക്ക് എന്തെങ്കിലും വഹിക്കുന്നതിൽ നിന്നുള്ള ആഴത്തിലുള്ള ആന്തരിക ക്ഷീണം നിങ്ങൾക്ക് അനുഭവപ്പെടുന്നു',
+          'ദൃശ്യമായതിനപ്പുറം എന്തോ ഒന്ന് പ്രവർത്തിക്കുന്നുണ്ടെന്ന് നിങ്ങൾക്ക് തോന്നുന്നു',
+          'ഒരു ചോദ്യം ദൈവത്തിന്റെ കൈകളിൽ സമർപ്പിക്കാൻ നിങ്ങൾ ആഗ്രഹിക്കുന്നു',
+        ].map((item) => (
+          <div class="checklist-item">
+            <span class="check">&#10003;</span>
+            <p>{item}</p>
+          </div>
+        ))}
+      </div>
+      <div class="callout">
+        <p><strong>നിങ്ങൾ ആയിരിക്കുന്നതുപോലെ വരിക.</strong> നിങ്ങൾ വഹിക്കുന്ന ഏത് ചോദ്യവും കൊണ്ടുവരിക — പ്രശ്നത്തിന്റെ വലിപ്പമല്ല, നിങ്ങൾ അതിൽ കൊണ്ടുവരുന്ന ആത്മാർത്ഥതയാണ് പ്രധാനം.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow center">പതിവായി ചോദിക്കുന്ന ചോദ്യങ്ങൾ</p>
+    <h2 class="center">ആത്മീയ ദർശനം മനസ്സിലാക്കുക</h2>
+    <div class="faq-list">
+      {FAQ_ITEMS.map((item) => (
+        <details class="faq-item">
+          <summary>
+            <span>{item.q}</span>
+            <span class="plus">+</span>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section">
+      <p class="eyebrow center">രജിസ്റ്റർ ചെയ്യുന്നതിനുമുമ്പ്</p>
+      <h2 class="center">നിബന്ധനകളും വ്യവസ്ഥകളും</h2>
+      <div class="terms-list">
+        {[
+          ['1', 'ഒരു ഭക്തൻ, ഒരു ചോദ്യം', 'ഓരോ ബുക്കിംഗിലും ഒരു ഭക്തനിൽ നിന്നുള്ള ഒരൊറ്റ, കേന്ദ്രീകൃതമായ ചോദ്യത്തെ ചുറ്റിപ്പറ്റിയാണ് ആത്മീയ ദർശനം രൂപകൽപ്പന ചെയ്തിരിക്കുന്നത്. നിങ്ങളെ യഥാർത്ഥത്തിൽ അലട്ടുന്ന അല്ലെങ്കിൽ ഇപ്പോൾ ഏറ്റവും പ്രധാനപ്പെട്ട ഒരൊറ്റ ചോദ്യം തിരഞ്ഞെടുക്കുക — ഈ സമയം നന്നായി ഉപയോഗിക്കുക.'],
+          ['2', 'ഇത് ആത്മീയ മാർഗനിർദേശമാണ്, പ്രവചനമല്ല', 'പരമ്പരാഗത ആത്മീയ ഉൾക്കാഴ്ചയിലൂടെ വർത്തമാന നിമിഷത്തിൽ ലഭിക്കുന്ന മാർഗനിർദേശമാണ് ആത്മീയ ദർശനം നൽകുന്നത്. ഇത് ഭാവി സംഭവങ്ങളുടെ പ്രവചനമോ നിർദ്ദിഷ്ട ഫലങ്ങളുടെ ഉറപ്പോ അല്ല.'],
+          ['3', 'ഫലങ്ങൾ ഉറപ്പുനൽകാനാവില്ല', 'ഒരു പവിത്ര പ്രക്രിയയിലൂടെ നല്ല വിശ്വാസത്തോടെയാണ് മാർഗനിർദേശം നൽകുന്നത്. ആ മാർഗനിർദേശത്തിന്റെ പ്രയോഗവും അതിനുശേഷമുള്ള കർമ്മപരമായ വികാസവും വ്യക്തിയുടെയും ദൈവത്തിന്റെയും കൈകളിൽ തന്നെ നിലകൊള്ളുന്നു.'],
+          ['4', 'തയ്യാറായതിനുശേഷം മാത്രം വരിക', 'പ്രക്രിയയെക്കുറിച്ച് നിങ്ങൾക്ക് ഉറപ്പില്ലെങ്കിലോ അതിൽ വിശ്വാസമില്ലെങ്കിലോ, ദയവായി ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യരുത്. നിങ്ങൾക്ക് യഥാർത്ഥത്തിൽ തോന്നുന്നതുവരെ കാത്തിരിക്കുക.'],
+          ['5', 'ആത്മാർത്ഥമായ ഉദ്ദേശ്യം ആവശ്യമാണ്', 'യഥാർത്ഥ ആവശ്യമുള്ളവർക്കുവേണ്ടിയാണ് ഈ ഇടം കരുതിവച്ചിരിക്കുന്നത്. ജിജ്ഞാസയ്ക്കോ പരീക്ഷണത്തിനോ വെല്ലുവിളിക്കോ വേണ്ടി നടത്തുന്ന രജിസ്ട്രേഷനുകൾ മാന്യമായി നിരസിക്കപ്പെടും.'],
+          ['6', 'നിങ്ങളുടെ വിവരങ്ങൾ പവിത്രമാണ്', 'രജിസ്ട്രേഷൻ സമയത്തും നിങ്ങളുടെ സെഷനിലും പങ്കിടുന്ന എല്ലാ വ്യക്തിഗത വിവരങ്ങളും രഹസ്യമായി സൂക്ഷിക്കുന്നു. അത് ഒരു മൂന്നാം കക്ഷിക്കും കൈമാറില്ല.'],
+          ['7', 'സൗജന്യമായി നൽകുന്നു — ദക്ഷിണ പൂർണ്ണമായും ഐച്ഛികമാണ്', 'ആത്മീയ ദർശനം സൗജന്യമായി നൽകുന്നു. നിങ്ങൾക്ക് ശരിയെന്ന് തോന്നുന്ന ഏത് തുകയിലും, പൂർണ്ണമായും നിങ്ങളുടെ സ്വന്തം വിവേചനാധികാരപ്രകാരം ഒരു ദക്ഷിണ സമർപ്പിക്കാം — നിശ്ചിത ഫീസോ നിർബന്ധമോ ഇല്ല.'],
+          ['8', 'നിരസിക്കാനോ പുനഃക്രമീകരിക്കാനോ റദ്ദാക്കാനോ ഉള്ള അവകാശം', 'ഒരു സെഷൻ നിരസിക്കാനോ പുനഃക്രമീകരിക്കാനോ സ്വന്തം വിവേചനാധികാരപ്രകാരം റദ്ദാക്കാനോ നാഗ ഫൗണ്ടേഷൻ അവകാശം സംരക്ഷിക്കുന്നു. ഞങ്ങൾ റദ്ദാക്കേണ്ടിവരുന്ന ഒരു സെഷനായി ഇതിനകം ഒരു ദക്ഷിണ സമർപ്പിച്ചിട്ടുണ്ടെങ്കിൽ, അത് 14 പ്രവൃത്തി ദിവസങ്ങൾക്കുള്ളിൽ പൂർണ്ണമായി തിരികെ നൽകും.'],
+          ['9', 'സെഷൻ ഓഡിയോ റെക്കോർഡിംഗ്', 'ആന്തരിക ആവശ്യങ്ങൾക്കായി മാത്രം നാഗ ഫൗണ്ടേഷൻ സെഷൻ ഓഡിയോ റെക്കോർഡ് ചെയ്തേക്കാം. ഈ റെക്കോർഡിംഗുകൾ കർശനമായി രഹസ്യമായി സൂക്ഷിക്കുന്നു, ഒരു മൂന്നാം കക്ഷിക്കും കൈമാറില്ല. പങ്കാളികൾക്ക് സെഷന്റെ സ്വന്തം റെക്കോർഡിംഗ് നടത്താൻ അനുവാദമില്ല.'],
+        ].map(([n, q, a]) => (
+          <details class="terms-item">
+            <summary>
+              <span class="num">{n}</span>
+              <span class="q">{q}</span>
+              <span class="plus">+</span>
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="apply" class="section apply-section">
+    <div class="apply-heading">
+      <h2>നിങ്ങളുടെ ചോദ്യം കൊണ്ടുവരാൻ തയ്യാറാണോ?</h2>
+      <p>ശ്രദ്ധയോടെയും സത്യസന്ധതയോടെയും ഫോം പൂരിപ്പിക്കുക, നിങ്ങളെ യഥാർത്ഥത്തിൽ അലട്ടുന്ന അല്ലെങ്കിൽ ഇപ്പോൾ ഏറ്റവും പ്രധാനപ്പെട്ട ഒരൊറ്റ ചോദ്യം പേരെടുത്തു പറയുക. നിങ്ങളുടെ സമർപ്പണം ഞങ്ങൾ അവലോകനം ചെയ്ത് നിങ്ങളുടെ അപ്പോയിന്റ്മെന്റ് സ്ഥിരീകരിക്കാൻ ബന്ധപ്പെടും. ആത്മീയ ദർശനം സൗജന്യമായി നൽകുന്നു — നിങ്ങൾ സമർപ്പിക്കാൻ ആഗ്രഹിക്കുന്ന ഏതൊരു ദക്ഷിണയും പൂർണ്ണമായും നിങ്ങളുടെ സ്വന്തം തിരഞ്ഞെടുപ്പാണ്.</p>
+    </div>
+
+    <div id="success-panel" class="hidden success-panel">
+      <h3>നന്ദി!</h3>
+      <p>നിങ്ങളുടെ അപേക്ഷ ലഭിച്ചു. ഞങ്ങൾ അത് അവലോകനം ചെയ്ത് ഉടൻ നിങ്ങളുടെ അപ്പോയിന്റ്മെന്റ് സ്ഥിരീകരിക്കാൻ ബന്ധപ്പെടും. നിങ്ങളുടെ ഇമെയിലിലേക്ക് ഒരു സ്ഥിരീകരണം അയച്ചിട്ടുണ്ട്.</p>
+      <button type="button" id="submit-another" class="btn btn-outline">മറ്റൊരു അപേക്ഷ സമർപ്പിക്കൂ</button>
+    </div>
+
+    <form id="darsanam-form" novalidate>
+      <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" />
+
+      <div id="error-banner" class="hidden error-banner" role="alert">
+        <strong>ദയവായി താഴെയുള്ള പിശകുകൾ ശരിയാക്കി വീണ്ടും സമർപ്പിക്കുക.</strong>
+        <p id="err-duplicate" class="hidden">നിങ്ങൾക്ക് ഇതിനകം ഒരു തുറന്ന ആത്മീയ ദർശന അപേക്ഷ ഉണ്ട്. അതിനെക്കുറിച്ച് ഞങ്ങൾ ബന്ധപ്പെടും — മറ്റൊന്ന് സമർപ്പിക്കേണ്ട ആവശ്യമില്ല.</p>
+        <p id="err-submit" class="hidden">അപ്രതീക്ഷിതമായ ഒരു പിശക് സംഭവിച്ചു. ദയവായി വീണ്ടും ശ്രമിക്കുക.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="full_name">മുഴുവൻ പേര് *</label>
+          <input type="text" name="full_name" id="full_name" required minlength="2" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="email_address">ഇമെയിൽ വിലാസം *</label>
+          <input type="email" name="email_address" id="email_address" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="contact_number">ബന്ധപ്പെടേണ്ട നമ്പർ *</label>
+          <input type="tel" name="contact_number" id="contact_number" required autocomplete="tel" />
+        </div>
+        <div class="field">
+          <label for="city_of_residence">താമസിക്കുന്ന നഗരം *</label>
+          <input type="text" name="city_of_residence" id="city_of_residence" required autocomplete="address-level2" />
+        </div>
+        <div class="field">
+          <label for="preferred_language">ഇഷ്ടപ്പെട്ട ഭാഷ *</label>
+          <select id="preferred_language" name="preferred_language" required>
+            <option value="English" selected>ഇംഗ്ലീഷ്</option>
+            <option value="Tamil">തമിഴ്</option>
+            <option value="Malayalam">മലയാളം</option>
+            <option value="Other">മറ്റുള്ളവ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nakshatra">നക്ഷത്രം (അറിയാമെങ്കിൽ)</label>
+          <input type="text" name="nakshatra" id="nakshatra" />
+        </div>
+      </div>
+
+      {darsanamEvents.length > 0 && (
+        <div class="field">
+          <label for="event_id">ഇഷ്ടപ്പെട്ട സെഷൻ (ഐച്ഛികം)</label>
+          <select name="event_id" id="event_id">
+            <option value="">മുൻഗണനയില്ല</option>
+            {darsanamEvents.map((ev) => (
+              <option value={ev.id}>{ev.name}{ev.event_date ? ` — ${ev.event_date}` : ''}</option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      <div class="field">
+        <label for="question_summary">നിങ്ങളുടെ ചോദ്യം *</label>
+        <textarea name="question_summary" id="question_summary" required minlength="5" rows="4" placeholder="നിങ്ങളെ യഥാർത്ഥത്തിൽ അലട്ടുന്ന അല്ലെങ്കിൽ ഇപ്പോൾ ഏറ്റവും നിർണായകമായി തോന്നുന്ന ഒരു കാര്യം പേരെടുത്തു പറയുക — വ്യക്തവും സത്യസന്ധവുമായിരിക്കുക."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="photo">നിങ്ങളുടെ ഫോട്ടോ (ഐച്ഛികം)</label>
+        <input type="file" name="photo" id="photo" accept="image/*" />
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" name="agreed_terms" required />
+        <span>ഞാൻ മുകളിലുള്ള <a href="#apply">നിബന്ധനകളും വ്യവസ്ഥകളും</a> വായിക്കുകയും സമ്മതിക്കുകയും ചെയ്തു.</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" name="agreed_nature_of_reading" required />
+        <span>ഇത് ആത്മീയ മാർഗനിർദേശമാണെന്നും, ഉറപ്പുനൽകുന്ന പ്രവചനമല്ലെന്നും ഞാൻ മനസ്സിലാക്കുന്നു.</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" name="agreed_arrival_time" required />
+        <span>എന്റെ അപേക്ഷ അംഗീകരിച്ചുകഴിഞ്ഞാൽ സെഷൻ സമയ വിവരങ്ങൾ പങ്കിടുമെന്ന് ഞാൻ മനസ്സിലാക്കുന്നു.</span>
+      </label>
+
+      <button type="submit" class="btn btn-primary-gold">അപേക്ഷ സമർപ്പിക്കൂ</button>
+    </form>
+  </section>
+</Layout>
+
+<script>
+  const form = document.getElementById('darsanam-form') as HTMLFormElement;
+  const successPanel = document.getElementById('success-panel');
+  const errorBanner = document.getElementById('error-banner');
+  const submitAnother = document.getElementById('submit-another');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBanner?.classList.add('hidden');
+    document.getElementById('err-duplicate')?.classList.add('hidden');
+    document.getElementById('err-submit')?.classList.add('hidden');
+
+    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'സമർപ്പിക്കുന്നു…';
+
+    try {
+      const res = await fetch('/api/darsanam-submit', { method: 'POST', body: new FormData(form) });
+      const json = await res.json();
+      if (!json.ok) {
+        if (json.errors?.includes('duplicate')) {
+          document.getElementById('err-duplicate')?.classList.remove('hidden');
+        } else {
+          document.getElementById('err-submit')?.classList.remove('hidden');
+        }
+        errorBanner?.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'അപേക്ഷ സമർപ്പിക്കൂ';
+        return;
+      }
+      form.classList.add('hidden');
+      successPanel?.classList.remove('hidden');
+    } catch {
+      document.getElementById('err-submit')?.classList.remove('hidden');
+      errorBanner?.classList.remove('hidden');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'അപേക്ഷ സമർപ്പിക്കൂ';
+    }
+  });
+
+  submitAnother?.addEventListener('click', () => {
+    form?.reset();
+    form?.classList.remove('hidden');
+    successPanel?.classList.add('hidden');
+  });
+</script>
+
+<style>
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10rem 1.5rem 4rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 20%, #122019 0%, var(--bg-base) 70%);
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 25% 20%, rgba(63, 174, 132, 0.12) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 680px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.6rem 0 0.2rem;
+}
+
+.by-line {
+  font-family: 'Cinzel', serif;
+  color: var(--bronze-light);
+  letter-spacing: 0.08em;
+  margin-bottom: 1.8rem;
+}
+
+.hero-copy {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+}
+
+.hero .emphasis {
+  color: var(--text-light);
+  font-style: italic;
+  margin-bottom: 1.4rem;
+}
+
+.hero .free-note {
+  color: var(--bronze-light);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+  max-width: 54ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.quote-section {
+  text-align: center;
+  max-width: 700px;
+}
+
+.quote-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+.quote-card p {
+  font-style: italic;
+  color: var(--text-light);
+  font-size: 1.1rem;
+}
+
+.center {
+  text-align: center;
+}
+
+h2.center, p.eyebrow.center {
+  display: block;
+}
+
+.section h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 1.8rem;
+}
+
+.intro-text {
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  text-align: center;
+}
+
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-width: 760px;
+  margin: 0 auto 2rem;
+}
+
+.checklist-item {
+  display: flex;
+  gap: 0.8rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+}
+
+.checklist-item .check {
+  color: var(--jade-glow);
+  flex-shrink: 0;
+}
+
+.checklist-item p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.callout {
+  max-width: 700px;
+  margin: 0 auto;
+  background: rgba(180, 130, 62, 0.08);
+  border: 1px solid rgba(180, 130, 62, 0.25);
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.callout p {
+  color: var(--text-muted);
+}
+
+.callout strong {
+  color: var(--bronze-light);
+}
+
+.faq-list, .terms-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.faq-item, .terms-item {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.faq-item summary, .terms-item summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.faq-item summary::-webkit-details-marker, .terms-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary span:first-child, .terms-item summary .q {
+  flex: 1;
+}
+
+.terms-item .num {
+  flex-shrink: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: rgba(180, 130, 62, 0.15);
+  color: var(--bronze-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.plus {
+  color: var(--bronze-light);
+  transition: transform 0.2s ease;
+}
+
+details[open] .plus {
+  transform: rotate(45deg);
+}
+
+.faq-item p, .terms-item p {
+  padding: 0 1.5rem 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.apply-section {
+  max-width: 700px;
+}
+
+.apply-heading {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.apply-heading p {
+  color: var(--text-muted);
+  margin-top: 0.8rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.success-panel {
+  text-align: center;
+  background: var(--bg-panel);
+  border: 1px solid var(--jade);
+  border-radius: 8px;
+  padding: 2.5rem;
+}
+
+.success-panel h3 {
+  color: var(--jade-glow);
+  margin-bottom: 0.8rem;
+}
+
+.success-panel p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.error-banner {
+  background: rgba(139, 26, 26, 0.12);
+  border: 1px solid rgba(139, 26, 26, 0.4);
+  color: #e8a0a0;
+  padding: 1rem 1.2rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.honeypot {
+  display: none !important;
+  position: absolute;
+  left: -9999px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+}
+
+.field {
+  margin-bottom: 1.4rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  color: var(--text-light);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.95rem;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--jade);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  margin-top: 0.2rem;
+}
+
+.checkbox-row a {
+  color: var(--jade-glow);
+}
+
+form button[type="submit"] {
+  width: 100%;
+  border: none;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 700px) {
+  .checklist, .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

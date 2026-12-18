@@ -1,0 +1,189 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="നാഗ ഫൗണ്ടേഷനുമായി ബന്ധപ്പെടുക" description="നാഗ ഫൗണ്ടേഷനുമായി ബന്ധപ്പെടുക.">
+  <section class="page-hero">
+    <span class="eyebrow">ബന്ധപ്പെടുക</span>
+    <h1>ബന്ധപ്പെടുക</h1>
+    <p class="subtitle">ആത്മീയ ദർശനം, സത്സംഗം, അല്ലെങ്കിൽ മറ്റെന്തെങ്കിലും സംബന്ധിച്ച ചോദ്യങ്ങൾ — താഴെ ഞങ്ങൾക്ക് എഴുതുക.</p>
+  </section>
+
+  <section class="section form-section">
+    <div id="success-panel" class="hidden success-panel">
+      <h2>സന്ദേശം ലഭിച്ചു</h2>
+      <p>ബന്ധപ്പെട്ടതിന് നന്ദി. ശരിയായ സമയത്ത് ഞങ്ങൾ മറുപടി നൽകും.</p>
+    </div>
+
+    <form id="contact-form" novalidate>
+      <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" />
+
+      <div id="error-banner" class="hidden error-banner" role="alert">
+        ദയവായി താഴെയുള്ള ഫീൽഡുകൾ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.
+      </div>
+
+      <div class="field">
+        <label for="name">മുഴുവൻ പേര്</label>
+        <input type="text" name="name" id="name" required minlength="2" autocomplete="name" />
+      </div>
+
+      <div class="field">
+        <label for="email">ഇമെയിൽ വിലാസം</label>
+        <input type="email" name="email" id="email" required autocomplete="email" />
+      </div>
+
+      <div class="field">
+        <label for="phone">ഫോൺ (ഐച്ഛികം)</label>
+        <input type="tel" name="phone" id="phone" autocomplete="tel" />
+      </div>
+
+      <div class="field">
+        <label for="topic">വിഷയം</label>
+        <select name="topic" id="topic">
+          <option value="General">പൊതുവായത്</option>
+          <option value="Athmeeya Darsanam">ആത്മീയ ദർശനം</option>
+          <option value="Satsang">സത്സംഗം</option>
+          <option value="Other">മറ്റുള്ളവ</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message">സന്ദേശം</label>
+        <textarea name="message" id="message" required minlength="10" rows="5"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary-gold">സന്ദേശം അയയ്ക്കൂ</button>
+    </form>
+  </section>
+</Layout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const successPanel = document.getElementById('success-panel');
+  const errorBanner = document.getElementById('error-banner');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBanner?.classList.add('hidden');
+
+    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'അയയ്ക്കുന്നു…';
+
+    try {
+      const res = await fetch('/api/contact-submit', { method: 'POST', body: new FormData(form) });
+      const json = await res.json();
+      if (!json.ok) {
+        errorBanner?.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'സന്ദേശം അയയ്ക്കൂ';
+        return;
+      }
+      form.classList.add('hidden');
+      successPanel?.classList.remove('hidden');
+    } catch {
+      errorBanner?.classList.remove('hidden');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'സന്ദേശം അയയ്ക്കൂ';
+    }
+  });
+</script>
+
+<style>
+.page-hero {
+  text-align: center;
+  padding: 10rem 1.5rem 2rem;
+}
+
+.page-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.6rem 0;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  max-width: 50ch;
+  margin: 0 auto;
+}
+
+.form-section {
+  max-width: 560px;
+}
+
+.hidden {
+  display: none;
+}
+
+.success-panel {
+  text-align: center;
+  background: var(--bg-panel);
+  border: 1px solid var(--jade);
+  border-radius: 6px;
+  padding: 2.5rem;
+}
+
+.success-panel h2 {
+  color: var(--jade-glow);
+  font-size: 1.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.success-panel p {
+  color: var(--text-muted);
+}
+
+.error-banner {
+  background: rgba(139, 26, 26, 0.12);
+  border: 1px solid rgba(139, 26, 26, 0.4);
+  color: #e8a0a0;
+  padding: 1rem 1.2rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.honeypot {
+  display: none !important;
+  position: absolute;
+  left: -9999px;
+}
+
+.field {
+  margin-bottom: 1.4rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  color: var(--text-light);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.95rem;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--jade);
+}
+
+form button[type="submit"] {
+  width: 100%;
+  border: none;
+  margin-top: 0.5rem;
+}
+</style>

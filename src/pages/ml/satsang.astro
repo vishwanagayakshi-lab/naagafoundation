@@ -1,0 +1,529 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { supabaseAdmin } from '@/lib/supabase';
+
+function fmt12h(hhmm: string | null): string {
+  if (!hhmm) return '';
+  const [h, m] = hhmm.split(':').map(Number);
+  const period = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${String(m).padStart(2, '0')} ${period}`;
+}
+function fmtDateLabel(iso: string | null): string {
+  if (!iso) return '';
+  const d = new Date(iso + 'T00:00:00');
+  const month = d.toLocaleDateString('en-US', { month: 'long' });
+  const day = d.getDate();
+  const suffix = day % 10 === 1 && day !== 11 ? 'st' : day % 10 === 2 && day !== 12 ? 'nd' : day % 10 === 3 && day !== 13 ? 'rd' : 'th';
+  return `${month} ${day}${suffix}, ${d.getFullYear()}`;
+}
+
+let satsangRows: any[] = [];
+try {
+  const { data } = await supabaseAdmin
+    .from('events')
+    .select('id, name, description, event_date, event_time, event_end_time, location, location_address, location_map_url, in_person, online')
+    .eq('category', 'satsang')
+    .eq('is_active', true)
+    .order('event_date', { ascending: true });
+  satsangRows = data ?? [];
+} catch (e) {
+  console.error('Satsang (ml): could not load events (Supabase not configured yet?)', e);
+}
+
+const SATSANGS = satsangRows.map((ev: any) => ({
+  id: ev.id as string,
+  title: ev.name as string,
+  dateLabel: fmtDateLabel(ev.event_date),
+  timeLabel: ev.event_time ? `${ev.event_end_time ? `${fmt12h(ev.event_time)} – ${fmt12h(ev.event_end_time)}` : fmt12h(ev.event_time)} IST` : '',
+  venue: (ev.location_address as string) || (ev.location as string) || 'വേദി പിന്നീട് അറിയിക്കും',
+  mapUrl: (ev.location_map_url as string) || null,
+  description: (ev.description as string) || '',
+  inPerson: ev.in_person ?? true,
+  online: ev.online ?? false,
+}));
+---
+
+<Layout title="സത്സംഗം" description="സത്യത്തിന്റെ സാന്നിധ്യത്തിലെ സംഗമങ്ങൾ — നാഗ ഫൗണ്ടേഷന്റെ സത്സംഗം.">
+  <section class="page-hero">
+    <span class="eyebrow">സമൂഹം</span>
+    <h1>സത്സംഗം</h1>
+    <p class="subtitle">ഭക്തിയുടെ പാതയിൽ ഒരുമിച്ച് നടക്കുന്ന ഒരു സമൂഹം.</p>
+  </section>
+
+  <section class="section essay">
+    <p class="eyebrow center">എന്താണ് സത്സംഗം?</p>
+    <h2 class="center">സത്യത്തിന്റെ സാന്നിധ്യത്തിൽ ആയിരിക്കുക</h2>
+    <div class="essay-card">
+      <p>
+        സത്സംഗം എന്നാൽ <strong>സത്യത്തിന്റെ സാന്നിധ്യത്തിൽ ആയിരിക്കുക</strong> എന്നാണ് —
+        പദവിയുടെയോ പശ്ചാത്തലത്തിന്റെയോ വ്യത്യാസമില്ലാതെ <strong>എല്ലാവരും തുല്യരായി
+        ഇരിക്കുന്ന</strong>, <strong>ആത്മീയ പാതയിൽ പരസ്പരം പിന്തുണയ്ക്കുന്ന</strong>
+        ഒരു സംഗമം.
+      </p>
+      <p>
+        പങ്കിടാനും ചോദ്യം ചെയ്യാനും സ്വന്തം ഭക്തി ആഴപ്പെടുത്താനുമുള്ള <strong>ഒരിടമാണിത്</strong>,
+        അതേ കാര്യം ചെയ്യുന്ന മറ്റുള്ളവർക്കൊപ്പം — സ്വീകരിക്കേണ്ട ഒരു പ്രഭാഷണമല്ല,
+        മറിച്ച് <strong>ഉൾപ്പെടേണ്ട ഒരു സമൂഹമാണ്</strong>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section essay">
+      <p class="eyebrow center">എന്തുകൊണ്ട് ഈ സത്സംഗം</p>
+      <h2 class="center">ഭക്തി — ആന്തരിക സമാധാനത്തിലേക്കുള്ള തിരിച്ചുവരവിന്റെ പാത</h2>
+      <div class="essay-card">
+        <p>
+          ഇന്ന് സംഭവിക്കുന്ന പല ദുരന്തങ്ങൾക്കും, ഭാവിയിൽ ഉണ്ടായേക്കാവുന്നവയ്ക്കും,
+          മനുഷ്യന്റെ പെരുമാറ്റത്തിലെ സുപ്രധാന മാറ്റങ്ങൾക്കും പിന്നിലെ അടിസ്ഥാന കാരണം,
+          ഒരുപക്ഷേ, മനുഷ്യരിൽ <strong>ഭക്തിയുടെ</strong> ക്ഷയമാണ്. ഈ ക്ഷയം ലോകത്തിലെ
+          വർദ്ധിച്ചുവരുന്ന നിഷേധാത്മകതയ്ക്കും കുറഞ്ഞുവരുന്ന പോസിറ്റിവിറ്റിക്കും
+          കാരണമാകുന്നുവെന്ന് വിശ്വസിക്കപ്പെടുന്നു.
+        </p>
+        <p>
+          ഈ വെല്ലുവിളികളെ മറികടക്കാൻ, <strong>ഭക്തി സാധന</strong>, അഥവാ ഭക്തിയുടെ
+          അഭ്യാസം, വളരെ പ്രധാനമാണ്. ഇത് <strong>ശാരീരിക ക്ഷേമം</strong>, <strong>മാനസിക
+          സ്ഥിരത</strong>, <strong>വൈകാരിക സന്തുലിതാവസ്ഥ</strong> എന്നിവ
+          പ്രോത്സാഹിപ്പിക്കാൻ സഹായിക്കും. അതിലും പ്രധാനമായി, <strong>ആത്മശാന്തി</strong>
+          (ആന്തരിക സമാധാനം), <strong>മുക്തി</strong> (വിമോചനം), <strong>മോക്ഷം</strong>
+          (ആത്മീയ മോചനം) എന്നിവ നേടുന്നതിൽ ഭക്തി സാധന സുപ്രധാന പങ്ക് വഹിക്കുന്നു.
+        </p>
+        <p>
+          ഭക്തിയുടെ അർത്ഥമെന്താണെന്നും, ഭക്തി എങ്ങനെ വളർത്തിയെടുക്കാമെന്നും
+          ആഴപ്പെടുത്താമെന്നും, <strong>ഈശ്വരനെ</strong> (ദിവ്യത്വത്തെ) എങ്ങനെ
+          സാക്ഷാത്കരിക്കാമെന്നും ഈ സത്സംഗം പര്യവേക്ഷണം ചെയ്യാൻ ലക്ഷ്യമിടുന്നു.
+        </p>
+        <p>
+          നിഷേധാത്മക ചിന്തകൾക്കും വികാരങ്ങൾക്കും കാരണമാകുന്ന ആന്തരിക പ്രക്ഷുബ്ധതയെ
+          മറികടക്കാനുള്ള ഏറ്റവും ഫലപ്രദമായ ആത്മീയ മാർഗ്ഗങ്ങളിലൊന്നാണ് ഭക്തി. ഈ ആന്തരിക
+          അസ്വസ്ഥതകൾ മനസ്സിനെയും ശരീരത്തെയും ഒരുപോലെ ഭാരപ്പെടുത്തി, ഒരു വ്യക്തിയെ
+          നിസ്സഹായനും ക്ഷീണിതനും വൈകാരികമായി തളർന്നവനുമാക്കും. ആത്മാർത്ഥമായ
+          ഭക്തിയിലൂടെ, ഒരാൾക്ക് ക്രമേണ ഈ പ്രക്ഷോഭങ്ങളെ മറികടന്ന്, ജീവിതത്തിന്റെ
+          ദുരിതങ്ങൾക്കുമേൽ ഉയർന്ന്, ആന്തരിക സമാധാനത്തിന്റെയും സമന്വയത്തിന്റെയും
+          ആത്മീയ പൂർണ്ണതയുടെയും ഒരു അവസ്ഥയിലേക്ക് നീങ്ങാൻ കഴിയും.
+        </p>
+        <p>
+          ആത്യന്തികമായി, ഭക്തി സാധന കേവലം ഒരു മതപരമായ അനുഷ്ഠാനമല്ല; അത്
+          അകത്തുനിന്ന് സ്വയം രൂപാന്തരപ്പെടുത്തുന്നതിന്റെയും പോസിറ്റിവിറ്റി
+          വളർത്തിയെടുക്കുന്നതിന്റെയും ഈശ്വര സാക്ഷാത്കാരത്തിലേക്ക് മുന്നേറുന്നതിന്റെയും
+          ഒരു യാത്രയാണ്.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="the-satsang" class="section">
+    <p class="eyebrow center">{SATSANGS.length > 1 ? 'വരാനിരിക്കുന്ന സത്സംഗങ്ങൾ' : 'വരാനിരിക്കുന്ന സത്സംഗം'}</p>
+    <h2 class="center">ഞങ്ങളോടൊപ്പം ചേരുക</h2>
+
+    {SATSANGS.length === 0 && (
+      <p class="empty-note">നിലവിൽ ഒരു സത്സംഗവും ഷെഡ്യൂൾ ചെയ്തിട്ടില്ല — ദയവായി പിന്നീട് പരിശോധിക്കുക.</p>
+    )}
+
+    <div class={`satsang-grid ${SATSANGS.length === 1 ? 'single' : ''}`}>
+      {SATSANGS.map((ev) => (
+        <div class="satsang-card">
+          <h3>{ev.title}</h3>
+          <div class="meta">
+            {ev.dateLabel && <span>{ev.dateLabel}</span>}
+            {ev.timeLabel && <span>{ev.timeLabel}</span>}
+            <span>
+              {ev.mapUrl ? <a href={ev.mapUrl} target="_blank" rel="noreferrer">{ev.venue}</a> : ev.venue}
+            </span>
+          </div>
+          <div class="badges">
+            <span class:list={['badge', { yes: ev.inPerson }]}>നേരിട്ട് — {ev.inPerson ? 'ഉവ്വ്' : 'ഇല്ല'}</span>
+            <span class:list={['badge', { yes: ev.online }]}>ഓൺലൈൻ — {ev.online ? 'ഉവ്വ്' : 'ഇല്ല'}</span>
+          </div>
+          {ev.online && <p class="note">ലൈവ് ലിങ്ക് തീയതി അടുക്കുമ്പോൾ രജിസ്റ്റർ ചെയ്തവർക്ക് പങ്കിടും.</p>}
+          {ev.description && <p class="description">{ev.description}</p>}
+          <button type="button" class="btn btn-primary-gold satsang-register-btn" data-event-id={ev.id} data-event-title={ev.title} data-online={ev.online ? '1' : '0'}>
+            രജിസ്റ്റർ ചെയ്യൂ
+          </button>
+        </div>
+      ))}
+    </div>
+
+    <p class="mandatory-note">പങ്കെടുക്കാൻ രജിസ്ട്രേഷൻ നിർബന്ധമാണ്.</p>
+  </section>
+
+  <section id="register" class="section-alt">
+    <div class="section form-section">
+      <div class="form-heading">
+        <h2>സത്സംഗത്തിനായി രജിസ്റ്റർ ചെയ്യുക</h2>
+        <p>പങ്കെടുക്കാൻ രജിസ്ട്രേഷൻ നിർബന്ധമാണ്. ദയവായി താഴെ നിങ്ങളുടെ വിവരങ്ങൾ പങ്കിടുക.</p>
+      </div>
+
+      <div id="success-panel" class="hidden success-panel">
+        <h3>രജിസ്റ്റർ ചെയ്തു.</h3>
+        <p>നിങ്ങളുടെ ഇമെയിലിലേക്ക് ഒരു സ്ഥിരീകരണം അയച്ചിട്ടുണ്ട്. നിങ്ങളോടൊപ്പം ഉണ്ടാകാൻ ഞങ്ങൾ കാത്തിരിക്കുന്നു.</p>
+      </div>
+
+      <form id="satsang-form" novalidate>
+        <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" />
+
+        <div id="error-banner" class="hidden error-banner" role="alert">
+          ദയവായി താഴെയുള്ള ഫീൽഡുകൾ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.
+        </div>
+
+        <div class="field">
+          <label for="event_id">സത്സംഗം</label>
+          <select name="event_id" id="event_id" required>
+            <option value="" disabled selected>— ഒരു സെഷൻ തിരഞ്ഞെടുക്കുക —</option>
+            {SATSANGS.map((ev) => (
+              <option value={ev.id} data-online={ev.online ? '1' : '0'}>{ev.title}{ev.dateLabel ? ` — ${ev.dateLabel}` : ''}</option>
+            ))}
+          </select>
+        </div>
+
+        <div id="attendance-mode-field" class="field hidden">
+          <label>നിങ്ങൾ എങ്ങനെ പങ്കെടുക്കും?</label>
+          <div class="radio-row">
+            <label><input type="radio" name="attendance_mode" value="in_person" checked /> നേരിട്ട്</label>
+            <label><input type="radio" name="attendance_mode" value="online" /> ഓൺലൈൻ</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="full_name">മുഴുവൻ പേര്</label>
+          <input type="text" name="full_name" id="full_name" required minlength="2" autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="email">ഇമെയിൽ വിലാസം</label>
+          <input type="email" name="email" id="email" required autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="phone">ഫോൺ നമ്പർ</label>
+          <input type="tel" name="phone" id="phone" required autocomplete="tel" />
+        </div>
+
+        <div class="field">
+          <label for="city">നഗരം</label>
+          <input type="text" name="city" id="city" required autocomplete="address-level2" />
+        </div>
+
+        <button type="submit" class="btn btn-primary-gold">രജിസ്റ്റർ ചെയ്യൂ</button>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const registerButtons = document.querySelectorAll('.satsang-register-btn');
+  const eventSelect = document.getElementById('event_id') as HTMLSelectElement;
+  const attendanceField = document.getElementById('attendance-mode-field');
+  const form = document.getElementById('satsang-form') as HTMLFormElement;
+  const successPanel = document.getElementById('success-panel');
+  const errorBanner = document.getElementById('error-banner');
+  const formHeading = document.querySelector('.form-heading');
+
+  function toggleAttendanceField() {
+    const opt = eventSelect?.selectedOptions[0];
+    const online = opt?.dataset.online === '1';
+    attendanceField?.classList.toggle('hidden', !online);
+  }
+
+  registerButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = (btn as HTMLElement).dataset.eventId;
+      if (eventSelect && id) {
+        eventSelect.value = id;
+        toggleAttendanceField();
+      }
+      document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  eventSelect?.addEventListener('change', toggleAttendanceField);
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBanner?.classList.add('hidden');
+
+    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'അയയ്ക്കുന്നു…';
+
+    try {
+      const res = await fetch('/api/satsang-register', { method: 'POST', body: new FormData(form) });
+      const json = await res.json();
+      if (!json.ok) {
+        errorBanner?.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'രജിസ്റ്റർ ചെയ്യൂ';
+        return;
+      }
+      form.classList.add('hidden');
+      formHeading?.classList.add('hidden');
+      successPanel?.classList.remove('hidden');
+    } catch {
+      errorBanner?.classList.remove('hidden');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'രജിസ്റ്റർ ചെയ്യൂ';
+    }
+  });
+</script>
+
+<style>
+.page-hero {
+  text-align: center;
+  padding: 10rem 1.5rem 3rem;
+}
+
+.page-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.6rem 0;
+}
+
+.subtitle {
+  color: var(--text-muted);
+}
+
+.center {
+  text-align: center;
+}
+
+.essay {
+  max-width: 760px;
+}
+
+.essay h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 2rem;
+}
+
+.essay-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 2.5rem;
+}
+
+.essay-card p {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 1.3rem;
+}
+
+.essay-card p:last-child {
+  margin-bottom: 0;
+}
+
+.essay-card strong {
+  color: var(--jade-glow);
+  font-weight: 600;
+}
+
+#the-satsang h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 2.5rem;
+}
+
+.empty-note {
+  text-align: center;
+  color: var(--text-faint);
+}
+
+.satsang-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.satsang-grid.single {
+  grid-template-columns: 1fr;
+  max-width: 460px;
+}
+
+.satsang-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.satsang-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.meta a {
+  color: var(--jade-glow);
+  text-decoration: none;
+}
+
+.badges {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  border: 1px solid var(--border-light);
+  color: var(--text-faint);
+}
+
+.badge.yes {
+  color: var(--jade-glow);
+  border-color: var(--jade);
+}
+
+.satsang-card .note {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  margin-bottom: 1rem;
+}
+
+.satsang-card .description {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.satsang-register-btn {
+  margin-top: auto;
+  border: none;
+  cursor: pointer;
+}
+
+.mandatory-note {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+  margin-top: 2.5rem;
+}
+
+.form-section {
+  max-width: 560px;
+}
+
+.form-heading {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.form-heading h2 {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  margin-bottom: 0.8rem;
+}
+
+.form-heading p {
+  color: var(--text-muted);
+}
+
+.hidden {
+  display: none;
+}
+
+.success-panel {
+  text-align: center;
+  background: var(--bg-panel);
+  border: 1px solid var(--jade);
+  border-radius: 6px;
+  padding: 2.5rem;
+}
+
+.success-panel h3 {
+  color: var(--jade-glow);
+  font-size: 1.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.success-panel p {
+  color: var(--text-muted);
+}
+
+.error-banner {
+  background: rgba(139, 26, 26, 0.12);
+  border: 1px solid rgba(139, 26, 26, 0.4);
+  color: #e8a0a0;
+  padding: 1rem 1.2rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.honeypot {
+  display: none !important;
+  position: absolute;
+  left: -9999px;
+}
+
+.field {
+  margin-bottom: 1.4rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  color: var(--text-light);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.95rem;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--jade);
+}
+
+.radio-row {
+  display: flex;
+  gap: 1.5rem;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.radio-row label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+form button[type="submit"] {
+  width: 100%;
+  border: none;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 760px) {
+  .satsang-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

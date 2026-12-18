@@ -1,0 +1,94 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+const members = [
+  { slug: 'ambotti-thampuran', name: 'അംബോട്ടി തമ്പുരാൻ', role: 'സ്ഥാപകൻ', photo: '/images/Ambotti.jpeg', pos: 'center 10%' },
+  { slug: 'suchindra-sharman', name: 'സുചീന്ദ്ര ശർമൻ', role: 'ട്രഷറർ', photo: '/images/Suchindren.jpeg', pos: 'center 10%' },
+  { slug: 'anitha-mohandoss', name: 'അനിത മോഹൻദാസ്', role: 'ഡയറക്ടർ ഓഫ് കമ്മ്യൂണിക്കേഷൻസ്', photo: '/images/Anitha.jpeg', pos: 'center 18%' },
+  { slug: 'ayyappa', name: 'അയ്യപ്പ', role: 'ഡയറക്ടർ ഓഫ് പബ്ലിക് റിലേഷൻസ്', photo: '/images/Ayyappa.PNG', pos: 'center 6%' },
+];
+---
+
+<Layout title="ഞങ്ങളുടെ ടീം" description="നാഗ ഫൗണ്ടേഷന്റെ പ്രവർത്തനം മുന്നോട്ട് കൊണ്ടുപോകുന്നവർ.">
+  <section class="page-hero">
+    <span class="eyebrow">ഞങ്ങൾ ആരാണ്</span>
+    <h1>ഞങ്ങളുടെ ടീം</h1>
+  </section>
+
+  <section class="section team-grid">
+    {members.map((m) => (
+      <a href={`/ml/team/${m.slug}`} class="member-card">
+        <img class="avatar-img" src={m.photo} alt={m.name} width="128" height="150" style={`object-position:${m.pos}`} />
+        <h3>{m.name}</h3>
+        <p>{m.role}</p>
+      </a>
+    ))}
+  </section>
+</Layout>
+
+<style>
+.page-hero {
+  text-align: center;
+  padding: 10rem 1.5rem 3rem;
+}
+
+.page-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.6rem 0;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.member-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.member-card:hover {
+  border-color: var(--jade);
+  transform: translateY(-4px);
+}
+
+.avatar-img {
+  display: block;
+  width: 128px;
+  height: 150px;
+  margin: 0 auto 1.4rem;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--bronze), 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.member-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.member-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 900px) {
+  .team-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

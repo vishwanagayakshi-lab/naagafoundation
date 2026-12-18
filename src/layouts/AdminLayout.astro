@@ -12,6 +12,7 @@ const nav = [
   { href: '/admin/events',      label: 'Events & Satsang', icon: '◈' },
   { href: '/admin/registrations', label: 'Registrations', icon: '✉' },
   { href: '/admin/devotees',    label: 'Devotee CRM', icon: '✿' },
+  { href: '/organizing-manual', label: 'Organizing Manual', icon: '⚑', external: true },
 ];
 
 function isActive(href: string) {
@@ -53,10 +54,15 @@ function isActive(href: string) {
 
       <!-- Nav -->
       <nav class="admin-nav">
-        {nav.map(({ href, label, icon }) => {
-          const active = isActive(href);
+        {nav.map(({ href, label, icon, external }) => {
+          const active = !external && isActive(href);
           return (
-            <a href={href} class={`admin-nav-link${active ? ' is-active' : ''}`}>
+            <a
+              href={href}
+              class={`admin-nav-link${active ? ' is-active' : ''}`}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener' : undefined}
+            >
               <span class="admin-nav-icon">{icon}</span>
               {label}
             </a>

@@ -1,0 +1,250 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const WORK_AREAS = [
+  {
+    icon: '&#9670;',
+    title: 'നാഗ ആരാധനയും പരമ്പരാഗത ചടങ്ങുകളും',
+    text: 'ആധികാരികവും കാലപരീക്ഷിതവുമായ രീതിയിൽ നടത്തുന്ന ഹോമങ്ങൾ, പൂജകൾ, ചടങ്ങുകൾ — സൗകര്യത്തിനുവേണ്ടി സ്വയം ഉണ്ടാക്കിയെടുത്തതല്ല.',
+  },
+  {
+    icon: '&#10052;',
+    title: 'കാവുകളുടെ സംരക്ഷണം',
+    text: 'തലമുറകളായി നാഗാരാധന നിലനിന്നിരുന്ന കാവുകളെ സംരക്ഷിക്കുകയും പുനഃസ്ഥാപിക്കുകയും ചെയ്യുന്നു — ഒരു ആചാരപരമായ പൈതൃകം മാത്രമല്ല, ജീവസ്സുറ്റ പാരിസ്ഥിതിക പൈതൃകം കൂടിയാണിത്.',
+  },
+  {
+    icon: '&#9879;',
+    title: 'മഹായാഗങ്ങളും യജ്ഞങ്ങളും',
+    text: 'കേരളത്തിന്റെ തന്ത്ര സമ്പ്രദായത്തിൽ വേരൂന്നിയ വൻതോതിലുള്ള അഗ്നിചടങ്ങുകൾ, കുടുംബങ്ങളുടെയും സമൂഹത്തിന്റെയും ഭൂമിയുടെ തന്നെയും ക്ഷേമത്തിനായി ശാസ്ത്രവിധിപ്രകാരം നടത്തപ്പെടുന്നു.',
+  },
+  {
+    icon: '&#9733;',
+    title: 'ഗുരുകുലവും വേദപാഠശാലയും',
+    text: 'വാമൊഴിയായും ശാസ്ത്രപരമായും നിലനിൽക്കുന്ന പാരമ്പര്യത്തെ, അത് പഠിക്കേണ്ട രീതിയിൽ തന്നെ പഠിക്കാൻ തയ്യാറുള്ള വിദ്യാർത്ഥികൾക്ക് ശരിയായി കൈമാറിക്കൊണ്ട് സംരക്ഷിക്കുന്നു.',
+  },
+  {
+    icon: '&#10022;',
+    title: 'അന്നദാനം',
+    text: 'വരുന്നവർക്ക് ഭക്ഷണം നൽകുക എന്ന ലളിതവും പഴക്കമുള്ളതുമായ അനുഷ്ഠാനം — ഒരു ഉപാധിയുമില്ലാതെ, അതുതന്നെ ഒരു ആരാധനാകർമമായി സമർപ്പിക്കുന്നത്.',
+  },
+];
+---
+
+<Layout
+  title="Naaga Foundation-നെക്കുറിച്ച്"
+  description="നാഗ ഫൗണ്ടേഷൻ എന്തിനുവേണ്ടി നിലകൊള്ളുന്നു, എന്താണ് ഇതിന്റെ ലക്ഷ്യം, എന്ത് പ്രവർത്തനമാണ് ഇത് വഹിക്കുന്നത് — നാഗാരാധനയും കാവ് സംരക്ഷണവും മുതൽ പരമ്പരാഗത ചടങ്ങുകൾ, വിദ്യാഭ്യാസം വരെ."
+>
+  <section class="page-hero">
+    <span class="eyebrow">ഞങ്ങളെക്കുറിച്ച്</span>
+    <h1>Naaga Foundation</h1>
+    <p class="subtitle">
+      നാഗ പാരമ്പര്യത്തെ ജീവനോടെ നിലനിർത്താനും അനുഷ്ഠിക്കാനും മനസ്സിലാക്കാനുമായി
+      സ്ഥാപിതമായ ഒരു പൊതു ചാരിറ്റബിൾ, സാംസ്കാരിക, പാരിസ്ഥിതിക ട്രസ്റ്റ്.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="copy-block">
+      <span class="eyebrow">ഞങ്ങൾ നിലനിൽക്കുന്നതിന്റെ കാരണം</span>
+      <h2>കൈപിടിക്കാൻ ആളില്ലാതാകുന്ന ഒരു പാരമ്പര്യം</h2>
+      <p>
+        കേരളത്തിലും ദക്ഷിണേന്ത്യയിലുടനീളം, നാഗാരാധനയ്ക്ക് ഒരു സ്വാഭാവിക ഇടം
+        ഉണ്ടായിരുന്നു — തലമുറകളായി പരിപാലിക്കപ്പെട്ട ഒരു കുടുംബക്കാവ്, ഏത്
+        അവസരത്തിന് ഏത് ഹോമം വേണമെന്നറിയുന്ന ഒരു മുതിർന്ന ആൾ, ആരും പറയാതെ
+        തന്നെ പവിത്രമെന്നറിയുന്ന ഒരു വനം. ആ പൈതൃകം നേർത്തുവരികയാണ്.
+        കുടുംബങ്ങൾ നഗരങ്ങളിലേക്ക് ചിതറിപ്പോയി. വനങ്ങൾ കെട്ടിടങ്ങളായി
+        മാറുകയോ പരിപാലിക്കപ്പെടാതെ കിടക്കുകയോ ചെയ്തു. ഈ ചടങ്ങുകളുടെ
+        പൂർണ്ണവും ആധികാരികവുമായ അറിവ് ഇപ്പോഴും കൈവശം വയ്ക്കുന്ന അപൂർവം
+        പരിശീലകർ കുറഞ്ഞുവരികയാണ്, അവർ വഹിക്കുന്നതിൽ ഏറെയും ഒരിക്കലും
+        എഴുതപ്പെട്ടിട്ടില്ല.
+      </p>
+      <p>
+        ഈ അറിവ് നിശബ്ദമായി അപ്രത്യക്ഷമാകാൻ അർഹതയില്ലാത്തതുകൊണ്ടും — ഈ
+        പാരമ്പര്യത്തിൽ വേരൂന്നിയ ഒരു ചോദ്യമോ സംശയമോ പരിഹരിക്കപ്പെടാത്ത
+        കുടുംബകാര്യമോ ഇപ്പോഴും വഹിക്കുന്നവർക്ക് അത് കൊണ്ടുവരാൻ ഒരു
+        യഥാർത്ഥ ഇടം അർഹതയുള്ളതുകൊണ്ടും നാഗ ഫൗണ്ടേഷൻ നിലകൊള്ളുന്നു.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section vision-block">
+      <span class="eyebrow center">ഞങ്ങളുടെ കാഴ്ചപ്പാട്</span>
+      <h2 class="center">ഞങ്ങൾ ലക്ഷ്യമിടുന്നത്</h2>
+      <p class="vision-text">
+        ഒരു കുടുംബത്തിനും ആധികാരികമായ നാഗാരാധനയ്ക്കായി തിരയേണ്ടി വരാത്ത,
+        കാവുകൾ മറക്കപ്പെടാതെ സംരക്ഷിക്കപ്പെടുന്ന, ഈ പാരമ്പര്യങ്ങൾക്ക്
+        പിന്നിലെ ശാസ്ത്രീയ അറിവ് ശരിയായി സംരക്ഷിക്കപ്പെടുകയും
+        പഠിപ്പിക്കപ്പെടുകയും ചെയ്യുന്ന — അന്ധവിശ്വാസമായി
+        ലളിതവൽക്കരിക്കപ്പെടാതെ, സൗകര്യത്തിനായി നഷ്ടപ്പെടാതെ — ഒരു ഭാവി.
+        നാഗ പാരമ്പര്യത്തെ അത് എന്നും അർഹിച്ചിരുന്ന അതേ ഗൗരവത്തോടെയും
+        കരുതലോടെയും തുടർച്ചയോടെയും കാത്തുസൂക്ഷിക്കാൻ ഞങ്ങൾ ആഗ്രഹിക്കുന്നു.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="eyebrow center">ഞങ്ങൾ ചെയ്യുന്നത്</span>
+    <h2 class="center">ഈ ഫൗണ്ടേഷൻ വഹിക്കുന്ന പ്രവർത്തനം</h2>
+    <p class="intro-text">
+      വിശാലമായ ഒരു ചാരിറ്റബിൾ, സാംസ്കാരിക ലക്ഷ്യത്തോടെയാണ് നാഗ ഫൗണ്ടേഷൻ
+      സ്ഥാപിതമായത്. ഇന്ന്, ആ ലക്ഷ്യം ഏറ്റവും ദൃശ്യമാകുന്നത് ആത്മീയ ദർശനം,
+      സ്വകാര്യ കൂടിയാലോചന, നാഗ വിദ്യ എന്നിവയിലൂടെയാണ് — ഈ സൈറ്റ്
+      ഭക്തർക്കായി നൽകുന്ന സേവനങ്ങൾ. ഞങ്ങളുടെ പ്രവർത്തനത്തിന്റെ പൂർണ്ണ
+      വ്യാപ്തി ഇതിലും അപ്പുറത്തേക്ക് നീളുന്നു:
+    </p>
+    <div class="work-grid">
+      {WORK_AREAS.map((item) => (
+        <div class="work-card">
+          <div class="work-icon" aria-hidden="true" set:html={item.icon} />
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section founder-block">
+      <span class="eyebrow center">പാരമ്പര്യത്താൽ നയിക്കപ്പെടുന്നു</span>
+      <h2 class="center">ജീവിക്കുന്ന ഒരു പരമ്പരയിൽ വേരൂന്നിയത്</h2>
+      <p class="founder-text">
+        നാഗ ഫൗണ്ടേഷൻ സ്ഥാപിക്കുകയും നയിക്കുകയും ചെയ്യുന്നത്
+        <strong>അംബോട്ടി തമ്പുരാൻ</strong> ആണ്, തലമുറകളായി തന്റെ
+        കുടുംബത്തിലൂടെ കൈമാറിവന്ന ഒരു പവിത്ര നാഗ പരമ്പരയുടെ സംരക്ഷകൻ.
+        ഇവിടെ നൽകപ്പെടുന്നത് പുസ്തകങ്ങളിൽ നിന്ന് പുനർനിർമ്മിച്ചതല്ല —
+        അത് മുന്നോട്ട് കൊണ്ടുപോകാൻ ഭരമേൽപ്പിക്കപ്പെട്ടവർ കാത്തുസൂക്ഷിക്കുകയും
+        അനുഷ്ഠിക്കുകയും ചെയ്യുന്ന പാരമ്പര്യത്തിന്റെ തുടർച്ചയാണ്.
+      </p>
+      <a href="/ml/team" class="btn btn-outline">ടീമിനെ കാണൂ</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+.page-hero {
+  text-align: center;
+  padding: 10rem 1.5rem 3rem;
+}
+
+.page-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.6rem 0;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  max-width: 56ch;
+  margin: 0 auto;
+}
+
+.center {
+  text-align: center;
+  display: block;
+}
+
+.section h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 1.5rem;
+}
+
+.copy-block {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.copy-block p {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+}
+
+.vision-block {
+  max-width: 760px;
+  text-align: center;
+}
+
+.vision-text {
+  color: var(--text-light);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.9;
+}
+
+.intro-text {
+  max-width: 740px;
+  margin: 0 auto 3rem;
+  color: var(--text-muted);
+  line-height: 1.85;
+  text-align: center;
+}
+
+.work-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.work-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 2rem 1.6rem;
+  text-align: center;
+}
+
+.work-icon {
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto 1.2rem;
+  border-radius: 50%;
+  background: rgba(180, 130, 62, 0.15);
+  color: var(--bronze-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.work-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  color: var(--text-light);
+  margin-bottom: 0.7rem;
+}
+
+.work-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.founder-block {
+  max-width: 700px;
+  text-align: center;
+}
+
+.founder-text {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 2rem;
+}
+
+.founder-text strong {
+  color: var(--bronze-light);
+}
+
+@media (max-width: 900px) {
+  .work-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
