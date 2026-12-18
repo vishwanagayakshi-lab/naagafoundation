@@ -45,6 +45,7 @@
 
 body {
   font-family: 'Jost', 'Inter', sans-serif;
+  font-size: 17px;
   background-color: var(--bg-base);
   color: var(--text-light);
   line-height: 1.7;
