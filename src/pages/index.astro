@@ -1,5 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const members = [
+  { slug: 'ambotti-thampuran', name: 'Ambotti Thampuran', role: 'Founder', photo: '/images/Ambotti.jpeg', pos: 'center 10%' },
+  { slug: 'suchindra-sharman', name: 'Suchindra Sharman', role: 'Treasurer', photo: '/images/Suchindren.jpeg', pos: 'center 10%' },
+  { slug: 'anitha-mohandoss', name: 'Anitha Mohandoss', role: 'Director of Media & Outreach', photo: '/images/Anitha.jpeg', pos: 'center 18%' },
+  { slug: 'ayyappa', name: 'Ayyappa', role: 'Director of Public Relations', photo: '/images/Ayyappa.PNG', pos: 'center 6%' },
+];
 ---
 
 <Layout
@@ -99,6 +106,24 @@ import Layout from '../layouts/Layout.astro';
         next.
       </p>
       <a href="/athmeeya-darsanam" class="btn btn-primary-gold">Learn More &amp; Book</a>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section team-teaser">
+      <span class="eyebrow">Who We Are</span>
+      <h2>Guided by Those Who Carry the Tradition</h2>
+      <p>Meet the founder and the people who carry Naaga Foundation's work forward.</p>
+      <div class="team-grid">
+        {members.map((m) => (
+          <a href={`/team/${m.slug}`} class="member-card">
+            <img class="avatar-img" src={m.photo} alt={m.name} width="128" height="150" style={`object-position:${m.pos}`} />
+            <h3>{m.name}</h3>
+            <p>{m.role}</p>
+          </a>
+        ))}
+      </div>
+      <a href="/team" class="btn btn-outline">Meet Our Team</a>
     </div>
   </section>
 </Layout>
@@ -288,14 +313,82 @@ import Layout from '../layouts/Layout.astro';
   margin-bottom: 2.2rem;
 }
 
+.team-teaser {
+  text-align: center;
+}
+
+.team-teaser h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 1rem;
+}
+
+.team-teaser p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6rem;
+  max-width: 1000px;
+  margin: 0 auto 2.4rem;
+}
+
+.member-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 2rem 1.2rem;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.member-card:hover {
+  border-color: var(--jade);
+  transform: translateY(-4px);
+}
+
+.member-card .avatar-img {
+  display: block;
+  width: 104px;
+  height: 122px;
+  margin: 0 auto 1.1rem;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--bronze), 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.member-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.member-card p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0;
+}
+
 @media (max-width: 1100px) {
   .pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .team-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 600px) {
   .pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid {
     grid-template-columns: 1fr;
   }
 
