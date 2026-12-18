@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 const members = [
   { slug: 'ambotti-thampuran', name: 'Ambotti Thampuran', role: 'Founder', photo: '/images/Ambotti.jpeg', pos: 'center 10%' },
   { slug: 'suchindra-sharman', name: 'Suchindra Sharman', role: 'Treasurer', photo: '/images/Suchindren.jpeg', pos: 'center 10%' },
-  { slug: 'anitha-mohandoss', name: 'Anitha Mohandoss', role: 'Director of Communications', photo: '/images/Anitha.jpeg', pos: 'center 18%' },
+  { slug: 'anitha-mohandoss', name: 'Anitha Mohandoss', role: 'Director of Media & Outreach', photo: '/images/Anitha.jpeg', pos: 'center 18%' },
   { slug: 'ayyappa', name: 'Ayyappa', role: 'Director of Public Relations', photo: '/images/Ayyappa.PNG', pos: 'center 6%' },
 ];
 ---
@@ -44,7 +44,7 @@ const members = [
   <section class="section-alt">
     <div class="section pillars">
       <div class="pillar-card">
-        <div class="pillar-icon" aria-hidden="true">&#9670;</div>
+        <img class="pillar-photo" src="/images/naaga-ambotti-darsanam.jpg" alt="" loading="lazy" />
         <h3>Private Consultation</h3>
         <p>
           An in-person Prasna sitting with Ambotti Thampuran for long-carried,
@@ -56,18 +56,17 @@ const members = [
         <a href="/private-consultation" class="pillar-link">Learn more &rarr;</a>
       </div>
       <div class="pillar-card">
-        <div class="pillar-icon" aria-hidden="true">&#9901;</div>
+        <img class="pillar-photo" src="/images/naaga-ritual-courtyard.jpg" alt="" loading="lazy" />
         <h3>Athmeeya Darsanam</h3>
         <p>
           A private, one-question audience with Ambotti Thampuran — traditional
-          spiritual insight offered not just as prediction, but as clarity
-          on what to do next.
+          spiritual insight offered as clarity on what to do next.
         </p>
-        <p class="pillar-meta">One question &middot; Scheduled sitting &middot; Direct guidance</p>
+        <p class="pillar-meta">One devotee, one question &middot; Scheduled sitting &middot; Direct guidance</p>
         <a href="/athmeeya-darsanam" class="pillar-link">Begin your Darsanam &rarr;</a>
       </div>
       <div class="pillar-card">
-        <div class="pillar-icon" aria-hidden="true">&#937;</div>
+        <img class="pillar-photo" src="/images/naaga-vidya-sanctum.jpg" alt="" loading="lazy" />
         <h3>Naaga Vidya</h3>
         <p>
           Homams, poojas, and rituals drawn from Naaga tradition — knowledge
@@ -78,7 +77,7 @@ const members = [
         <a href="/naaga-vidya" class="pillar-link">Explore the knowledge hub &rarr;</a>
       </div>
       <div class="pillar-card">
-        <div class="pillar-icon" aria-hidden="true">&#10022;</div>
+        <img class="pillar-photo" src="/images/naaga-river-guardian.jpg" alt="" loading="lazy" />
         <h3>Satsang</h3>
         <p>
           Gatherings in the company of the truth — where everyone sits as
@@ -221,10 +220,12 @@ const members = [
   transform: translateY(-4px);
 }
 
-.pillar-icon {
-  font-size: 1.8rem;
-  color: var(--bronze-light);
-  margin-bottom: 1rem;
+.pillar-photo {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 1.2rem;
 }
 
 .pillar-eyebrow {
