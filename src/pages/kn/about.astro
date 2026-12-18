@@ -1,0 +1,244 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const WORK_AREAS = [
+  {
+    icon: '&#9670;',
+    title: 'ನಾಗ ಆರಾಧನೆ & ಸಾಂಪ್ರದಾಯಿಕ ಆಚರಣೆಗಳು',
+    text: 'ಅಧಿಕೃತ, ಕಾಲಪರೀಕ್ಷಿತ ವಿಧಾನದ ಪ್ರಕಾರ ನಡೆಸಲಾಗುವ ಹೋಮಗಳು, ಪೂಜೆಗಳು, ಸಮಾರಂಭಗಳು — ಅನುಕೂಲಕ್ಕಾಗಿ ಮಾರ್ಪಡಿಸದವು.',
+  },
+  {
+    icon: '&#10052;',
+    title: 'ನಾಗಬನ ಸಂರಕ್ಷಣೆ',
+    text: 'ತಲೆಮಾರುಗಳಿಂದ ನಾಗ ಆರಾಧನೆ ಜೀವಂತವಾಗಿರುವ ನಾಗಬನಗಳನ್ನು ರಕ್ಷಿಸುವುದು ಮತ್ತು ಪುನಃಸ್ಥಾಪಿಸುವುದು — ಕೇವಲ ಒಂದು ಧಾರ್ಮಿಕ ಪರಂಪರೆ ಮಾತ್ರವಲ್ಲ, ಒಂದು ಜೀವಂತ, ಪರಿಸರ ಪರಂಪರೆ ಕೂಡ.',
+  },
+  {
+    icon: '&#9879;',
+    title: 'ಮಹಾ ಯಾಗಗಳು & ಯಜ್ಞಗಳು',
+    text: 'ಕೇರಳದ ತಂತ್ರ ಸಂಪ್ರದಾಯದಲ್ಲಿ ಬೇರೂರಿರುವ ದೊಡ್ಡ ಪ್ರಮಾಣದ ಅಗ್ನಿ ಸಮಾರಂಭಗಳು, ಕುಟುಂಬಗಳು, ಸಮುದಾಯಗಳು ಮತ್ತು ಭೂಮಿಯ ಯೋಗಕ್ಷೇಮಕ್ಕಾಗಿ ಶಾಸ್ತ್ರೋಕ್ತವಾಗಿ ನಡೆಸಲಾಗುತ್ತದೆ.',
+  },
+  {
+    icon: '&#9733;',
+    title: 'ಗುರುಕುಲಂ & ವೇದ ಪಾಠಶಾಲೆ',
+    text: 'ಮೌಖಿಕ ಮತ್ತು ಶಾಸ್ತ್ರೀಯ ಸಂಪ್ರದಾಯವನ್ನು ಅದನ್ನು ಸರಿಯಾಗಿ ಕಲಿಯಲು ಬಯಸುವ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಸರಿಯಾದ ರೀತಿಯಲ್ಲಿ ದಾಟಿಸುವ ಮೂಲಕ ಸಂರಕ್ಷಿಸುವುದು.',
+  },
+  {
+    icon: '&#10022;',
+    title: 'ಅನ್ನದಾನಂ',
+    text: 'ಬರುವವರಿಗೆ ಊಟ ನೀಡುವ ಸರಳ, ಹಳೆಯ ಆಚರಣೆ — ಯಾವುದೇ ಷರತ್ತಿಲ್ಲದೆ, ಅದುವೇ ಒಂದು ಆರಾಧನೆಯಾಗಿ ನೀಡಲಾಗುತ್ತದೆ.',
+  },
+];
+---
+
+<Layout
+  title="Naaga Foundation ಬಗ್ಗೆ"
+  description="ನಾಗ ಫೌಂಡೇಶನ್ ಏಕೆ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ, ಅದು ಏನನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತದೆ, ಮತ್ತು ಅದು ಹೊತ್ತಿರುವ ಕೆಲಸ — ನಾಗ ಆರಾಧನೆ ಮತ್ತು ನಾಗಬನ ಸಂರಕ್ಷಣೆಯಿಂದ ಸಾಂಪ್ರದಾಯಿಕ ಆಚರಣೆ, ಶಿಕ್ಷಣ ಮತ್ತು ಪರಿಹಾರದವರೆಗೆ."
+>
+  <section class="page-hero">
+    <span class="eyebrow">ನಮ್ಮ ಬಗ್ಗೆ</span>
+    <h1>Naaga Foundation</h1>
+    <p class="subtitle">
+      ನಾಗ ಸಂಪ್ರದಾಯವನ್ನು ಜೀವಂತವಾಗಿ, ಆಚರಣೆಯಲ್ಲಿ ಮತ್ತು ಅರ್ಥಪೂರ್ಣವಾಗಿ ಇಡಲು ಸ್ಥಾಪಿಸಲಾದ
+      ಒಂದು ಸಾರ್ವಜನಿಕ ಧರ್ಮಾರ್ಥ, ಸಾಂಸ್ಕೃತಿಕ ಮತ್ತು ಪರಿಸರ ಟ್ರಸ್ಟ್.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="copy-block">
+      <span class="eyebrow">ನಾವು ಏಕೆ ಇದ್ದೇವೆ</span>
+      <h2>ಹೊರಲು ಕೈಗಳು ಕಡಿಮೆಯಾಗುತ್ತಿರುವ ಒಂದು ಸಂಪ್ರದಾಯ</h2>
+      <p>
+        ಕೇರಳ ಮತ್ತು ದಕ್ಷಿಣ ಭಾರತದಾದ್ಯಂತ, ನಾಗ ಆರಾಧನೆಗೆ ಒಂದು ಸಹಜ ನೆಲೆ ಇತ್ತು — ತಲೆಮಾರುಗಳಿಂದ
+        ಪಾಲಿಸಲ್ಪಟ್ಟ ಒಂದು ಕುಟುಂಬದ ನಾಗಬನ, ಸರಿಯಾದ ಸಂದರ್ಭಕ್ಕೆ ಸರಿಯಾದ ಹೋಮ ಗೊತ್ತಿದ್ದ ಒಬ್ಬ
+        ಹಿರಿಯ, ಪವಿತ್ರವೆಂದು ಯಾರೂ ಹೇಳಬೇಕಾಗಿಲ್ಲದ ಒಂದು ಬನ. ಆ ಪರಂಪರೆ ತೆಳುವಾಗುತ್ತಿದೆ.
+        ಕುಟುಂಬಗಳು ನಗರಗಳಿಗೆ ಚದುರಿಹೋಗಿವೆ. ಬನಗಳು ಕಟ್ಟಡಗಳಿಂದ ಆವೃತವಾಗಿವೆ ಅಥವಾ
+        ನಿರ್ಲಕ್ಷಿಸಲ್ಪಟ್ಟಿವೆ. ಈ ಆಚರಣೆಗಳ ಸಂಪೂರ್ಣ, ನಿಜವಾದ ಜ್ಞಾನವನ್ನು ಇನ್ನೂ ಹೊಂದಿರುವ
+        ಕೆಲವೇ ಕೆಲವು ಪರಿಣಿತರು ಕಡಿಮೆಯಾಗುತ್ತಿದ್ದಾರೆ, ಅವರು ಹೊತ್ತಿರುವ ಬಹಳಷ್ಟು ಎಂದಿಗೂ
+        ಬರೆಯಲ್ಪಟ್ಟಿಲ್ಲ.
+      </p>
+      <p>
+        ಈ ಜ್ಞಾನ ಮೌನವಾಗಿ ಕಣ್ಮರೆಯಾಗುವುದಕ್ಕಿಂತ ಹೆಚ್ಚಿನದಕ್ಕೆ ಅರ್ಹವಾಗಿದೆ ಎಂಬ ಕಾರಣದಿಂದ,
+        ಮತ್ತು ಈ ಸಂಪ್ರದಾಯದಲ್ಲಿ ಬೇರೂರಿರುವ ಒಂದು ಪ್ರಶ್ನೆ, ಸಂದೇಹ, ಅಥವಾ ಪರಿಹಾರವಾಗದ
+        ಕುಟುಂಬದ ವಿಷಯವನ್ನು ಇನ್ನೂ ಹೊತ್ತಿರುವವರಿಗೆ ಅದನ್ನು ತರಲು ಒಂದು ನಿಜವಾದ ಸ್ಥಳ
+        ಬೇಕಾಗಿರುವ ಕಾರಣದಿಂದ ನಾಗ ಫೌಂಡೇಶನ್ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section vision-block">
+      <span class="eyebrow center">ನಮ್ಮ ದೃಷ್ಟಿಕೋನ</span>
+      <h2 class="center">ನಾವು ಸಾಧಿಸಲು ಶ್ರಮಿಸುತ್ತಿರುವುದು</h2>
+      <p class="vision-text">
+        ಯಾವುದೇ ಕುಟುಂಬವು ನಿಜವಾದ ನಾಗ ಆರಾಧನೆಗಾಗಿ ಹುಡುಕಬೇಕಾಗಿಲ್ಲದ, ನಾಗಬನಗಳು ಮರೆಯಾಗದೆ
+        ಸಂರಕ್ಷಿಸಲ್ಪಡುವ, ಮತ್ತು ಈ ಸಂಪ್ರದಾಯಗಳ ಹಿಂದಿನ ವೈದಿಕ ಜ್ಞಾನ ಸರಿಯಾಗಿ ಸಂರಕ್ಷಿಸಲ್ಪಟ್ಟು
+        ಬೋಧಿಸಲ್ಪಡುವ — ಮೂಢನಂಬಿಕೆಯಾಗಿ ಸರಳೀಕರಿಸದೆ, ಅನುಕೂಲಕ್ಕಾಗಿ ಕಳೆದುಕೊಳ್ಳದೆ — ಒಂದು
+        ಭವಿಷ್ಯ. ನಾಗ ಸಂಪ್ರದಾಯವು ಯಾವಾಗಲೂ ಅರ್ಹವಾಗಿದ್ದ ಅದೇ ಗಂಭೀರತೆ, ಕಾಳಜಿ ಮತ್ತು
+        ನಿರಂತರತೆಯೊಂದಿಗೆ ಉಳಿಯಬೇಕೆಂದು ನಾವು ಬಯಸುತ್ತೇವೆ.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="eyebrow center">ನಾವು ಮಾಡುವುದು</span>
+    <h2 class="center">ಈ ಫೌಂಡೇಶನ್ ಹೊತ್ತಿರುವ ಕೆಲಸ</h2>
+    <p class="intro-text">
+      ನಾಗ ಫೌಂಡೇಶನ್ ಒಂದು ವಿಶಾಲವಾದ ಧರ್ಮಾರ್ಥ ಮತ್ತು ಸಾಂಸ್ಕೃತಿಕ ಆದೇಶದೊಂದಿಗೆ
+      ಸ್ಥಾಪಿಸಲ್ಪಟ್ಟಿತು. ಇಂದು, ಆ ಆದೇಶವು ಆತ್ಮೀಯ ದರ್ಶನಂ, ಖಾಸಗಿ ಸಮಾಲೋಚನೆ, ಮತ್ತು ನಾಗ
+      ವಿದ್ಯಾ ಮೂಲಕ ಹೆಚ್ಚು ಗೋಚರಿಸುತ್ತದೆ — ಈ ಸೈಟ್ ನೀಡುವ ಭಕ್ತ-ಕೇಂದ್ರಿತ ಸೇವೆಗಳು. ನಮ್ಮ
+      ಕೆಲಸದ ಪೂರ್ಣ ವ್ಯಾಪ್ತಿ ಇನ್ನೂ ಮುಂದೆ ವಿಸ್ತರಿಸುತ್ತದೆ:
+    </p>
+    <div class="work-grid">
+      {WORK_AREAS.map((item) => (
+        <div class="work-card">
+          <div class="work-icon" aria-hidden="true" set:html={item.icon} />
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section founder-block">
+      <span class="eyebrow center">ಸಂಪ್ರದಾಯದಿಂದ ಮಾರ್ಗದರ್ಶಿತ</span>
+      <h2 class="center">ಜೀವಂತ ಪರಂಪರೆಯಲ್ಲಿ ಬೇರೂರಿದೆ</h2>
+      <p class="founder-text">
+        ನಾಗ ಫೌಂಡೇಶನ್ ಅನ್ನು <strong>ಅಂಬೊಟ್ಟಿ ತಂಪುರಾನ್</strong> ಸ್ಥಾಪಿಸಿ ಮಾರ್ಗದರ್ಶನ
+        ಮಾಡುತ್ತಿದ್ದಾರೆ, ತಲೆಮಾರುಗಳಿಂದ ಅವರ ಕುಟುಂಬದ ಮೂಲಕ ಹೊತ್ತೊಯ್ಯಲ್ಪಟ್ಟ ಒಂದು ಪವಿತ್ರ
+        ನಾಗ ಪರಂಪರೆಯ ರಕ್ಷಕ. ಇಲ್ಲಿ ನೀಡಲಾಗುವುದು ಪುಸ್ತಕಗಳಿಂದ ಮರುನಿರ್ಮಿಸಲ್ಪಟ್ಟಿಲ್ಲ — ಅದನ್ನು
+        ಮುಂದುವರಿಸಲು ನಂಬಲ್ಪಟ್ಟವರಿಂದ ಹೊತ್ತೊಯ್ಯಲ್ಪಡುವ ಮತ್ತು ಆಚರಿಸಲ್ಪಡುವ ಸಂಪ್ರದಾಯದ
+        ಮುಂದುವರಿಕೆ.
+      </p>
+      <a href="/kn/team" class="btn btn-outline">ತಂಡವನ್ನು ಭೇಟಿ ಮಾಡಿ</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+.page-hero {
+  text-align: center;
+  padding: 10rem 1.5rem 3rem;
+}
+
+.page-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.6rem 0;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  max-width: 56ch;
+  margin: 0 auto;
+}
+
+.center {
+  text-align: center;
+  display: block;
+}
+
+.section h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 1.5rem;
+}
+
+.copy-block {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.copy-block p {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+}
+
+.vision-block {
+  max-width: 760px;
+  text-align: center;
+}
+
+.vision-text {
+  color: var(--text-light);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.9;
+}
+
+.intro-text {
+  max-width: 740px;
+  margin: 0 auto 3rem;
+  color: var(--text-muted);
+  line-height: 1.85;
+  text-align: center;
+}
+
+.work-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.work-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 2rem 1.6rem;
+  text-align: center;
+}
+
+.work-icon {
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto 1.2rem;
+  border-radius: 50%;
+  background: rgba(180, 130, 62, 0.15);
+  color: var(--bronze-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.work-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  color: var(--text-light);
+  margin-bottom: 0.7rem;
+}
+
+.work-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.founder-block {
+  max-width: 700px;
+  text-align: center;
+}
+
+.founder-text {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 2rem;
+}
+
+.founder-text strong {
+  color: var(--bronze-light);
+}
+
+@media (max-width: 900px) {
+  .work-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
