@@ -87,6 +87,7 @@ const NAGA_VIDYA_TOPICS = [
   },
   {
     icon: '✹',
+    iconImg: '/images/naaga-crest-icon.png',
     title: 'പവിത്ര പ്രതീകാത്മകത',
     intro: 'നാഗത്തിന്റെ രൂപം തന്നെ എന്താണ് അർത്ഥമാക്കുന്നതെന്ന് മനസ്സിലാക്കുന്നത്.',
     items: [
@@ -107,9 +108,15 @@ const NAGA_VIDYA_TOPICS = [
   <section class="page-hero">
     <span class="eyebrow">ജ്ഞാനകേന്ദ്രം</span>
     <h1>നാഗ വിദ്യ</h1>
+    <img
+      class="article-photo"
+      src="/images/naaga-vidya-sanctum.jpg"
+      alt="വിളക്കുകളും പവിത്ര ഗ്രന്ഥങ്ങളുമുള്ള ഒരു നാഗ ദേവതാ സന്നിധി"
+      loading="lazy"
+    />
     <p class="subtitle">
-      ഹോമങ്ങൾക്കും ചടങ്ങുകൾക്കും നാഗ പാരമ്പര്യത്തിന്റെ വിസ്മൃത ജ്ഞാനത്തിനുമായുള്ള
-      ഒരു സമ്പൂർണ്ണ ഭവനം.
+      ഹോമങ്ങൾ, ചടങ്ങുകൾ, നാഗ പാരമ്പര്യത്തിന്റെ വിസ്മൃത ജ്ഞാനം — ഒരിടത്ത്
+      സമാഹരിച്ചിരിക്കുന്നു.
     </p>
   </section>
 
@@ -129,7 +136,11 @@ const NAGA_VIDYA_TOPICS = [
         {NAGA_VIDYA_TOPICS.map((topic) => (
           <div class="vidya-topic">
             <div class="topic-heading">
-              <span class="topic-icon" aria-hidden="true">{topic.icon}</span>
+              {topic.iconImg ? (
+                <img class="topic-icon topic-icon-img" src={topic.iconImg} alt="" aria-hidden="true" />
+              ) : (
+                <span class="topic-icon" aria-hidden="true">{topic.icon}</span>
+              )}
               <div>
                 <h3>{topic.title}</h3>
                 <p class="topic-intro">{topic.intro}</p>
@@ -171,6 +182,20 @@ const NAGA_VIDYA_TOPICS = [
 .page-hero {
   text-align: center;
   padding: 10rem 1.5rem 3rem;
+  background-image:
+    linear-gradient(180deg, rgba(8, 16, 12, 0.6) 0%, rgba(8, 14, 11, 0.92) 100%),
+    url('/images/naaga-sacred-grove.jpg');
+  background-size: cover;
+  background-position: center 25%;
+  background-repeat: no-repeat;
+}
+
+.article-photo {
+  display: block;
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto 2.5rem;
+  border-radius: 8px;
 }
 
 .page-hero h1 {
@@ -249,6 +274,12 @@ const NAGA_VIDYA_TOPICS = [
   align-items: center;
   justify-content: center;
   font-size: 1.5rem;
+}
+
+.topic-icon-img {
+  object-fit: contain;
+  padding: 0.3rem;
+  background: rgba(63, 174, 132, 0.08);
 }
 
 .topic-heading h3 {

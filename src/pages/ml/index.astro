@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 const members = [
   { slug: 'ambotti-thampuran', name: 'അംബോട്ടി തമ്പുരാൻ', role: 'സ്ഥാപകൻ', photo: '/images/Ambotti.jpeg', pos: 'center 10%' },
   { slug: 'suchindra-sharman', name: 'സുചീന്ദ്ര ശർമൻ', role: 'ട്രഷറർ', photo: '/images/Suchindren.jpeg', pos: 'center 10%' },
-  { slug: 'anitha-mohandoss', name: 'അനിത മോഹൻദാസ്', role: 'ഡയറക്ടർ ഓഫ് കമ്മ്യൂണിക്കേഷൻസ്', photo: '/images/Anitha.jpeg', pos: 'center 18%' },
+  { slug: 'anitha-mohandoss', name: 'അനിത മോഹൻദാസ്', role: 'ഡയറക്ടർ ഓഫ് മീഡിയ & ഔട്ട്റീച്ച്', photo: '/images/Anitha.jpeg', pos: 'center 18%' },
   { slug: 'ayyappa', name: 'അയ്യപ്പ', role: 'ഡയറക്ടർ ഓഫ് പബ്ലിക് റിലേഷൻസ്', photo: '/images/Ayyappa.PNG', pos: 'center 6%' },
 ];
 ---
@@ -44,7 +44,7 @@ const members = [
   <section class="section-alt">
     <div class="section pillars">
       <div class="pillar-card">
-        <div class="pillar-icon" aria-hidden="true">&#9670;</div>
+        <img class="pillar-photo" src="/images/naaga-private-consultation.jpg" alt="" loading="lazy" />
         <h3>സ്വകാര്യ കൂടിയാലോചന</h3>
         <p>
           ആരോഗ്യം, ബന്ധങ്ങൾ, തൊഴിൽ തുടങ്ങി പരമ്പരാഗത മാർഗങ്ങളിലൂടെ പരിഹരിക്കപ്പെടാത്ത,
@@ -56,18 +56,18 @@ const members = [
         <a href="/ml/private-consultation" class="pillar-link">കൂടുതൽ അറിയൂ &rarr;</a>
       </div>
       <div class="pillar-card">
-        <div class="pillar-icon" aria-hidden="true">&#9901;</div>
+        <img class="pillar-photo" src="/images/naaga-ambotti-darsanam.jpg" alt="" loading="lazy" />
         <h3>ആത്മീയ ദർശനം</h3>
         <p>
           അംബോട്ടി തമ്പുരാനുമായുള്ള സ്വകാര്യമായ, ഒരു ചോദ്യത്തിനുള്ള കൂടിക്കാഴ്ച —
-          പ്രവചനമായി മാത്രമല്ല, അടുത്തതായി എന്തുചെയ്യണമെന്നതിനെക്കുറിച്ചുള്ള
-          വ്യക്തതയായും നൽകപ്പെടുന്ന പരമ്പരാഗത ആത്മീയ ഉൾക്കാഴ്ച.
+          അടുത്തതായി എന്തുചെയ്യണമെന്നതിനെക്കുറിച്ചുള്ള വ്യക്തതയായി നൽകപ്പെടുന്ന
+          പരമ്പരാഗത ആത്മീയ ഉൾക്കാഴ്ച.
         </p>
-        <p class="pillar-meta">ഒരു ചോദ്യം &middot; നിശ്ചിത സിറ്റിങ് &middot; നേരിട്ടുള്ള മാർഗനിർദേശം</p>
+        <p class="pillar-meta">ഒരു ഭക്തൻ, ഒരു ചോദ്യം &middot; നിശ്ചിത സിറ്റിങ് &middot; നേരിട്ടുള്ള മാർഗനിർദേശം</p>
         <a href="/ml/athmeeya-darsanam" class="pillar-link">നിങ്ങളുടെ ദർശനം ആരംഭിക്കൂ &rarr;</a>
       </div>
       <div class="pillar-card">
-        <div class="pillar-icon" aria-hidden="true">&#937;</div>
+        <img class="pillar-photo" src="/images/naaga-vidya-sanctum.jpg" alt="" loading="lazy" />
         <h3>നാഗ വിദ്യ</h3>
         <p>
           നാഗ പാരമ്പര്യത്തിൽ നിന്നുള്ള ഹോമങ്ങൾ, പൂജകൾ, ചടങ്ങുകൾ — എന്നും അനുഷ്ഠിക്കേണ്ട
@@ -78,7 +78,7 @@ const members = [
         <a href="/ml/naaga-vidya" class="pillar-link">ജ്ഞാനകേന്ദ്രം പര്യവേക്ഷണം ചെയ്യൂ &rarr;</a>
       </div>
       <div class="pillar-card">
-        <div class="pillar-icon" aria-hidden="true">&#10022;</div>
+        <img class="pillar-photo" src="/images/naaga-satsang-community.jpg" alt="" loading="lazy" />
         <h3>സത്സംഗം</h3>
         <p>
           സത്യത്തിന്റെ സാന്നിധ്യത്തിലെ സംഗമങ്ങൾ — എല്ലാവരും തുല്യരായി ഇരുന്ന്, ഒരേ പാതയിൽ
@@ -137,7 +137,12 @@ const members = [
   text-align: center;
   padding: 8rem 1.5rem 4rem;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 30%, #122019 0%, var(--bg-base) 70%);
+  background-image:
+    radial-gradient(ellipse at 50% 30%, rgba(8, 16, 12, 0.12) 0%, rgba(8, 14, 11, 0.45) 72%),
+    url('/images/naaga-hero-clean.jpg');
+  background-size: cover, cover;
+  background-position: center, center 30%;
+  background-repeat: no-repeat, no-repeat;
 }
 
 .hero-glow {
@@ -214,10 +219,21 @@ const members = [
   transform: translateY(-4px);
 }
 
-.pillar-icon {
-  font-size: 1.8rem;
-  color: var(--bronze-light);
-  margin-bottom: 1rem;
+.pillar-photo {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 1.2rem;
+}
+
+.pillar-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--jade-glow);
+  margin-bottom: 0.5rem;
 }
 
 .pillar-card h3 {
@@ -253,10 +269,19 @@ const members = [
 }
 
 .darsanam-highlight {
+  position: relative;
   text-align: center;
+  background-image:
+    linear-gradient(180deg, rgba(10, 18, 14, 0.5) 0%, rgba(10, 18, 14, 0.78) 100%),
+    url('/images/naaga-waterfall-guardians.jpg');
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
 }
 
 .darsanam-copy {
+  position: relative;
+  z-index: 1;
   max-width: 680px;
   margin: 0 auto;
 }
@@ -364,6 +389,32 @@ const members = [
 
   .team-grid {
     grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 100vh;
+    padding: 6rem 1.25rem 3rem;
+  }
+
+  .hero h1 {
+    font-size: 1.85rem;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  .hero-tagline {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 1.6rem;
+  }
+
+  .hero-ctas {
+    gap: 0.8rem;
+  }
+
+  .hero-ctas .btn {
+    padding: 0.8rem 1.6rem;
+    font-size: 0.85rem;
   }
 }
 </style>
