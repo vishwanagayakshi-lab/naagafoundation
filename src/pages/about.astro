@@ -11,6 +11,7 @@ const WORK_AREAS = [
     icon: '&#10052;',
     title: 'Kavu & Sacred Grove Preservation',
     text: 'Protecting and restoring the sacred groves where Naga worship has lived for generations — a living, ecological inheritance, not only a ritual one.',
+    image: '/images/naaga-sacred-grove.jpg',
   },
   {
     icon: '&#9879;',
@@ -91,7 +92,11 @@ const WORK_AREAS = [
     <div class="work-grid">
       {WORK_AREAS.map((item) => (
         <div class="work-card">
-          <div class="work-icon" aria-hidden="true" set:html={item.icon} />
+          {item.image ? (
+            <img class="work-photo" src={item.image} alt="" loading="lazy" />
+          ) : (
+            <div class="work-icon" aria-hidden="true" set:html={item.icon} />
+          )}
           <h3>{item.title}</h3>
           <p>{item.text}</p>
         </div>
@@ -118,6 +123,12 @@ const WORK_AREAS = [
 .page-hero {
   text-align: center;
   padding: 10rem 1.5rem 3rem;
+  background-image:
+    linear-gradient(180deg, rgba(8, 16, 12, 0.55) 0%, rgba(8, 14, 11, 0.9) 100%),
+    url('/images/naaga-garden-sanctuary.jpg');
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
 }
 
 .page-hero h1 {
@@ -186,6 +197,14 @@ const WORK_AREAS = [
   border-radius: 8px;
   padding: 2rem 1.6rem;
   text-align: center;
+}
+
+.work-photo {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 1.2rem;
 }
 
 .work-icon {
