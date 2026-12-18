@@ -43,7 +43,7 @@ const members = [
 
   <section class="section-alt">
     <div class="section pillars">
-      <div class="pillar-card">
+      <a href="/private-consultation" class="pillar-card">
         <img class="pillar-photo" src="/images/naaga-private-consultation.jpg" alt="" loading="lazy" />
         <h3>Private Consultation</h3>
         <p>
@@ -53,9 +53,9 @@ const members = [
           to three immediate family members' questions in the same sitting.
         </p>
         <p class="pillar-meta">45-minute session &middot; In person &middot; Dakshina offering</p>
-        <a href="/private-consultation" class="pillar-link">Learn more &rarr;</a>
-      </div>
-      <div class="pillar-card">
+        <span class="pillar-link">Learn more &rarr;</span>
+      </a>
+      <a href="/athmeeya-darsanam" class="pillar-card">
         <img class="pillar-photo" src="/images/naaga-ambotti-darsanam.jpg" alt="" loading="lazy" />
         <h3>Athmeeya Darsanam</h3>
         <p>
@@ -63,9 +63,9 @@ const members = [
           spiritual insight offered as clarity on what to do next.
         </p>
         <p class="pillar-meta">One Devotee, One Question &middot; Scheduled sitting &middot; Direct guidance</p>
-        <a href="/athmeeya-darsanam" class="pillar-link">Begin your Darsanam &rarr;</a>
-      </div>
-      <div class="pillar-card">
+        <span class="pillar-link">Begin your Darsanam &rarr;</span>
+      </a>
+      <a href="/naaga-vidya" class="pillar-card">
         <img class="pillar-photo" src="/images/naaga-vidya-sanctum.jpg" alt="" loading="lazy" />
         <h3>Naaga Vidya</h3>
         <p>
@@ -74,9 +74,9 @@ const members = [
           the origins of the Naagas to Nagaloka, Rahu-Ketu, and sacred symbolism.
         </p>
         <p class="pillar-meta">5 topic areas &middot; Q&amp;A knowledge hub</p>
-        <a href="/naaga-vidya" class="pillar-link">Explore the knowledge hub &rarr;</a>
-      </div>
-      <div class="pillar-card">
+        <span class="pillar-link">Explore the knowledge hub &rarr;</span>
+      </a>
+      <a href="/satsang" class="pillar-card">
         <img class="pillar-photo" src="/images/naaga-satsang-community.jpg" alt="" loading="lazy" />
         <h3>Satsang</h3>
         <p>
@@ -85,8 +85,8 @@ const members = [
           a community walking the same path.
         </p>
         <p class="pillar-meta">Community gathering &middot; Open to all</p>
-        <a href="/satsang" class="pillar-link">Join a Satsang &rarr;</a>
-      </div>
+        <span class="pillar-link">Join a Satsang &rarr;</span>
+      </a>
     </div>
   </section>
 
@@ -207,10 +207,13 @@ const members = [
 }
 
 .pillar-card {
+  display: block;
   background: var(--bg-panel);
   border: 1px solid var(--border-light);
   border-radius: 6px;
   padding: 2.5rem 2rem;
+  color: inherit;
+  text-decoration: none;
   transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
@@ -256,6 +259,7 @@ const members = [
 }
 
 .pillar-link {
+  display: inline-block;
   color: var(--jade-glow);
   text-decoration: none;
   font-size: 0.85rem;
@@ -264,7 +268,7 @@ const members = [
   font-weight: 600;
 }
 
-.pillar-link:hover {
+.pillar-card:hover .pillar-link {
   text-decoration: underline;
 }
 

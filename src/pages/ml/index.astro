@@ -43,7 +43,7 @@ const members = [
 
   <section class="section-alt">
     <div class="section pillars">
-      <div class="pillar-card">
+      <a href="/ml/private-consultation" class="pillar-card">
         <img class="pillar-photo" src="/images/naaga-private-consultation.jpg" alt="" loading="lazy" />
         <h3>സ്വകാര്യ കൂടിയാലോചന</h3>
         <p>
@@ -53,9 +53,9 @@ const members = [
           അടുത്ത കുടുംബാംഗങ്ങളുടെ വരെ ചോദ്യങ്ങൾക്കും ഇടമുണ്ട്.
         </p>
         <p class="pillar-meta">45 മിനിറ്റ് സെഷൻ &middot; നേരിട്ട് &middot; ദക്ഷിണ</p>
-        <a href="/ml/private-consultation" class="pillar-link">കൂടുതൽ അറിയൂ &rarr;</a>
-      </div>
-      <div class="pillar-card">
+        <span class="pillar-link">കൂടുതൽ അറിയൂ &rarr;</span>
+      </a>
+      <a href="/ml/athmeeya-darsanam" class="pillar-card">
         <img class="pillar-photo" src="/images/naaga-ambotti-darsanam.jpg" alt="" loading="lazy" />
         <h3>ആത്മീയ ദർശനം</h3>
         <p>
@@ -64,9 +64,9 @@ const members = [
           പരമ്പരാഗത ആത്മീയ ഉൾക്കാഴ്ച.
         </p>
         <p class="pillar-meta">ഒരു ഭക്തൻ, ഒരു ചോദ്യം &middot; നിശ്ചിത സിറ്റിങ് &middot; നേരിട്ടുള്ള മാർഗനിർദേശം</p>
-        <a href="/ml/athmeeya-darsanam" class="pillar-link">നിങ്ങളുടെ ദർശനം ആരംഭിക്കൂ &rarr;</a>
-      </div>
-      <div class="pillar-card">
+        <span class="pillar-link">നിങ്ങളുടെ ദർശനം ആരംഭിക്കൂ &rarr;</span>
+      </a>
+      <a href="/ml/naaga-vidya" class="pillar-card">
         <img class="pillar-photo" src="/images/naaga-vidya-sanctum.jpg" alt="" loading="lazy" />
         <h3>നാഗ വിദ്യ</h3>
         <p>
@@ -75,9 +75,9 @@ const members = [
           ഉത്ഭവം മുതൽ നാഗലോകം, രാഹു-കേതു, പവിത്ര പ്രതീകാത്മകത വരെ.
         </p>
         <p class="pillar-meta">5 വിഷയമേഖലകൾ &middot; ചോദ്യോത്തര ജ്ഞാനകേന്ദ്രം</p>
-        <a href="/ml/naaga-vidya" class="pillar-link">ജ്ഞാനകേന്ദ്രം പര്യവേക്ഷണം ചെയ്യൂ &rarr;</a>
-      </div>
-      <div class="pillar-card">
+        <span class="pillar-link">ജ്ഞാനകേന്ദ്രം പര്യവേക്ഷണം ചെയ്യൂ &rarr;</span>
+      </a>
+      <a href="/ml/satsang" class="pillar-card">
         <img class="pillar-photo" src="/images/naaga-satsang-community.jpg" alt="" loading="lazy" />
         <h3>സത്സംഗം</h3>
         <p>
@@ -85,8 +85,8 @@ const members = [
           നടക്കുന്ന സമൂഹത്തോടൊപ്പം സ്വന്തം ഭക്തി ആഴപ്പെടുത്തുന്ന ഇടം.
         </p>
         <p class="pillar-meta">സാമൂഹിക സംഗമം &middot; എല്ലാവർക്കും പ്രവേശനം</p>
-        <a href="/ml/satsang" class="pillar-link">ഒരു സത്സംഗത്തിൽ ചേരൂ &rarr;</a>
-      </div>
+        <span class="pillar-link">ഒരു സത്സംഗത്തിൽ ചേരൂ &rarr;</span>
+      </a>
     </div>
   </section>
 
@@ -206,10 +206,13 @@ const members = [
 }
 
 .pillar-card {
+  display: block;
   background: var(--bg-panel);
   border: 1px solid var(--border-light);
   border-radius: 6px;
   padding: 2.5rem 2rem;
+  color: inherit;
+  text-decoration: none;
   transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
@@ -255,6 +258,7 @@ const members = [
 }
 
 .pillar-link {
+  display: inline-block;
   color: var(--jade-glow);
   text-decoration: none;
   font-size: 0.85rem;
@@ -263,7 +267,7 @@ const members = [
   font-weight: 600;
 }
 
-.pillar-link:hover {
+.pillar-card:hover .pillar-link {
   text-decoration: underline;
 }
 
