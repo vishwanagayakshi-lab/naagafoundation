@@ -158,6 +158,10 @@ const members = [
   max-width: 800px;
 }
 
+.hero-content .eyebrow {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
 .hero h1 {
   font-size: clamp(2.2rem, 5vw, 3.6rem);
   line-height: 1.25;
@@ -166,14 +170,16 @@ const members = [
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 28px rgba(0, 0, 0, 0.6));
 }
 
 .hero-tagline {
   font-size: 1.15rem;
-  color: var(--text-muted);
+  color: var(--text-light);
   max-width: 56ch;
   margin: 0 auto 2.5rem;
   line-height: 1.8;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
 }
 
 .hero-ctas {
