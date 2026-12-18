@@ -1,6 +1,6 @@
 # Naaga Foundation
 
-A one-stop sanctuary for Naga and Sarpa traditions — homams and rituals, the private
+A one-stop sanctuary for Naaga traditions — homams and rituals, the private
 Athmeeya Darsanam consultation with Ambotti Thampuran, and Satsang gatherings.
 
 Built on the same Astro + Supabase + Vercel stack as nagayakshi.org, with an entirely

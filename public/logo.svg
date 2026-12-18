@@ -1,4 +1,4 @@
-<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Naaga Foundation — coiled serpent emblem">
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Naaga Foundation — coiled naaga emblem">
   <defs>
     <radialGradient id="auraGlow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#3fae84" stop-opacity="0.22" />
@@ -14,7 +14,7 @@
 
   <circle cx="128" cy="128" r="120" fill="url(#auraGlow)" />
 
-  <!-- serpent body: ouroboros ring with a gap at the crown -->
+  <!-- naaga body: ouroboros ring with a gap at the crown -->
   <path d="M 111.0 47.8 A 82 82 0 1 1 52.0 97.3"
         fill="none" stroke="url(#bronzeGrad)" stroke-width="7"
         stroke-linecap="round" />

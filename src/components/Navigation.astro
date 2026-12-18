@@ -1,9 +1,9 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { LOCALES, LABELS } from '../i18n/locales';
+import { LOCALES, LABELS, type Locale } from '../i18n/locales';
 import { tNav } from '../i18n/componentMessages';
 
-const locale = Astro.currentLocale ?? 'en';
+const locale = (Astro.currentLocale ?? 'en') as Locale;
 const t = tNav(locale);
 
 const localePrefixPattern = LOCALES.filter((l) => l !== 'en').join('|');
@@ -22,14 +22,20 @@ const homeHref = getRelativeLocaleUrl(locale, '');
     </a>
 
     <ul class="nav-links">
-      <li><a href={href('athmeeya-darsanam')}>{t.darsanam}</a></li>
-      <li><a href={href('naga-sarpa')}>{t.nagaSarpa}</a></li>
-      <li><a href={href('satsang')}>{t.satsang}</a></li>
+      <li class="nav-dropdown">
+        <a href={href('athmeeya-darsanam')} class="dropdown-toggle">{t.offerings} <span class="dropdown-arrow">&#9662;</span></a>
+        <ul class="dropdown-menu">
+          <li><a href={href('private-consultation')}>{t.privateConsultation}</a></li>
+          <li><a href={href('athmeeya-darsanam')}>{t.darsanam}</a></li>
+          <li><a href={href('satsang')}>{t.satsang}</a></li>
+        </ul>
+      </li>
+      <li><a href={href('naaga-vidya')}>{t.nagaVidya}</a></li>
+      <li><a href={href('team')}>{t.team}</a></li>
       <li class="nav-dropdown">
         <a href={href('about')} class="dropdown-toggle">{t.more} <span class="dropdown-arrow">&#9662;</span></a>
         <ul class="dropdown-menu">
           <li><a href={href('about')}>{t.about}</a></li>
-          <li><a href={href('team')}>{t.team}</a></li>
           <li><a href={href('contact')}>{t.contact}</a></li>
         </ul>
       </li>
@@ -52,8 +58,9 @@ const homeHref = getRelativeLocaleUrl(locale, '');
 
   <div class="mobile-menu" id="mobile-menu">
     <ul>
+      <li><a href={href('private-consultation')}>{t.privateConsultation}</a></li>
       <li><a href={href('athmeeya-darsanam')}>{t.darsanam}</a></li>
-      <li><a href={href('naga-sarpa')}>{t.nagaSarpa}</a></li>
+      <li><a href={href('naaga-vidya')}>{t.nagaVidya}</a></li>
       <li><a href={href('satsang')}>{t.satsang}</a></li>
       <li><a href={href('about')}>{t.about}</a></li>
       <li><a href={href('team')}>{t.team}</a></li>

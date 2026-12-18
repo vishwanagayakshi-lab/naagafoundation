@@ -2,8 +2,10 @@
 import type { Locale } from './locales';
 
 export interface NavMessages {
+  offerings: string;
+  privateConsultation: string;
   darsanam: string;
-  nagaSarpa: string;
+  nagaVidya: string;
   satsang: string;
   about: string;
   team: string;
@@ -13,19 +15,21 @@ export interface NavMessages {
 
 const nav: Record<Locale, NavMessages> = {
   en: {
+    offerings: 'Offerings',
+    privateConsultation: 'Private Consultation',
     darsanam: 'Athmeeya Darsanam',
-    nagaSarpa: 'Naga & Sarpa Vidya',
+    nagaVidya: 'Naaga Vidya',
     satsang: 'Satsang',
     about: 'About',
     team: 'Our Team',
     contact: 'Contact',
     more: 'More',
   },
-  ml: { darsanam: 'Athmeeya Darsanam', nagaSarpa: 'Naga & Sarpa Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact', more: 'More' },
-  ta: { darsanam: 'Athmeeya Darsanam', nagaSarpa: 'Naga & Sarpa Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact', more: 'More' },
-  te: { darsanam: 'Athmeeya Darsanam', nagaSarpa: 'Naga & Sarpa Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact', more: 'More' },
-  kn: { darsanam: 'Athmeeya Darsanam', nagaSarpa: 'Naga & Sarpa Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact', more: 'More' },
-  hi: { darsanam: 'Athmeeya Darsanam', nagaSarpa: 'Naga & Sarpa Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact', more: 'More' },
+  ml: { offerings: 'Offerings', privateConsultation: 'Private Consultation', darsanam: 'Athmeeya Darsanam', nagaVidya: 'Naaga Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact', more: 'More' },
+  ta: { offerings: 'Offerings', privateConsultation: 'Private Consultation', darsanam: 'Athmeeya Darsanam', nagaVidya: 'Naaga Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact', more: 'More' },
+  te: { offerings: 'Offerings', privateConsultation: 'Private Consultation', darsanam: 'Athmeeya Darsanam', nagaVidya: 'Naaga Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact', more: 'More' },
+  kn: { offerings: 'Offerings', privateConsultation: 'Private Consultation', darsanam: 'Athmeeya Darsanam', nagaVidya: 'Naaga Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact', more: 'More' },
+  hi: { offerings: 'Offerings', privateConsultation: 'Private Consultation', darsanam: 'Athmeeya Darsanam', nagaVidya: 'Naaga Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact', more: 'More' },
 };
 
 export function tNav(locale: string): NavMessages {
@@ -35,8 +39,9 @@ export function tNav(locale: string): NavMessages {
 export interface FooterMessages {
   tagline: string;
   quickLinks: {
+    privateConsultation: string;
     darsanam: string;
-    nagaSarpa: string;
+    nagaVidya: string;
     satsang: string;
     about: string;
     team: string;
@@ -47,10 +52,11 @@ export interface FooterMessages {
 
 const footer: Record<Locale, FooterMessages> = {
   en: {
-    tagline: 'Reviving the forgotten knowledge of Naga and Sarpa traditions.',
+    tagline: 'Reviving the forgotten knowledge of Naaga traditions.',
     quickLinks: {
+      privateConsultation: 'Private Consultation',
       darsanam: 'Athmeeya Darsanam',
-      nagaSarpa: 'Naga & Sarpa Vidya',
+      nagaVidya: 'Naaga Vidya',
       satsang: 'Satsang',
       about: 'About',
       team: 'Our Team',
@@ -58,11 +64,11 @@ const footer: Record<Locale, FooterMessages> = {
     },
     rights: 'All rights reserved.',
   },
-  ml: { tagline: 'Reviving the forgotten knowledge of Naga and Sarpa traditions.', quickLinks: { darsanam: 'Athmeeya Darsanam', nagaSarpa: 'Naga & Sarpa Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact' }, rights: 'All rights reserved.' },
-  ta: { tagline: 'Reviving the forgotten knowledge of Naga and Sarpa traditions.', quickLinks: { darsanam: 'Athmeeya Darsanam', nagaSarpa: 'Naga & Sarpa Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact' }, rights: 'All rights reserved.' },
-  te: { tagline: 'Reviving the forgotten knowledge of Naga and Sarpa traditions.', quickLinks: { darsanam: 'Athmeeya Darsanam', nagaSarpa: 'Naga & Sarpa Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact' }, rights: 'All rights reserved.' },
-  kn: { tagline: 'Reviving the forgotten knowledge of Naga and Sarpa traditions.', quickLinks: { darsanam: 'Athmeeya Darsanam', nagaSarpa: 'Naga & Sarpa Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact' }, rights: 'All rights reserved.' },
-  hi: { tagline: 'Reviving the forgotten knowledge of Naga and Sarpa traditions.', quickLinks: { darsanam: 'Athmeeya Darsanam', nagaSarpa: 'Naga & Sarpa Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact' }, rights: 'All rights reserved.' },
+  ml: { tagline: 'Reviving the forgotten knowledge of Naaga traditions.', quickLinks: { privateConsultation: 'Private Consultation', darsanam: 'Athmeeya Darsanam', nagaVidya: 'Naaga Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact' }, rights: 'All rights reserved.' },
+  ta: { tagline: 'Reviving the forgotten knowledge of Naaga traditions.', quickLinks: { privateConsultation: 'Private Consultation', darsanam: 'Athmeeya Darsanam', nagaVidya: 'Naaga Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact' }, rights: 'All rights reserved.' },
+  te: { tagline: 'Reviving the forgotten knowledge of Naaga traditions.', quickLinks: { privateConsultation: 'Private Consultation', darsanam: 'Athmeeya Darsanam', nagaVidya: 'Naaga Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact' }, rights: 'All rights reserved.' },
+  kn: { tagline: 'Reviving the forgotten knowledge of Naaga traditions.', quickLinks: { privateConsultation: 'Private Consultation', darsanam: 'Athmeeya Darsanam', nagaVidya: 'Naaga Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact' }, rights: 'All rights reserved.' },
+  hi: { tagline: 'Reviving the forgotten knowledge of Naaga traditions.', quickLinks: { privateConsultation: 'Private Consultation', darsanam: 'Athmeeya Darsanam', nagaVidya: 'Naaga Vidya', satsang: 'Satsang', about: 'About', team: 'Our Team', contact: 'Contact' }, rights: 'All rights reserved.' },
 };
 
 export function tFooter(locale: string): FooterMessages {

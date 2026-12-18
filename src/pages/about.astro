@@ -1,20 +1,116 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const WORK_AREAS = [
+  {
+    icon: '&#9670;',
+    title: 'Naga Aradhana & Traditional Rituals',
+    text: 'Homams, poojas, and ceremonies performed according to authentic, time-tested protocol — not improvised for convenience.',
+  },
+  {
+    icon: '&#10052;',
+    title: 'Kavu & Sacred Grove Preservation',
+    text: 'Protecting and restoring the sacred groves where Naga worship has lived for generations — a living, ecological inheritance, not only a ritual one.',
+  },
+  {
+    icon: '&#9879;',
+    title: 'Maha Yaagams & Yagnas',
+    text: 'Large-scale fire ceremonies rooted in Kerala\u2019s Tantra sampradaya, conducted with scriptural precision, for the wellbeing of families, communities, and the land itself.',
+  },
+  {
+    icon: '&#9733;',
+    title: 'Gurukulam & Veda Patashala',
+    text: 'Preserving the oral and scriptural tradition by passing it on properly — to students willing to learn it the way it was meant to be learned.',
+  },
+  {
+    icon: '&#10022;',
+    title: 'Annadanam',
+    text: 'The simple, old discipline of feeding those who come — offered without condition, as an act of worship in itself.',
+  },
+];
 ---
 
 <Layout
   title="About Naaga Foundation"
-  description="A one-stop sanctuary for Naga and Sarpa traditions."
+  description="Why Naaga Foundation exists, what it stands for, and the work it carries — from Naga worship and sacred grove preservation to traditional ritual, education, and relief."
 >
   <section class="page-hero">
     <span class="eyebrow">About</span>
     <h1>Naaga Foundation</h1>
+    <p class="subtitle">
+      A public charitable, cultural, and ecological trust — founded to keep Naga
+      tradition alive, practiced, and understood.
+    </p>
   </section>
 
-  <section class="section copy">
-    <p class="placeholder-note">
-      Foundation story and mission content to be added in the next build phase.
+  <section class="section">
+    <div class="copy-block">
+      <span class="eyebrow">Why We Exist</span>
+      <h2>A Tradition Running Out of Hands to Hold It</h2>
+      <p>
+        Across Kerala and South India, Naga worship once had a natural home — a family
+        kavu tended for generations, an elder who knew the right homam for the right
+        occasion, a grove no one needed to be told was sacred. That inheritance is
+        thinning. Families have scattered to cities. Groves have been built over or left
+        untended. The handful of practitioners who still hold the full, authentic
+        knowledge of these rites are growing fewer, and much of what they carry has never
+        been written down.
+      </p>
+      <p>
+        Naaga Foundation exists because this knowledge deserves more than to quietly
+        disappear — and because the people who still carry a question, a doubt, or an
+        unresolved family matter rooted in this tradition deserve somewhere genuine to
+        bring it.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section vision-block">
+      <span class="eyebrow center">Our Vision</span>
+      <h2 class="center">What We're Working Toward</h2>
+      <p class="vision-text">
+        A future where no family has to search for authentic Naga worship, where sacred
+        groves are protected rather than forgotten, and where the scriptural knowledge
+        behind these traditions is preserved and taught properly — not simplified into
+        superstition, and not lost to convenience. We want Naga tradition held with the
+        same seriousness, care, and continuity it has always deserved.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="eyebrow center">What We Do</span>
+    <h2 class="center">The Work This Foundation Carries</h2>
+    <p class="intro-text">
+      Naaga Foundation was established with a broad charitable and cultural mandate.
+      Today, that mandate is most visible through Athmeeya Darsanam, Private
+      Consultation, and Naaga Vidya — the devotee-facing services this site offers. The
+      fuller scope of our work extends further:
     </p>
+    <div class="work-grid">
+      {WORK_AREAS.map((item) => (
+        <div class="work-card">
+          <div class="work-icon" aria-hidden="true" set:html={item.icon} />
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section founder-block">
+      <span class="eyebrow center">Guided by Tradition</span>
+      <h2 class="center">Rooted in a Living Lineage</h2>
+      <p class="founder-text">
+        Naaga Foundation is founded and guided by <strong>Ambotti Thampuran</strong>,
+        custodian of a sacred Naga lineage carried through his family for generations.
+        What is offered here is not reconstructed from books — it is a continuation of
+        tradition, held and practiced by those entrusted to carry it forward.
+      </p>
+      <a href="/team" class="btn btn-outline">Meet the Team</a>
+    </div>
   </section>
 </Layout>
 
@@ -29,13 +125,119 @@ import Layout from '../layouts/Layout.astro';
   margin: 0.6rem 0;
 }
 
-.copy {
+.subtitle {
+  color: var(--text-muted);
+  max-width: 56ch;
+  margin: 0 auto;
+}
+
+.center {
+  text-align: center;
+  display: block;
+}
+
+.section h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 1.5rem;
+}
+
+.copy-block {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.copy-block p {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+}
+
+.vision-block {
+  max-width: 760px;
   text-align: center;
 }
 
-.placeholder-note {
-  font-size: 0.9rem;
-  color: var(--text-faint);
+.vision-text {
+  color: var(--text-light);
   font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.9;
+}
+
+.intro-text {
+  max-width: 740px;
+  margin: 0 auto 3rem;
+  color: var(--text-muted);
+  line-height: 1.85;
+  text-align: center;
+}
+
+.work-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.work-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 2rem 1.6rem;
+  text-align: center;
+}
+
+.work-icon {
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto 1.2rem;
+  border-radius: 50%;
+  background: rgba(180, 130, 62, 0.15);
+  color: var(--bronze-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.work-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  color: var(--text-light);
+  margin-bottom: 0.7rem;
+}
+
+.work-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.founder-block {
+  max-width: 700px;
+  text-align: center;
+}
+
+.founder-text {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 2rem;
+}
+
+.founder-text strong {
+  color: var(--bronze-light);
+}
+
+@media (max-width: 900px) {
+  .work-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

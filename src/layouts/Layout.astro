@@ -7,10 +7,11 @@ import '../styles/global.css';
 export interface Props {
   title: string;
   description?: string;
+  noIndex?: boolean;
 }
 
 const locale = (Astro.currentLocale ?? 'en') as keyof typeof SITE_NAME;
-const { title, description = SITE_NAME[locale] } = Astro.props;
+const { title, description = SITE_NAME[locale], noIndex = false } = Astro.props;
 const ogImage = new URL('/logo.svg', Astro.site ?? Astro.url).href;
 ---
 
@@ -20,6 +21,7 @@ const ogImage = new URL('/logo.svg', Astro.site ?? Astro.url).href;
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content={description}>
+  {noIndex && <meta name="robots" content="noindex, nofollow">}
   <title>{title}</title>
 
   <meta property="og:type" content="website">

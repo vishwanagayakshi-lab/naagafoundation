@@ -20,8 +20,9 @@ const href = (path: string) => getRelativeLocaleUrl(locale, path);
     <div class="footer-section">
       <h4>Explore</h4>
       <ul class="footer-links">
+        <li><a href={href('private-consultation')}>{t.quickLinks.privateConsultation}</a></li>
         <li><a href={href('athmeeya-darsanam')}>{t.quickLinks.darsanam}</a></li>
-        <li><a href={href('naga-sarpa')}>{t.quickLinks.nagaSarpa}</a></li>
+        <li><a href={href('naaga-vidya')}>{t.quickLinks.nagaVidya}</a></li>
         <li><a href={href('satsang')}>{t.quickLinks.satsang}</a></li>
       </ul>
     </div>
@@ -36,6 +37,11 @@ const href = (path: string) => getRelativeLocaleUrl(locale, path);
   </div>
   <div class="footer-bottom">
     <p>&copy; {currentYear} Naaga Foundation. {t.rights}</p>
+    <ul class="footer-legal">
+      <li><a href={href('privacy-policy')}>Privacy Policy</a></li>
+      <li><a href={href('terms-and-conditions')}>Terms &amp; Conditions</a></li>
+      <li><a href={href('refund-and-cancellation')}>Refund &amp; Cancellation</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -106,6 +112,37 @@ footer {
   text-align: center;
   font-size: 0.85rem;
   color: var(--text-faint);
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+}
+
+.footer-legal li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.footer-legal li + li::before {
+  content: '\00b7';
+  color: var(--text-faint);
+}
+
+.footer-legal a {
+  color: var(--text-faint);
+  text-decoration: none;
+}
+
+.footer-legal a:hover {
+  color: var(--jade-glow);
 }
 
 @media (max-width: 768px) {
