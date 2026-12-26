@@ -144,8 +144,10 @@ const SATSANGS = satsangRows.map((ev: any) => ({
     <p class="eyebrow center">സത്സംഗത്തിനു ശേഷം</p>
     <h2 class="center">അംബോട്ടി തമ്പുരാന്റെ ആത്മീയ ദർശനം</h2>
     <img
-        class="article-photo"
-        src="/images/naaga-ambotti-darsanam.jpg"
+      class="article-photo full-photo"
+      src="/images/ambotti-satsang.jpg"
+      width="1600"
+      height="1581"
         alt="അംബോട്ടി തമ്പുരാൻ ദർശനം നൽകുന്നു, ആത്മീയ മാർഗനിർദേശം നൽകുന്നു"
         loading="lazy"
       />
@@ -891,6 +893,13 @@ details[open] .plus {
   color: var(--bronze-light);
   font-size: 0.9rem;
   margin-bottom: 1.2rem;
+}
+
+/* The photo shown whole, uncropped, at the full width of its section. */
+.full-photo {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
 }
 
 .inperson-note {
