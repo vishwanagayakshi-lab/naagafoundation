@@ -3,24 +3,6 @@ export const prerender = false;
 import Layout from '../layouts/Layout.astro';
 import { supabaseAdmin } from '@/lib/supabase';
 
-const FAQ_ITEMS = [
-  {
-    q: 'Why just one question?',
-    a: 'Athmeeya Darsanam is built around a single, focused question — not a general reading. That concentration is what lets Ambotti Thampuran go deep into the one thing that actually matters to you, instead of skimming across many.',
-  },
-  {
-    q: 'How do I choose my question?',
-    a: 'Bring the question that genuinely bothers you — the one that keeps returning to your mind, or that feels most crucial in your life right now. Not a passing curiosity. Use this time well: one honest, specific question gets you far more than several vague ones ever could.',
-  },
-  {
-    q: 'How does Ambotti Thampuran arrive at the answer?',
-    a: 'Through traditional spiritual methods and direct insight in the present moment — reading the situation as it stands, and translating that into guidance you can act on.',
-  },
-  {
-    q: 'What should I expect?',
-    a: 'Not a script of guaranteed outcomes — clarity. You should leave not merely knowing what may happen, but with some sense of what to do next.',
-  },
-];
 
 function fmt12h(hhmm: string | null): string {
   if (!hhmm) return '';
@@ -75,65 +57,15 @@ const SATSANGS = satsangRows.map((ev: any) => ({
     <p class="subtitle">An evening of Satsang, followed by Athmeeya Darsanam with Ambotti Thampuran.</p>
     {SATSANGS[0]?.dateLabel && <p class="hero-date">{SATSANGS[0].dateLabel}</p>}
     <div class="schedule">
-      <div class="schedule-item"><span class="time">5:00 – 6:30 PM</span><span class="what">Satsang</span></div>
-      <div class="schedule-item"><span class="time">6:30 – 8:00 PM</span><span class="what">Athmeeya Darsanam — one prasna (question) per devotee</span></div>
+      <div class="schedule-item"><span class="time">5:00 – 6:30 PM</span><div><span class="what">Satsang</span><p class="detail">A gathering where everyone sits as equals in the company of truth, exploring Bhakthi together.</p></div></div>
+      <div class="schedule-item"><span class="time">6:30 – 8:00 PM</span><div><span class="what">Athmeeya Darsanam — one prasna (question) per devotee</span><p class="detail">Ask one question about a problem in your life. Ambotti Thampuran answers in a private space.</p></div></div>
     </div>
     <p class="schedule-note">All timings are Dubai time. One registration covers both.</p>
     <a href="#register" class="btn btn-primary-gold">Register</a>
   </section>
 
-  <section class="section essay">
-    <p class="eyebrow center">What is Satsang?</p>
-    <h2 class="center">Being in the Company of Truth</h2>
-    <div class="essay-card">
-      <p>
-        Satsang means <strong>being in the company of truth</strong> — a gathering where <strong>everyone sits as equals</strong>, with no distinction of rank or background, <strong>supporting one another on the spiritual path</strong>.
-      </p>
-      <p>
-        It is <strong>a space to share, question, and deepen one's own devotion</strong> alongside others doing the same — not a lecture to receive, but <strong>a community to belong to</strong>.
-      </p>
-    </div>
-  </section>
-
-  <section class="section-alt">
-    <div class="section essay">
-      <p class="eyebrow center">Why This Satsang</p>
-      <h2 class="center">Bhakthi — The Path Back to Inner Peace</h2>
-      <div class="essay-card">
-        <p>
-          The fundamental reason behind many of the catastrophes occurring today, as well
-          as those that may arise in the future, and the significant changes in human
-          behaviour, is, perhaps, the decline of <strong>Bhakthi (devotion)</strong> among
-          human beings. This decline is believed to contribute to the growing negativity
-          and diminishing positivity in the world.
-        </p>
-        <p>
-          To overcome these challenges, <strong>Bhakthi Sadhana</strong>, or the practice of devotion, is of great importance. It can help promote <strong>physical well-being</strong>, <strong>mental stability</strong>, and <strong>emotional balance</strong>. More importantly, Bhakthi Sadhana plays a vital role in attaining <strong>Atma Shanti (inner peace)</strong>, <strong>Mukthi (liberation)</strong>, and <strong>Moksha (spiritual emancipation)</strong>.
-        </p>
-        <p>
-          This Satsang aims to explore the meaning of Bhakthi, how one can cultivate and
-          deepen devotion, and how one can realise <strong>Ishwara (the Divine)</strong>.
-        </p>
-        <p>
-          Bhakthi is one of the most effective spiritual paths to overcome the inner
-          turmoil that gives rise to negative thoughts and emotions. These inner
-          disturbances can weigh down both the mind and the body, leaving an individual
-          feeling helpless, drained, and emotionally paralysed. Through sincere devotion,
-          one can gradually transcend these agitations, rise above the miseries of life,
-          and move towards a state of inner peace, harmony, and spiritual fulfilment.
-        </p>
-        <p>
-          Ultimately, Bhakthi Sadhana is not merely a religious practice; it is a journey
-          of transforming oneself from within, cultivating positivity, and progressing
-          towards the realisation of the Ishwara.
-        </p>
-      </div>
-    </div>
-  </section>
-
   <section id="darsanam" class="section darsanam-intro">
-    <p class="eyebrow center">After the Satsang</p>
-    <h2 class="center">Athmeeya Darsanam by Ambotti Thampuran</h2>
+    <p class="eyebrow center">With Ambotti Thampuran</p>
     <img
       class="article-photo full-photo"
       src="/images/ambotti-satsang.jpg"
@@ -142,132 +74,10 @@ const SATSANGS = satsangRows.map((ev: any) => ({
         alt="Ambotti Thampuran seated in darsanam, offering spiritual guidance"
         loading="lazy"
       />
-    <p class="hero-copy">
-        An individual spiritual audience in which a devotee presents one important
-        question concerning their life — the question that genuinely bothers you, or
-        weighs on you, or matters most right now. Through traditional methods of
-        spiritual insight, Ambotti Thampuran offers predictions,
-        interpretations and guidance towards resolving the concern.
-      </p>
-    <p class="emphasis">
-        This is distinct from an ordinary Muttirakkal. You leave not merely knowing what
-        may happen, but with clarity about what to do next.
-      </p>
     <p class="free-note">
         Athmeeya Darsanam is offered free of charge. A Dakshina may be offered
         entirely at your own discretion — there is no fixed amount and no obligation.
       </p>
-    <p class="inperson-note">There is no need to send your question in advance. Bring it with you and present it in person during the Darsanam.</p>
-  </section>
-
-  <section class="section-alt d-block">
-    <div class="section">
-      <p class="eyebrow center">Open to Everyone</p>
-      <h2 class="center">Who Is This For?</h2>
-      <p class="intro-text">
-        Athmeeya Darsanam is for everyone — anyone may come. Some arrive with a problem
-        they've carried for years; others simply have one question they want real
-        clarity on. There is no bar to entry and no question too small. Whatever has
-        brought you here, you are welcome to bring it.
-      </p>
-      <div class="checklist">
-        {[
-          'A situation in your life has been stuck for years despite your genuine effort',
-          'A single question you want real clarity on, not just reassurance',
-          'You feel a deep inner exhaustion from carrying something alone',
-          'You sense that something beyond the visible is at play',
-          'You simply wish to place one question in the hands of the divine',
-        ].map((item) => (
-          <div class="checklist-item">
-            <span class="check">&#10003;</span>
-            <p>{item}</p>
-          </div>
-        ))}
-      </div>
-      <div class="callout">
-        <p><strong>Come as you are.</strong> Bring whatever question you carry — the sincerity you bring to it is what matters, not the size of the problem.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section d-block">
-    <p class="eyebrow center">Questions We're Often Asked</p>
-    <h2 class="center">Understanding Athmeeya Darsanam</h2>
-    <div class="faq-list">
-      {FAQ_ITEMS.map((item) => (
-        <details class="faq-item">
-          <summary>
-            <span>{item.q}</span>
-            <span class="plus">+</span>
-          </summary>
-          <p>{item.a}</p>
-        </details>
-      ))}
-    </div>
-  </section>
-
-  <section class="section-alt d-block">
-    <div class="section">
-      <p class="eyebrow center">Before You Register</p>
-      <h2 class="center">Terms &amp; Conditions</h2>
-      <div class="terms-list" id="darsanam-terms">
-        {[
-          ['1', 'One Devotee, One Question', 'Athmeeya Darsanam is built around a single, focused question from a single devotee per booking. Choose the one question that genuinely bothers you or matters most right now — use this time well.'],
-          ['2', 'This Is Spiritual Guidance, Not Prediction', 'Athmeeya Darsanam offers guidance received through traditional spiritual insight in the present moment. It is not a prediction of future events, nor a guarantee of specific outcomes.'],
-          ['3', 'Outcomes Cannot Be Guaranteed', 'Guidance is given in good faith through a sacred process. The application of that guidance — and the karmic unfolding thereafter — remains in the hands of the individual and the divine.'],
-          ['4', 'Come Only When Ready', 'If you are not sure about the process, or do not trust it, please do not register yet. Wait until you feel genuinely called.'],
-          ['5', 'Sincere Intent Required', 'This space is held for those with genuine need. Registrations made out of curiosity, testing, or challenge will be respectfully declined.'],
-          ['6', 'Your Information is Sacred', 'All personal information shared during registration and your session is held in confidence. It will not be shared with any third party.'],
-          ['7', 'Offered Free — Dakshina Is Entirely Optional', 'Athmeeya Darsanam is offered free of charge. A Dakshina may be offered entirely at your own discretion, in whatever amount feels right to you — there is no fixed fee and no obligation.'],
-          ['8', 'Right to Decline, Reschedule, or Cancel', 'Naaga Foundation reserves the right to decline, reschedule, or cancel a session at its discretion. If a Dakshina was already offered for a session we need to cancel, it will be refunded in full within 14 working days.'],
-          ['9', 'Session Audio Recording', 'Naaga Foundation may record the session audio for internal purposes only. These recordings are kept strictly confidential and are not shared with any third party. Attendees are not permitted to make their own recording of the session.'],
-        ].map(([n, q, a]) => (
-          <details class="terms-item">
-            <summary>
-              <span class="num">{n}</span>
-              <span class="q">{q}</span>
-              <span class="plus">+</span>
-            </summary>
-            <p>{a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section id="the-satsang" class="section">
-    <p class="eyebrow center">{SATSANGS.length > 1 ? 'Upcoming Satsangs' : 'Upcoming Satsang'}</p>
-    <h2 class="center">Join Us</h2>
-
-    {SATSANGS.length === 0 && (
-      <p class="empty-note">No Satsang is currently scheduled — please check back soon.</p>
-    )}
-
-    <div class={`satsang-grid ${SATSANGS.length === 1 ? 'single' : ''}`}>
-      {SATSANGS.map((ev) => (
-        <div class="satsang-card">
-          <h3>{ev.title}</h3>
-          <div class="meta">
-            {ev.dateLabel && <span>{ev.dateLabel}</span>}
-            {ev.timeLabel && <span>{ev.timeLabel}</span>}
-            <span>
-              {ev.mapUrl ? <a href={ev.mapUrl} target="_blank" rel="noreferrer">{ev.venue}</a> : ev.venue}
-            </span>
-          </div>
-          <div class="badges">
-            <span class:list={['badge', { yes: ev.inPerson }]}>In Person — {ev.inPerson ? 'Yes' : 'No'}</span>
-            <span class:list={['badge', { yes: ev.online }]}>Online — {ev.online ? 'Yes' : 'No'}</span>
-          </div>
-          {ev.online && <p class="note">The live link will be shared with registered participants closer to the date.</p>}
-          {ev.description && <p class="description">{ev.description}</p>}
-          <button type="button" class="btn btn-primary-gold satsang-register-btn" data-event-id={ev.id} data-event-title={ev.title} data-online={ev.online ? '1' : '0'}>
-            Register
-          </button>
-        </div>
-      ))}
-    </div>
-
-    <p class="mandatory-note">Registration is mandatory to attend.</p>
   </section>
 
   <section id="register" class="section-alt">
@@ -289,6 +99,16 @@ const SATSANGS = satsangRows.map((ev: any) => ({
           Please check the fields below and try again.
         </div>
 
+        {SATSANGS.length === 0 && <p class="empty-note">No Satsang is currently scheduled — please check back soon.</p>}
+        {SATSANGS.length === 1 && (
+          <div class="event-summary">
+            <input type="hidden" name="event_id" id="event_id" value={SATSANGS[0].id} />
+            <p class="event-title">{SATSANGS[0].title}</p>
+            <p><span>Date</span>{SATSANGS[0].dateLabel}</p>
+            <p><span>Venue</span>{SATSANGS[0].mapUrl ? <a href={SATSANGS[0].mapUrl} target="_blank" rel="noreferrer">{SATSANGS[0].venue}</a> : SATSANGS[0].venue}</p>
+          </div>
+        )}
+        {SATSANGS.length > 1 && (
         <div class="field">
           <label for="event_id">Event</label>
           <select name="event_id" id="event_id" required>
@@ -298,8 +118,9 @@ const SATSANGS = satsangRows.map((ev: any) => ({
             ))}
           </select>
         </div>
+        )}
 
-        <div id="attendance-mode-field" class="field hidden">
+        <div id="attendance-mode-field" class:list={['field', { hidden: !(SATSANGS.length === 1 && SATSANGS[0].online) }]}>
           <label>How Will You Attend?</label>
           <div class="radio-row">
             <label><input type="radio" name="attendance_mode" value="in_person" checked /> In Person</label>
@@ -327,10 +148,35 @@ const SATSANGS = satsangRows.map((ev: any) => ({
           <input type="text" name="city" id="city" required autocomplete="address-level2" />
         </div>
 
+        <details class="terms-fold">
+          <summary>Read the Athmeeya Darsanam Terms &amp; Conditions</summary>
+          <div class="terms-list" id="darsanam-terms">
+        {[
+          ['1', 'One Devotee, One Question', 'Athmeeya Darsanam is built around a single, focused question from a single devotee per booking. Choose the one question that genuinely bothers you or matters most right now — use this time well.'],
+          ['2', 'This Is Spiritual Guidance, Not Prediction', 'Athmeeya Darsanam offers guidance received through traditional spiritual insight in the present moment. It is not a prediction of future events, nor a guarantee of specific outcomes.'],
+          ['3', 'Outcomes Cannot Be Guaranteed', 'Guidance is given in good faith through a sacred process. The application of that guidance — and the karmic unfolding thereafter — remains in the hands of the individual and the divine.'],
+          ['4', 'Come Only When Ready', 'If you are not sure about the process, or do not trust it, please do not register yet. Wait until you feel genuinely called.'],
+          ['5', 'Sincere Intent Required', 'This space is held for those with genuine need. Registrations made out of curiosity, testing, or challenge will be respectfully declined.'],
+          ['6', 'Your Information is Sacred', 'All personal information shared during registration and your session is held in confidence. It will not be shared with any third party.'],
+          ['7', 'Offered Free — Dakshina Is Entirely Optional', 'Athmeeya Darsanam is offered free of charge. A Dakshina may be offered entirely at your own discretion, in whatever amount feels right to you — there is no fixed fee and no obligation.'],
+          ['8', 'Right to Decline, Reschedule, or Cancel', 'Naaga Foundation reserves the right to decline, reschedule, or cancel a session at its discretion. If a Dakshina was already offered for a session we need to cancel, it will be refunded in full within 14 working days.'],
+        ].map(([n, q, a]) => (
+          <details class="terms-item">
+            <summary>
+              <span class="num">{n}</span>
+              <span class="q">{q}</span>
+              <span class="plus">+</span>
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+        </details>
+
         <div class="agreements">
           <label class="checkbox-row">
             <input type="checkbox" name="agreed_terms" required />
-            <span>I have read and agree to the Athmeeya Darsanam <a href="#darsanam-terms">Terms &amp; Conditions</a> above.</span>
+            <span>I have read and agree to the Athmeeya Darsanam Terms &amp; Conditions above.</span>
           </label>
           <label class="checkbox-row">
             <input type="checkbox" name="agreed_nature_of_reading" required />
@@ -851,7 +697,16 @@ details[open] .plus {
 }
 
 .schedule-item .what {
+  display: block;
   color: var(--text-light);
+  font-weight: 600;
+}
+
+.schedule-item .detail {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
 }
 
 .schedule-note {
@@ -910,5 +765,51 @@ details[open] .plus {
     flex-direction: column;
     gap: 0.2rem;
   }
+}
+.terms-fold {
+  margin: 0.5rem 0 1.2rem;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  background: var(--bg-panel);
+}
+
+.terms-fold > summary {
+  cursor: pointer;
+  padding: 0.9rem 1.1rem;
+  color: var(--jade-glow);
+  font-size: 0.9rem;
+}
+
+.terms-fold .terms-list {
+  padding: 0 0.8rem 0.8rem;
+}
+
+.event-summary {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 1.6rem;
+}
+
+.event-summary p {
+  margin: 0.2rem 0;
+  color: var(--text-light);
+  font-size: 0.92rem;
+}
+
+.event-summary p span {
+  display: inline-block;
+  min-width: 4.5rem;
+  color: var(--text-faint);
+}
+
+.event-summary .event-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.event-summary a {
+  color: var(--jade-glow);
 }
 </style>
