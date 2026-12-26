@@ -27,7 +27,7 @@ const ORG = {
   sub:     "",
   address: "Covai Tech Park, Desk 10, Cabin 105, Floor 1, Tower 4, S.F. No. 758/2 & 759/2A, Site No. 86 & 87, Kovai Thirunagar, Kalapatty Village, Coimbatore, Tamil Nadu – 641014",
   phone:   "[Phone — to be provided]",
-  email:   "connect@naagafoundation.org",
+  email:   "support@naagafoundation.org",
   website: "naagafoundation.org",
   pan:     "",
   trust:   "",
