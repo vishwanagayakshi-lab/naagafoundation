@@ -9,6 +9,4 @@ if (!apiKey) console.error('RESEND_API_KEY is not set: emails will not be sent.'
 // callers already catch and log.
 export const resend = new Resend(apiKey || 're_missing_key');
 
-// Sent from nagayakshi.org for now: naagafoundation.org isn't verified in the
-// shared Resend account yet. Switch to connect@naagafoundation.org once it is.
-export const FROM = 'Naaga Foundation <info@nagayakshi.org>';
+export const FROM = 'Naaga Foundation <connect@naagafoundation.org>';
