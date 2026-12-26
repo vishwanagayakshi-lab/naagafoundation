@@ -171,7 +171,7 @@ try {
   <section id="apply" class="section apply-section">
     <div class="apply-heading">
       <h2>രജിസ്റ്റർ ചെയ്യാൻ തയ്യാറാണോ?</h2>
-      <p>ശ്രദ്ധയോടെയും സത്യസന്ധതയോടെയും ഫോം പൂരിപ്പിക്കുക — നിങ്ങളുടെ സ്വന്തം ചോദ്യം ആവശ്യമാണ്; പരമാവധി 3 അടുത്ത കുടുംബാംഗങ്ങൾക്കുള്ള ചോദ്യങ്ങൾ ഐച്ഛികമാണ്. നിങ്ങളുടെ സമർപ്പണം ഞങ്ങൾ അവലോകനം ചെയ്ത് നിങ്ങളുടെ അപ്പോയിന്റ്മെന്റ് സ്ഥിരീകരിക്കാൻ ബന്ധപ്പെടും. അപേക്ഷ അവലോകനം ചെയ്തതിനുശേഷം ദക്ഷിണ തുക നിങ്ങളുമായി പങ്കിടും.</p>
+      <p>ശ്രദ്ധയോടെയും സത്യസന്ധതയോടെയും ഫോം പൂരിപ്പിക്കുക. നിങ്ങളുടെ സമർപ്പണം ഞങ്ങൾ അവലോകനം ചെയ്ത് നിങ്ങളുടെ അപ്പോയിന്റ്മെന്റ് സ്ഥിരീകരിക്കാൻ ബന്ധപ്പെടും. ദക്ഷിണ തുക നിങ്ങളുടെ അപേക്ഷ അവലോകനം ചെയ്തതിനുശേഷം അറിയിക്കും.</p>
     </div>
 
     <div id="success-panel" class="hidden success-panel">
@@ -188,8 +188,6 @@ try {
         <p id="err-duplicate" class="hidden">ഈ ഇമെയിൽ/ഫോൺ ഉപയോഗിച്ച് നിങ്ങൾ ഇതിനകം ഈ സെഷനായി അപേക്ഷിച്ചിട്ടുണ്ട്. മറ്റൊരു സെഷനായി അപേക്ഷിക്കാൻ നിങ്ങൾക്ക് സ്വാഗതം.</p>
         <p id="err-preferred_dates" class="hidden">ദയവായി ഒരു സെഷൻ തിരഞ്ഞെടുക്കുക.</p>
         <p id="err-photo" class="hidden">ദയവായി വ്യക്തമായ മുഖഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക (പരമാവധി 5 MB).</p>
-        <p id="err-question" class="hidden">ദയവായി നിങ്ങളുടെ ചോദ്യം നൽകുക.</p>
-        <p id="err-family" class="hidden">നിങ്ങൾ ചേർക്കുന്ന ഓരോ കുടുംബാംഗത്തിനും പേര്, ബന്ധം, ചോദ്യം എന്നിവ പൂരിപ്പിക്കുക (അല്ലെങ്കിൽ മൂന്നും ശൂന്യമായി വിടുക).</p>
         <p id="err-submit" class="hidden">അപ്രതീക്ഷിതമായ ഒരു പിശക് സംഭവിച്ചു. ദയവായി വീണ്ടും ശ്രമിക്കുക.</p>
       </div>
 
@@ -225,40 +223,7 @@ try {
         </div>
       </div>
 
-      <div class="field">
-        <label for="question">നിങ്ങളുടെ ചോദ്യം *</label>
-        <textarea name="question" id="question" required minlength="5" rows="3" placeholder="നിങ്ങൾക്ക് മാർഗനിർദേശം വേണ്ട സാഹചര്യം പറയുക — വ്യക്തവും സത്യസന്ധവുമായി."></textarea>
-      </div>
 
-      <div class="family-section">
-        <p class="family-heading">അടുത്ത കുടുംബത്തിനുവേണ്ടി ചോദിക്കുന്നു <span class="hint">(ഐച്ഛികം, പരമാവധി 3 പേർക്കുകൂടി — അച്ഛൻ, അമ്മ, മകൻ, മകൾ, സഹോദരൻ, അല്ലെങ്കിൽ സഹോദരി മാത്രം)</span></p>
-        {[1, 2, 3].map((n) => (
-          <div class="family-block">
-            <div class="grid-2">
-              <div class="field">
-                <label for={`family_${n}_name`}>പേര്</label>
-                <input type="text" name={`family_${n}_name`} id={`family_${n}_name`} />
-              </div>
-              <div class="field">
-                <label for={`family_${n}_relation`}>ബന്ധം</label>
-                <select name={`family_${n}_relation`} id={`family_${n}_relation`}>
-                  <option value="" selected>— തിരഞ്ഞെടുക്കുക —</option>
-                  <option value="father">അച്ഛൻ</option>
-                  <option value="mother">അമ്മ</option>
-                  <option value="son">മകൻ</option>
-                  <option value="daughter">മകൾ</option>
-                  <option value="brother">സഹോദരൻ</option>
-                  <option value="sister">സഹോദരി</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for={`family_${n}_question`}>അവരുടെ ചോദ്യം</label>
-              <textarea name={`family_${n}_question`} id={`family_${n}_question`} rows="2" placeholder="അവരുടെ ചോദ്യം — വ്യക്തവും സത്യസന്ധവുമായി."></textarea>
-            </div>
-          </div>
-        ))}
-      </div>
 
       <div class="field">
         <label for="event_id">വരാനിരിക്കുന്ന സെഷൻ *</label>
@@ -311,8 +276,6 @@ try {
     document.getElementById('err-duplicate')?.classList.add('hidden');
     document.getElementById('err-preferred_dates')?.classList.add('hidden');
     document.getElementById('err-photo')?.classList.add('hidden');
-    document.getElementById('err-question')?.classList.add('hidden');
-    document.getElementById('err-family')?.classList.add('hidden');
     document.getElementById('err-submit')?.classList.add('hidden');
 
     const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
@@ -325,7 +288,7 @@ try {
       if (!json.ok) {
         const errs: string[] = json.errors ?? ['submit'];
         let shown = false;
-        for (const key of ['duplicate', 'preferred_dates', 'photo', 'question', 'family']) {
+        for (const key of ['duplicate', 'preferred_dates', 'photo']) {
           if (errs.includes(key)) { document.getElementById(`err-${key}`)?.classList.remove('hidden'); shown = true; }
         }
         if (!shown) document.getElementById('err-submit')?.classList.remove('hidden');

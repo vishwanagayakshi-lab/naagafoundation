@@ -169,7 +169,7 @@ try {
   <section id="apply" class="section apply-section">
     <div class="apply-heading">
       <h2>Ready to Register?</h2>
-      <p>Fill in the form with care and honesty — your own question is required; questions for up to 3 immediate family members are optional. We will review your submission and reach out to confirm your appointment. The Dakshina amount will be shared with you once your application is reviewed.</p>
+      <p>Fill in the form with care and honesty. We will review your submission and reach out to confirm your appointment. The Dakshina amount will be shared with you once your application is reviewed.</p>
     </div>
 
     <div id="success-panel" class="hidden success-panel">
@@ -186,8 +186,6 @@ try {
         <p id="err-duplicate" class="hidden">You've already applied for this session with this email/phone. You're welcome to apply for a different session.</p>
         <p id="err-preferred_dates" class="hidden">Please select a session.</p>
         <p id="err-photo" class="hidden">Please upload a clear face photo (max 5 MB).</p>
-        <p id="err-question" class="hidden">Please enter your question.</p>
-        <p id="err-family" class="hidden">Please fill in a name, relation, and question for each family member you add (or leave all three blank).</p>
         <p id="err-submit" class="hidden">An unexpected error occurred. Please try again.</p>
       </div>
 
@@ -223,40 +221,7 @@ try {
         </div>
       </div>
 
-      <div class="field">
-        <label for="question">Your Question *</label>
-        <textarea name="question" id="question" required minlength="5" rows="3" placeholder="Name the situation you want guidance on — specific and honest."></textarea>
-      </div>
 
-      <div class="family-section">
-        <p class="family-heading">Asking on Behalf of Immediate Family <span class="hint">(optional, up to 3 more — father, mother, son, daughter, brother, or sister only)</span></p>
-        {[1, 2, 3].map((n) => (
-          <div class="family-block">
-            <div class="grid-2">
-              <div class="field">
-                <label for={`family_${n}_name`}>Name</label>
-                <input type="text" name={`family_${n}_name`} id={`family_${n}_name`} />
-              </div>
-              <div class="field">
-                <label for={`family_${n}_relation`}>Relation</label>
-                <select name={`family_${n}_relation`} id={`family_${n}_relation`}>
-                  <option value="" selected>— Select —</option>
-                  <option value="father">Father</option>
-                  <option value="mother">Mother</option>
-                  <option value="son">Son</option>
-                  <option value="daughter">Daughter</option>
-                  <option value="brother">Brother</option>
-                  <option value="sister">Sister</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for={`family_${n}_question`}>Their Question</label>
-              <textarea name={`family_${n}_question`} id={`family_${n}_question`} rows="2" placeholder="Their question — specific and honest."></textarea>
-            </div>
-          </div>
-        ))}
-      </div>
 
       <div class="field">
         <label for="event_id">Upcoming Session *</label>
@@ -309,8 +274,6 @@ try {
     document.getElementById('err-duplicate')?.classList.add('hidden');
     document.getElementById('err-preferred_dates')?.classList.add('hidden');
     document.getElementById('err-photo')?.classList.add('hidden');
-    document.getElementById('err-question')?.classList.add('hidden');
-    document.getElementById('err-family')?.classList.add('hidden');
     document.getElementById('err-submit')?.classList.add('hidden');
 
     const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
@@ -323,7 +286,7 @@ try {
       if (!json.ok) {
         const errs: string[] = json.errors ?? ['submit'];
         let shown = false;
-        for (const key of ['duplicate', 'preferred_dates', 'photo', 'question', 'family']) {
+        for (const key of ['duplicate', 'preferred_dates', 'photo']) {
           if (errs.includes(key)) { document.getElementById(`err-${key}`)?.classList.remove('hidden'); shown = true; }
         }
         if (!shown) document.getElementById('err-submit')?.classList.remove('hidden');

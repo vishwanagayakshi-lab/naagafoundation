@@ -68,7 +68,8 @@ export async function POST({ request }: { request: Request }) {
   if (!data.contact_number || !isValidPhone(data.contact_number)) errors.push('contact_number');
   if (!data.city_of_residence) errors.push('city_of_residence');
   if (!data.event_id) errors.push('preferred_dates');
-  if (!data.question || data.question.length < 5) errors.push('question');
+  // The registration form no longer asks for a question: devotees bring
+  // it to the session. Still stored if a client sends one.
   if (
     data.agreed_terms !== 'on' ||
     data.agreed_nature_of_reading !== 'on' ||
@@ -195,7 +196,7 @@ export async function POST({ request }: { request: Request }) {
     // is logged but doesn't block the devotee's success response.
     try {
       const participantRows = [
-        { prasna_application_id: application.id, full_name: data.full_name, relation: 'self', question: data.question, is_primary: true },
+        { prasna_application_id: application.id, full_name: data.full_name, relation: 'self', question: data.question || null, is_primary: true },
         ...familyMembers.map((m) => ({
           prasna_application_id: application.id,
           full_name: m.full_name,
