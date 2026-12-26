@@ -3,6 +3,25 @@ export const prerender = false;
 import Layout from '../../layouts/Layout.astro';
 import { supabaseAdmin } from '@/lib/supabase';
 
+const FAQ_ITEMS = [
+  {
+    q: 'എന്തുകൊണ്ട് ഒരു ചോദ്യം മാത്രം?',
+    a: 'ആത്മീയ ദർശനം ഒരു പൊതുവായ വായനയല്ല, ഒരൊറ്റ, കേന്ദ്രീകൃതമായ ചോദ്യത്തെ ചുറ്റിപ്പറ്റിയാണ് ഇത് രൂപകൽപ്പന ചെയ്തിരിക്കുന്നത്. ആ ഏകാഗ്രതയാണ് പലതിലൂടെ ഓടിച്ചു നോക്കുന്നതിനുപകരം, നിങ്ങൾക്ക് യഥാർത്ഥത്തിൽ പ്രധാനപ്പെട്ട ഒരൊറ്റ കാര്യത്തിലേക്ക് ആഴത്തിൽ ഇറങ്ങിച്ചെല്ലാൻ അംബോട്ടി തമ്പുരാനെ അനുവദിക്കുന്നത്.',
+  },
+  {
+    q: 'എന്റെ ചോദ്യം ഞാൻ എങ്ങനെ തിരഞ്ഞെടുക്കും?',
+    a: 'നിങ്ങളെ യഥാർത്ഥത്തിൽ അലട്ടുന്ന ചോദ്യം കൊണ്ടുവരിക — നിങ്ങളുടെ മനസ്സിലേക്ക് തിരികെ വരുന്നത്, അല്ലെങ്കിൽ ഇപ്പോൾ നിങ്ങളുടെ ജീവിതത്തിൽ ഏറ്റവും നിർണായകമായി തോന്നുന്നത്. വെറുമൊരു ക്ഷണിക ജിജ്ഞാസയല്ല. ഈ സമയം നന്നായി ഉപയോഗിക്കുക: ഒരു സത്യസന്ധവും നിർദ്ദിഷ്ടവുമായ ചോദ്യം, അവ്യക്തമായ പലതിനേക്കാളും നിങ്ങളെ ഏറെ മുന്നോട്ട് കൊണ്ടുപോകും.',
+  },
+  {
+    q: 'അംബോട്ടി തമ്പുരാൻ എങ്ങനെയാണ് ഉത്തരത്തിലെത്തുന്നത്?',
+    a: 'പരമ്പരാഗത ആത്മീയ രീതികളിലൂടെയും വർത്തമാന നിമിഷത്തിലെ നേരിട്ടുള്ള ഉൾക്കാഴ്ചയിലൂടെയും — സാഹചര്യം അത് നിൽക്കുന്നതുപോലെ വായിക്കുകയും, അതിനെ നിങ്ങൾക്ക് പ്രവർത്തിക്കാവുന്ന മാർഗനിർദേശമായി വിവർത്തനം ചെയ്യുകയും ചെയ്യുന്നു.',
+  },
+  {
+    q: 'ഞാൻ എന്താണ് പ്രതീക്ഷിക്കേണ്ടത്?',
+    a: 'ഉറപ്പുനൽകുന്ന ഫലങ്ങളുടെ ഒരു തിരക്കഥയല്ല — വ്യക്തതയാണ്. എന്ത് സംഭവിക്കാം എന്നറിയുക മാത്രമല്ല, അടുത്തതായി എന്ത് ചെയ്യണമെന്ന ചില ബോധ്യത്തോടെയാണ് നിങ്ങൾ മടങ്ങേണ്ടത്.',
+  },
+];
+
 function fmt12h(hhmm: string | null): string {
   if (!hhmm) return '';
   const [h, m] = hhmm.split(':').map(Number);
@@ -45,11 +64,18 @@ const SATSANGS = satsangRows.map((ev: any) => ({
 }));
 ---
 
-<Layout title="സത്സംഗം" description="സത്യത്തിന്റെ സാന്നിധ്യത്തിലെ സംഗമങ്ങൾ — നാഗ ഫൗണ്ടേഷന്റെ സത്സംഗം.">
+<Layout title="ദുബായിൽ സത്സംഗവും ആത്മീയ ദർശനവും" description="ദുബായിൽ സത്സംഗവും തുടർന്ന് അംബോട്ടി തമ്പുരാന്റെ ആത്മീയ ദർശനവും. ഒറ്റ രജിസ്ട്രേഷൻ രണ്ടിനും മതി.">
   <section class="page-hero">
-    <span class="eyebrow">സമൂഹം</span>
-    <h1>സത്സംഗം</h1>
-    <p class="subtitle">ഭക്തിയുടെ പാതയിൽ ഒരുമിച്ച് നടക്കുന്ന ഒരു സമൂഹം.</p>
+    <span class="eyebrow">നാഗ ഫൗണ്ടേഷൻ · ദുബായ്</span>
+    <h1>ദുബായിൽ സത്സംഗവും ആത്മീയ ദർശനവും</h1>
+    <p class="subtitle">സത്സംഗത്തിന്റെ ഒരു സന്ധ്യ, തുടർന്ന് അംബോട്ടി തമ്പുരാന്റെ ആത്മീയ ദർശനം.</p>
+    {SATSANGS[0]?.dateLabel && <p class="hero-date">{SATSANGS[0].dateLabel}</p>}
+    <div class="schedule">
+      <div class="schedule-item"><span class="time">വൈകുന്നേരം 5:00 – 6:30</span><span class="what">സത്സംഗം</span></div>
+      <div class="schedule-item"><span class="time">വൈകുന്നേരം 6:30 – 8:00</span><span class="what">ആത്മീയ ദർശനം — ഓരോ ഭക്തനും ഒരു പ്രശ്നം (ചോദ്യം)</span></div>
+    </div>
+    <p class="schedule-note">എല്ലാ സമയവും ദുബായ് സമയം. ഒറ്റ രജിസ്ട്രേഷൻ രണ്ടിനും മതി.</p>
+    <a href="#register" class="btn btn-primary-gold">രജിസ്റ്റർ ചെയ്യൂ</a>
   </section>
 
   <section class="section essay">
@@ -114,6 +140,111 @@ const SATSANGS = satsangRows.map((ev: any) => ({
     </div>
   </section>
 
+  <section id="darsanam" class="section darsanam-intro">
+    <p class="eyebrow center">സത്സംഗത്തിനു ശേഷം</p>
+    <h2 class="center">അംബോട്ടി തമ്പുരാന്റെ ആത്മീയ ദർശനം</h2>
+    <img
+        class="article-photo"
+        src="/images/naaga-ambotti-darsanam.jpg"
+        alt="അംബോട്ടി തമ്പുരാൻ ദർശനം നൽകുന്നു, ആത്മീയ മാർഗനിർദേശം നൽകുന്നു"
+        loading="lazy"
+      />
+    <p class="hero-copy">
+        ഒരു ഭക്തൻ തന്റെ ജീവിതത്തെ സംബന്ധിച്ച ഒരു പ്രധാന ചോദ്യം അവതരിപ്പിക്കുന്ന
+        വ്യക്തിഗത ആത്മീയ കൂടിക്കാഴ്ച — നിങ്ങളെ യഥാർത്ഥത്തിൽ അലട്ടുന്ന, അല്ലെങ്കിൽ
+        ഭാരമായി തോന്നുന്ന, അല്ലെങ്കിൽ ഇപ്പോൾ ഏറ്റവും പ്രധാനപ്പെട്ട ചോദ്യം.
+        പരമ്പരാഗത ആത്മീയ ഉൾക്കാഴ്ചയുടെ രീതികളിലൂടെ, അംബോട്ടി തമ്പുരാൻ
+        പ്രവചനങ്ങളും വ്യാഖ്യാനങ്ങളും ആശങ്ക പരിഹരിക്കുന്നതിനുള്ള മാർഗനിർദേശവും
+        നൽകുന്നു.
+      </p>
+    <p class="emphasis">
+        ഇത് ഒരു സാധാരണ Muttirakkal-ൽ നിന്ന് വ്യത്യസ്തമാണ്. എന്ത് സംഭവിക്കാം
+        എന്നറിയുക മാത്രമല്ല, അടുത്തതായി എന്ത് ചെയ്യണമെന്ന വ്യക്തതയോടെയാണ്
+        നിങ്ങൾ മടങ്ങുന്നത്.
+      </p>
+    <p class="free-note">
+        ആത്മീയ ദർശനം സൗജന്യമായി നൽകുന്നു. ഒരു ദക്ഷിണ പൂർണ്ണമായും നിങ്ങളുടെ
+        സ്വന്തം വിവേചനാധികാരപ്രകാരം സമർപ്പിക്കാം — നിശ്ചിത തുകയോ നിർബന്ധമോ ഇല്ല.
+      </p>
+    <p class="inperson-note">നിങ്ങളുടെ ചോദ്യം മുൻകൂട്ടി അയയ്ക്കേണ്ടതില്ല. അത് കൂടെ കൊണ്ടുവന്ന് ദർശന സമയത്ത് നേരിട്ട് അവതരിപ്പിക്കുക.</p>
+  </section>
+
+  <section class="section-alt d-block">
+    <div class="section">
+      <p class="eyebrow center">എല്ലാവർക്കുമായി തുറന്നത്</p>
+      <h2 class="center">ഇത് ആർക്കുവേണ്ടിയാണ്?</h2>
+      <p class="intro-text">
+        ആത്മീയ ദർശനം എല്ലാവർക്കുമായുള്ളതാണ് — ആർക്കും വരാം. ചിലർ വർഷങ്ങളായി
+        വഹിച്ചുവന്ന ഒരു പ്രശ്നവുമായി എത്തുന്നു; മറ്റുചിലർക്ക് യഥാർത്ഥ വ്യക്തത
+        വേണ്ട ഒരൊറ്റ ചോദ്യം മാത്രമേയുള്ളൂ. പ്രവേശനത്തിന് തടസ്സമില്ല, ചെറുതായ
+        ഒരു ചോദ്യവുമില്ല. നിങ്ങളെ ഇവിടെ എത്തിച്ചത് എന്തായാലും, അത്
+        കൊണ്ടുവരാൻ നിങ്ങൾക്ക് സ്വാഗതം.
+      </p>
+      <div class="checklist">
+        {[
+          'ആത്മാർത്ഥമായ ശ്രമം നടത്തിയിട്ടും വർഷങ്ങളായി കുടുങ്ങിനിൽക്കുന്ന ഒരു ജീവിത സാഹചര്യം',
+          'കേവലം ആശ്വാസമല്ല, യഥാർത്ഥ വ്യക്തത വേണ്ട ഒരൊറ്റ ചോദ്യം',
+          'ഒറ്റയ്ക്ക് എന്തെങ്കിലും വഹിക്കുന്നതിൽ നിന്നുള്ള ആഴത്തിലുള്ള ആന്തരിക ക്ഷീണം നിങ്ങൾക്ക് അനുഭവപ്പെടുന്നു',
+          'ദൃശ്യമായതിനപ്പുറം എന്തോ ഒന്ന് പ്രവർത്തിക്കുന്നുണ്ടെന്ന് നിങ്ങൾക്ക് തോന്നുന്നു',
+          'ഒരു ചോദ്യം ദൈവത്തിന്റെ കൈകളിൽ സമർപ്പിക്കാൻ നിങ്ങൾ ആഗ്രഹിക്കുന്നു',
+        ].map((item) => (
+          <div class="checklist-item">
+            <span class="check">&#10003;</span>
+            <p>{item}</p>
+          </div>
+        ))}
+      </div>
+      <div class="callout">
+        <p><strong>നിങ്ങൾ ആയിരിക്കുന്നതുപോലെ വരിക.</strong> നിങ്ങൾ വഹിക്കുന്ന ഏത് ചോദ്യവും കൊണ്ടുവരിക — പ്രശ്നത്തിന്റെ വലിപ്പമല്ല, നിങ്ങൾ അതിൽ കൊണ്ടുവരുന്ന ആത്മാർത്ഥതയാണ് പ്രധാനം.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section d-block">
+    <p class="eyebrow center">പതിവായി ചോദിക്കുന്ന ചോദ്യങ്ങൾ</p>
+    <h2 class="center">ആത്മീയ ദർശനം മനസ്സിലാക്കുക</h2>
+    <div class="faq-list">
+      {FAQ_ITEMS.map((item) => (
+        <details class="faq-item">
+          <summary>
+            <span>{item.q}</span>
+            <span class="plus">+</span>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-alt d-block">
+    <div class="section">
+      <p class="eyebrow center">രജിസ്റ്റർ ചെയ്യുന്നതിനുമുമ്പ്</p>
+      <h2 class="center">നിബന്ധനകളും വ്യവസ്ഥകളും</h2>
+      <div class="terms-list" id="darsanam-terms">
+        {[
+          ['1', 'ഒരു ഭക്തൻ, ഒരു ചോദ്യം', 'ഓരോ ബുക്കിംഗിലും ഒരു ഭക്തനിൽ നിന്നുള്ള ഒരൊറ്റ, കേന്ദ്രീകൃതമായ ചോദ്യത്തെ ചുറ്റിപ്പറ്റിയാണ് ആത്മീയ ദർശനം രൂപകൽപ്പന ചെയ്തിരിക്കുന്നത്. നിങ്ങളെ യഥാർത്ഥത്തിൽ അലട്ടുന്ന അല്ലെങ്കിൽ ഇപ്പോൾ ഏറ്റവും പ്രധാനപ്പെട്ട ഒരൊറ്റ ചോദ്യം തിരഞ്ഞെടുക്കുക — ഈ സമയം നന്നായി ഉപയോഗിക്കുക.'],
+          ['2', 'ഇത് ആത്മീയ മാർഗനിർദേശമാണ്, പ്രവചനമല്ല', 'പരമ്പരാഗത ആത്മീയ ഉൾക്കാഴ്ചയിലൂടെ വർത്തമാന നിമിഷത്തിൽ ലഭിക്കുന്ന മാർഗനിർദേശമാണ് ആത്മീയ ദർശനം നൽകുന്നത്. ഇത് ഭാവി സംഭവങ്ങളുടെ പ്രവചനമോ നിർദ്ദിഷ്ട ഫലങ്ങളുടെ ഉറപ്പോ അല്ല.'],
+          ['3', 'ഫലങ്ങൾ ഉറപ്പുനൽകാനാവില്ല', 'ഒരു പവിത്ര പ്രക്രിയയിലൂടെ നല്ല വിശ്വാസത്തോടെയാണ് മാർഗനിർദേശം നൽകുന്നത്. ആ മാർഗനിർദേശത്തിന്റെ പ്രയോഗവും അതിനുശേഷമുള്ള കർമ്മപരമായ വികാസവും വ്യക്തിയുടെയും ദൈവത്തിന്റെയും കൈകളിൽ തന്നെ നിലകൊള്ളുന്നു.'],
+          ['4', 'തയ്യാറായതിനുശേഷം മാത്രം വരിക', 'പ്രക്രിയയെക്കുറിച്ച് നിങ്ങൾക്ക് ഉറപ്പില്ലെങ്കിലോ അതിൽ വിശ്വാസമില്ലെങ്കിലോ, ദയവായി ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യരുത്. നിങ്ങൾക്ക് യഥാർത്ഥത്തിൽ തോന്നുന്നതുവരെ കാത്തിരിക്കുക.'],
+          ['5', 'ആത്മാർത്ഥമായ ഉദ്ദേശ്യം ആവശ്യമാണ്', 'യഥാർത്ഥ ആവശ്യമുള്ളവർക്കുവേണ്ടിയാണ് ഈ ഇടം കരുതിവച്ചിരിക്കുന്നത്. ജിജ്ഞാസയ്ക്കോ പരീക്ഷണത്തിനോ വെല്ലുവിളിക്കോ വേണ്ടി നടത്തുന്ന രജിസ്ട്രേഷനുകൾ മാന്യമായി നിരസിക്കപ്പെടും.'],
+          ['6', 'നിങ്ങളുടെ വിവരങ്ങൾ പവിത്രമാണ്', 'രജിസ്ട്രേഷൻ സമയത്തും നിങ്ങളുടെ സെഷനിലും പങ്കിടുന്ന എല്ലാ വ്യക്തിഗത വിവരങ്ങളും രഹസ്യമായി സൂക്ഷിക്കുന്നു. അത് ഒരു മൂന്നാം കക്ഷിക്കും കൈമാറില്ല.'],
+          ['7', 'സൗജന്യമായി നൽകുന്നു — ദക്ഷിണ പൂർണ്ണമായും ഐച്ഛികമാണ്', 'ആത്മീയ ദർശനം സൗജന്യമായി നൽകുന്നു. നിങ്ങൾക്ക് ശരിയെന്ന് തോന്നുന്ന ഏത് തുകയിലും, പൂർണ്ണമായും നിങ്ങളുടെ സ്വന്തം വിവേചനാധികാരപ്രകാരം ഒരു ദക്ഷിണ സമർപ്പിക്കാം — നിശ്ചിത ഫീസോ നിർബന്ധമോ ഇല്ല.'],
+          ['8', 'നിരസിക്കാനോ പുനഃക്രമീകരിക്കാനോ റദ്ദാക്കാനോ ഉള്ള അവകാശം', 'ഒരു സെഷൻ നിരസിക്കാനോ പുനഃക്രമീകരിക്കാനോ സ്വന്തം വിവേചനാധികാരപ്രകാരം റദ്ദാക്കാനോ നാഗ ഫൗണ്ടേഷൻ അവകാശം സംരക്ഷിക്കുന്നു. ഞങ്ങൾ റദ്ദാക്കേണ്ടിവരുന്ന ഒരു സെഷനായി ഇതിനകം ഒരു ദക്ഷിണ സമർപ്പിച്ചിട്ടുണ്ടെങ്കിൽ, അത് 14 പ്രവൃത്തി ദിവസങ്ങൾക്കുള്ളിൽ പൂർണ്ണമായി തിരികെ നൽകും.'],
+          ['9', 'സെഷൻ ഓഡിയോ റെക്കോർഡിംഗ്', 'ആന്തരിക ആവശ്യങ്ങൾക്കായി മാത്രം നാഗ ഫൗണ്ടേഷൻ സെഷൻ ഓഡിയോ റെക്കോർഡ് ചെയ്തേക്കാം. ഈ റെക്കോർഡിംഗുകൾ കർശനമായി രഹസ്യമായി സൂക്ഷിക്കുന്നു, ഒരു മൂന്നാം കക്ഷിക്കും കൈമാറില്ല. പങ്കാളികൾക്ക് സെഷന്റെ സ്വന്തം റെക്കോർഡിംഗ് നടത്താൻ അനുവാദമില്ല.'],
+        ].map(([n, q, a]) => (
+          <details class="terms-item">
+            <summary>
+              <span class="num">{n}</span>
+              <span class="q">{q}</span>
+              <span class="plus">+</span>
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section id="the-satsang" class="section">
     <p class="eyebrow center">{SATSANGS.length > 1 ? 'വരാനിരിക്കുന്ന സത്സംഗങ്ങൾ' : 'വരാനിരിക്കുന്ന സത്സംഗം'}</p>
     <h2 class="center">ഞങ്ങളോടൊപ്പം ചേരുക</h2>
@@ -152,8 +283,8 @@ const SATSANGS = satsangRows.map((ev: any) => ({
   <section id="register" class="section-alt">
     <div class="section form-section">
       <div class="form-heading">
-        <h2>സത്സംഗത്തിനായി രജിസ്റ്റർ ചെയ്യുക</h2>
-        <p>പങ്കെടുക്കാൻ രജിസ്ട്രേഷൻ നിർബന്ധമാണ്. ദയവായി താഴെ നിങ്ങളുടെ വിവരങ്ങൾ പങ്കിടുക.</p>
+        <h2>സത്സംഗത്തിനും ആത്മീയ ദർശനത്തിനും രജിസ്റ്റർ ചെയ്യുക</h2>
+        <p>ഒറ്റ രജിസ്ട്രേഷൻ സത്സംഗത്തിനും ആത്മീയ ദർശനത്തിനും മതി. പങ്കെടുക്കാൻ രജിസ്ട്രേഷൻ നിർബന്ധമാണ്.</p>
       </div>
 
       <div id="success-panel" class="hidden success-panel">
@@ -169,7 +300,7 @@ const SATSANGS = satsangRows.map((ev: any) => ({
         </div>
 
         <div class="field">
-          <label for="event_id">സത്സംഗം</label>
+          <label for="event_id">പരിപാടി</label>
           <select name="event_id" id="event_id" required>
             <option value="" disabled selected>— ഒരു സെഷൻ തിരഞ്ഞെടുക്കുക —</option>
             {SATSANGS.map((ev) => (
@@ -204,6 +335,17 @@ const SATSANGS = satsangRows.map((ev: any) => ({
         <div class="field">
           <label for="city">നഗരം</label>
           <input type="text" name="city" id="city" required autocomplete="address-level2" />
+        </div>
+
+        <div class="agreements">
+          <label class="checkbox-row">
+            <input type="checkbox" name="agreed_terms" required />
+            <span>ഞാൻ മുകളിലുള്ള ആത്മീയ ദർശനത്തിന്റെ <a href="#darsanam-terms">നിബന്ധനകളും വ്യവസ്ഥകളും</a> വായിക്കുകയും സമ്മതിക്കുകയും ചെയ്തു.</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" name="agreed_nature_of_reading" required />
+            <span>ആത്മീയ ദർശനം ആത്മീയ മാർഗനിർദേശമാണെന്നും, ഉറപ്പുനൽകുന്ന പ്രവചനമല്ലെന്നും ഞാൻ മനസ്സിലാക്കുന്നു.</span>
+          </label>
         </div>
 
         <button type="submit" class="btn btn-primary-gold">രജിസ്റ്റർ ചെയ്യൂ</button>
@@ -531,6 +673,245 @@ form button[type="submit"] {
 @media (max-width: 760px) {
   .satsang-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Athmeeya Darsanam content (from the Darsanam page) */
+.article-photo {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  border-radius: 8px;
+}
+
+.hero-copy {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+}
+
+
+
+.intro-text {
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  text-align: center;
+}
+
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-width: 760px;
+  margin: 0 auto 2rem;
+}
+
+.checklist-item {
+  display: flex;
+  gap: 0.8rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+}
+
+.checklist-item .check {
+  color: var(--jade-glow);
+  flex-shrink: 0;
+}
+
+.checklist-item p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.callout {
+  max-width: 700px;
+  margin: 0 auto;
+  background: rgba(180, 130, 62, 0.08);
+  border: 1px solid rgba(180, 130, 62, 0.25);
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.callout p {
+  color: var(--text-muted);
+}
+
+.callout strong {
+  color: var(--bronze-light);
+}
+
+.faq-list, .terms-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.faq-item, .terms-item {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.faq-item summary, .terms-item summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.faq-item summary::-webkit-details-marker, .terms-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary span:first-child, .terms-item summary .q {
+  flex: 1;
+}
+
+.terms-item .num {
+  flex-shrink: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: rgba(180, 130, 62, 0.15);
+  color: var(--bronze-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.plus {
+  color: var(--bronze-light);
+  transition: transform 0.2s ease;
+}
+
+details[open] .plus {
+  transform: rotate(45deg);
+}
+
+.faq-item p, .terms-item p {
+  padding: 0 1.5rem 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  margin-top: 0.2rem;
+}
+
+.checkbox-row a {
+  color: var(--jade-glow);
+}
+
+
+.hero-date {
+  color: var(--bronze-light);
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.06em;
+  margin: 0.4rem 0 1.5rem;
+}
+
+.schedule {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 520px;
+  margin: 1.5rem auto 0.8rem;
+  text-align: left;
+}
+
+.schedule-item {
+  display: flex;
+  gap: 1.2rem;
+  align-items: baseline;
+  background: rgba(8, 16, 12, 0.6);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 0.9rem 1.2rem;
+}
+
+.schedule-item .time {
+  flex-shrink: 0;
+  min-width: 9.5rem;
+  color: var(--jade-glow);
+  font-weight: 600;
+}
+
+.schedule-item .what {
+  color: var(--text-light);
+}
+
+.schedule-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1.8rem;
+}
+
+.darsanam-intro {
+  max-width: 760px;
+  text-align: center;
+}
+
+.darsanam-intro h2,
+.d-block h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 1.8rem;
+}
+
+.darsanam-intro .emphasis {
+  color: var(--text-light);
+  font-style: italic;
+  margin-bottom: 1.2rem;
+}
+
+.darsanam-intro .free-note {
+  color: var(--bronze-light);
+  font-size: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+
+.inperson-note {
+  background: rgba(63, 174, 132, 0.08);
+  border: 1px solid var(--jade);
+  border-radius: 6px;
+  padding: 1rem 1.3rem;
+  color: var(--text-light);
+}
+
+.agreements {
+  margin: 0.5rem 0 1rem;
+}
+
+@media (max-width: 760px) {
+  .checklist {
+    grid-template-columns: 1fr;
+  }
+  .schedule-item {
+    flex-direction: column;
+    gap: 0.2rem;
   }
 }
 </style>

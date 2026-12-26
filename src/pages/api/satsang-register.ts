@@ -34,12 +34,12 @@ function attendanceLabel(mode: string): string {
   return mode === 'online' ? 'Online' : 'In Person';
 }
 
-async function sendEmails(data: Record<string, string>, eventLabel: { name: string; when: string }) {
+async function sendEmails(data: Record<string, string>, eventLabel: { name: string; when: string; programme: string }) {
   const userHtml = `
     <div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;color:#2d2d2d;line-height:1.7;">
       <div style="border-top:3px solid #1f6f54;padding-top:24px;margin-bottom:24px;">
         <p style="font-size:12px;letter-spacing:0.15em;color:#1f6f54;text-transform:uppercase;margin:0 0 6px;">Naaga Foundation</p>
-        <h2 style="font-size:22px;margin:0;font-weight:600;">You're Registered for Satsang</h2>
+        <h2 style="font-size:22px;margin:0;font-weight:600;">You're Registered for Satsang &amp; Athmeeya Darsanam</h2>
       </div>
       <p>Namaskaram ${he(data.full_name)},</p>
       <p>Your registration for <strong>${he(eventLabel.name)}</strong> is confirmed.</p>
@@ -48,11 +48,16 @@ async function sendEmails(data: Record<string, string>, eventLabel: { name: stri
           <td style="padding:10px 0;color:#777;width:140px;">When</td>
           <td style="padding:10px 0;font-weight:600;">${he(eventLabel.when)}</td>
         </tr>
+        ${eventLabel.programme ? `<tr style="border-bottom:1px solid #eee;">
+          <td style="padding:10px 0;color:#777;vertical-align:top;">Programme</td>
+          <td style="padding:10px 0;font-weight:600;">${he(eventLabel.programme)}</td>
+        </tr>` : ''}
         <tr>
           <td style="padding:10px 0;color:#777;">Attending</td>
           <td style="padding:10px 0;font-weight:600;">${he(attendanceLabel(data.attendance_mode))}</td>
         </tr>
       </table>
+      <p style="font-size:14px;color:#555;">For the Athmeeya Darsanam, there is no need to send your question in advance: bring it with you and present it in person.</p>
       <p style="font-size:14px;color:#555;">We look forward to having you with us. Further details, if any, will be shared closer to the date.</p>
       <p style="margin-top:32px;color:#1f6f54;font-style:italic;">
         Naaga Foundation<br/>
@@ -83,6 +88,9 @@ export async function POST({ request }: { request: Request }) {
   if (!data.phone || !isValidPhone(data.phone)) errors.push('phone');
   if (!data.city) errors.push('city');
   if (!data.event_id) errors.push('event_id');
+  // One registration covers the Satsang and the Athmeeya Darsanam after it,
+  // so the Darsanam terms are agreed to here.
+  if (data.agreed_terms !== 'on' || data.agreed_nature_of_reading !== 'on') errors.push('agreements');
 
   if (errors.length > 0) {
     return Response.json({ ok: false, errors }, { status: 400 });
@@ -94,7 +102,7 @@ export async function POST({ request }: { request: Request }) {
   // validate against the DB rather than trusting whatever id the client sent.
   const { data: eventRow } = await supabaseAdmin
     .from('events')
-    .select('name, event_date, event_time, event_end_time, online')
+    .select('name, description, event_date, event_time, event_end_time, online')
     .eq('id', data.event_id)
     .eq('category', 'satsang')
     .eq('is_active', true)
@@ -113,6 +121,7 @@ export async function POST({ request }: { request: Request }) {
   const eventLabel = {
     name: eventRow.name as string,
     when: [fmtDateLabel(eventRow.event_date as string | null), timeLabel].filter(Boolean).join(', '),
+    programme: (eventRow.description as string | null) ?? '',
   };
 
   try {

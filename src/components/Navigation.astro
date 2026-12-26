@@ -23,10 +23,9 @@ const homeHref = getRelativeLocaleUrl(locale, '');
 
     <ul class="nav-links">
       <li class="nav-dropdown">
-        <a href={href('athmeeya-darsanam')} class="dropdown-toggle">{t.offerings} <span class="dropdown-arrow">&#9662;</span></a>
+        <a href={href('private-consultation')} class="dropdown-toggle">{t.offerings} <span class="dropdown-arrow">&#9662;</span></a>
         <ul class="dropdown-menu">
           <li><a href={href('private-consultation')}>{t.privateConsultation}</a></li>
-          <li><a href={href('athmeeya-darsanam')}>{t.darsanam}</a></li>
           <li><a href={href('satsang')}>{t.satsang}</a></li>
         </ul>
       </li>
@@ -59,7 +58,6 @@ const homeHref = getRelativeLocaleUrl(locale, '');
   <div class="mobile-menu" id="mobile-menu">
     <ul>
       <li><a href={href('private-consultation')}>{t.privateConsultation}</a></li>
-      <li><a href={href('athmeeya-darsanam')}>{t.darsanam}</a></li>
       <li><a href={href('naaga-vidya')}>{t.nagaVidya}</a></li>
       <li><a href={href('satsang')}>{t.satsang}</a></li>
       <li><a href={href('about')}>{t.about}</a></li>

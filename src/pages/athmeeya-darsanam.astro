@@ -71,7 +71,7 @@ try {
         Athmeeya Darsanam is offered free of charge. A Dakshina may be offered
         entirely at your own discretion — there is no fixed amount and no obligation.
       </p>
-      <a href="#apply" class="btn btn-primary-gold">Submit Your Question</a>
+      <a href="/satsang#register" class="btn btn-primary-gold">Register for Satsang &amp; Darsanam</a>
     </div>
   </section>
 
@@ -158,143 +158,13 @@ try {
 
   <section id="apply" class="section apply-section">
     <div class="apply-heading">
-      <h2>Ready to Bring Your Question?</h2>
-      <p>Fill in the form with care and honesty, naming the one question that genuinely bothers you or matters most right now. We will review your submission and reach out to confirm your appointment. Athmeeya Darsanam is offered free of charge — any Dakshina you wish to offer is entirely your own choice.</p>
+      <h2>Register for Satsang &amp; Athmeeya Darsanam</h2>
+      <p>Athmeeya Darsanam now follows the Satsang, and one registration covers both. There is no need to send your question in advance: bring it with you and present it in person.</p>
     </div>
-
-    <div id="success-panel" class="hidden success-panel">
-      <h3>Thank You!</h3>
-      <p>Your application has been received. We will review it and be in touch shortly to confirm your appointment. A confirmation has been sent to your email.</p>
-      <button type="button" id="submit-another" class="btn btn-outline">Submit Another Application</button>
-    </div>
-
-    <form id="darsanam-form" novalidate>
-      <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" />
-
-      <div id="error-banner" class="hidden error-banner" role="alert">
-        <strong>Please correct the errors below and resubmit.</strong>
-        <p id="err-duplicate" class="hidden">You already have an open Athmeeya Darsanam application. We'll be in touch about that one — no need to submit another.</p>
-        <p id="err-submit" class="hidden">An unexpected error occurred. Please try again.</p>
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label for="full_name">Full Name *</label>
-          <input type="text" name="full_name" id="full_name" required minlength="2" autocomplete="name" />
-        </div>
-        <div class="field">
-          <label for="email_address">Email Address *</label>
-          <input type="email" name="email_address" id="email_address" required autocomplete="email" />
-        </div>
-        <div class="field">
-          <label for="contact_number">Contact Number *</label>
-          <input type="tel" name="contact_number" id="contact_number" required autocomplete="tel" />
-        </div>
-        <div class="field">
-          <label for="city_of_residence">City of Residence *</label>
-          <input type="text" name="city_of_residence" id="city_of_residence" required autocomplete="address-level2" />
-        </div>
-        <div class="field">
-          <label for="preferred_language">Preferred Language *</label>
-          <select id="preferred_language" name="preferred_language" required>
-            <option selected>English</option>
-            <option>Tamil</option>
-            <option>Malayalam</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="nakshatra">Nakshatra (if known)</label>
-          <input type="text" name="nakshatra" id="nakshatra" />
-        </div>
-      </div>
-
-      {darsanamEvents.length > 0 && (
-        <div class="field">
-          <label for="event_id">Preferred Session (optional)</label>
-          <select name="event_id" id="event_id">
-            <option value="">No preference</option>
-            {darsanamEvents.map((ev) => (
-              <option value={ev.id}>{ev.name}{ev.event_date ? ` — ${ev.event_date}` : ''}</option>
-            ))}
-          </select>
-        </div>
-      )}
-
-      <div class="field">
-        <label for="question_summary">Your Question *</label>
-        <textarea name="question_summary" id="question_summary" required minlength="5" rows="4" placeholder="Name the one thing that truly bothers you or feels most crucial right now — be specific and honest."></textarea>
-      </div>
-
-      <div class="field">
-        <label for="photo">Your Photo (optional)</label>
-        <input type="file" name="photo" id="photo" accept="image/*" />
-      </div>
-
-      <label class="checkbox-row">
-        <input type="checkbox" name="agreed_terms" required />
-        <span>I have read and agree to the <a href="#apply">Terms &amp; Conditions</a> above.</span>
-      </label>
-      <label class="checkbox-row">
-        <input type="checkbox" name="agreed_nature_of_reading" required />
-        <span>I understand this is spiritual guidance, not a guaranteed prediction.</span>
-      </label>
-      <label class="checkbox-row">
-        <input type="checkbox" name="agreed_arrival_time" required />
-        <span>I understand session timing details will be shared once my application is approved.</span>
-      </label>
-
-      <button type="submit" class="btn btn-primary-gold">Submit Application</button>
-    </form>
+    <p class="center"><a href="/satsang#register" class="btn btn-primary-gold">Register for Satsang &amp; Darsanam</a></p>
   </section>
 </Layout>
 
-<script>
-  const form = document.getElementById('darsanam-form') as HTMLFormElement;
-  const successPanel = document.getElementById('success-panel');
-  const errorBanner = document.getElementById('error-banner');
-  const submitAnother = document.getElementById('submit-another');
-
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    errorBanner?.classList.add('hidden');
-    document.getElementById('err-duplicate')?.classList.add('hidden');
-    document.getElementById('err-submit')?.classList.add('hidden');
-
-    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Submitting…';
-
-    try {
-      const res = await fetch('/api/darsanam-submit', { method: 'POST', body: new FormData(form) });
-      const json = await res.json();
-      if (!json.ok) {
-        if (json.errors?.includes('duplicate')) {
-          document.getElementById('err-duplicate')?.classList.remove('hidden');
-        } else {
-          document.getElementById('err-submit')?.classList.remove('hidden');
-        }
-        errorBanner?.classList.remove('hidden');
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Application';
-        return;
-      }
-      form.classList.add('hidden');
-      successPanel?.classList.remove('hidden');
-    } catch {
-      document.getElementById('err-submit')?.classList.remove('hidden');
-      errorBanner?.classList.remove('hidden');
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Submit Application';
-    }
-  });
-
-  submitAnother?.addEventListener('click', () => {
-    form?.reset();
-    form?.classList.remove('hidden');
-    successPanel?.classList.add('hidden');
-  });
-</script>
 
 <style>
 .hero {
