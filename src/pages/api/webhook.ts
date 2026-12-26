@@ -1,12 +1,10 @@
 export const prerender = false;
 
 import crypto from 'node:crypto';
-import { Resend } from 'resend';
+import { resend, FROM } from '@/lib/resend';
 import { supabaseAdmin } from '@/lib/supabase';
 import { generateReceiptPDF, generateReceiptEmailHtml } from '@/lib/generateReceipt';
 
-const resend = new Resend(import.meta.env.RESEND_API_KEY);
-const FROM = 'Naaga Foundation <connect@naagafoundation.org>';
 
 // Razorpay webhook — handles Payment Link events for Athmeeya Darsanam
 // Dakshina payments (the admin side creates the link via Razorpay's Payment

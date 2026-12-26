@@ -1,14 +1,12 @@
 export const prerender = false;
 
 import Razorpay from "razorpay";
-import { Resend } from "resend";
+import { resend, FROM } from '@/lib/resend';
 import { supabaseAdmin, getSessionUser } from "@/lib/supabase";
 import { escapeHtml, renderEmailTemplate, paymentSectionHtml } from "@/lib/emailTemplates";
 import { formatMoney } from "@/lib/currency";
 import { sanitizePhone } from "@/lib/phone";
 
-const resend = new Resend(import.meta.env.RESEND_API_KEY);
-const FROM = "Naaga Foundation <connect@naagafoundation.org>";
 
 // Private Consultation has no confirm/slot-picker page (unlike Athmeeya
 // Darsanam) — the session is already chosen at application time — so,

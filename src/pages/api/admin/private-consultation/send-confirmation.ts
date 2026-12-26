@@ -1,12 +1,10 @@
 export const prerender = false;
 
-import { Resend } from "resend";
+import { resend, FROM } from '@/lib/resend';
 import { supabaseAdmin, getSessionUser } from "@/lib/supabase";
 import { escapeHtml, renderEmailTemplate } from "@/lib/emailTemplates";
 import { formatOrdinalDate, locationBlockHtml } from "@/lib/prasnaSlots";
 
-const resend = new Resend(import.meta.env.RESEND_API_KEY);
-const FROM = "Naaga Foundation <connect@naagafoundation.org>";
 
 // Private Consultation's equivalent of darsanam/confirm.ts — but with no
 // fixed 9-slot list or double-booking clash check (there's no shared slot

@@ -1,12 +1,10 @@
 export const prerender = false;
 
 import { supabaseAdmin } from '@/lib/supabase';
-import { Resend } from 'resend';
+import { resend, FROM } from '@/lib/resend';
 import { isValidPhone, sanitizePhone } from '@/lib/phone';
 import { uploadToR2 } from '@/lib/r2';
 
-const resend = new Resend(import.meta.env.RESEND_API_KEY);
-const FROM = 'Naaga Foundation <connect@naagafoundation.org>';
 
 function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);

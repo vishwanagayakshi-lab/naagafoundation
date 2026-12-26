@@ -1,12 +1,10 @@
 export const prerender = false;
 
-import { Resend } from "resend";
+import { resend, FROM } from '@/lib/resend';
 import { supabaseAdmin, getSessionUser } from "@/lib/supabase";
 import { escapeHtml, renderEmailTemplate } from "@/lib/emailTemplates";
 import { formatOrdinalDate, locationBlockHtml } from "@/lib/prasnaSlots";
 
-const resend = new Resend(import.meta.env.RESEND_API_KEY);
-const FROM = "Naaga Foundation <connect@naagafoundation.org>";
 
 export async function POST({ request, cookies }: { request: Request; cookies: any }) {
   const user = await getSessionUser(cookies);

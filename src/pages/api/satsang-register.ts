@@ -1,11 +1,9 @@
 export const prerender = false;
 
 import { supabaseAdmin } from '@/lib/supabase';
-import { Resend } from 'resend';
+import { resend, FROM } from '@/lib/resend';
 import { isValidPhone, sanitizePhone } from '@/lib/phone';
 
-const resend = new Resend(import.meta.env.RESEND_API_KEY);
-const FROM = 'Naaga Foundation <connect@naagafoundation.org>';
 
 function fmt12h(hhmm: string | null): string {
   if (!hhmm) return '';

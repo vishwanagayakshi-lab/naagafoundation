@@ -1,11 +1,9 @@
 export const prerender = false;
 
-import { Resend } from "resend";
+import { resend, FROM } from '@/lib/resend';
 import { supabaseAdmin, getSessionUser } from "@/lib/supabase";
 import { generateReceiptPDF, generateReceiptEmailHtml } from "@/lib/generateReceipt";
 
-const resend = new Resend(import.meta.env.RESEND_API_KEY);
-const FROM   = "Naaga Foundation <connect@naagafoundation.org>";
 
 async function nextReceiptNo(): Promise<string> {
   const { data, error } = await supabaseAdmin.rpc("increment_receipt_counter");
