@@ -3,6 +3,7 @@ export const prerender = false;
 import { supabaseAdmin } from '@/lib/supabase';
 import { resend, FROM } from '@/lib/resend';
 import { isValidPhone, sanitizePhone } from '@/lib/phone';
+import { addToParticipantsSheet } from '@/lib/participantsSheet';
 import { uploadToR2 } from '@/lib/r2';
 
 
@@ -211,6 +212,9 @@ export async function POST({ request }: { request: Request }) {
       console.error('Private consultation participants insert error:', e);
     }
 
+    await addToParticipantsSheet(data.event_id, {
+      name: data.full_name, phone: data.contact_number, email: data.email_address.toLowerCase(), city: data.city_of_residence,
+    });
     await sendAckEmail(data).catch((e) => console.error('Private consultation ack email error:', e));
 
     return Response.json({ ok: true });

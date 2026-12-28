@@ -3,6 +3,7 @@ export const prerender = false;
 import { supabaseAdmin } from '@/lib/supabase';
 import { resend, FROM } from '@/lib/resend';
 import { isValidPhone, sanitizePhone } from '@/lib/phone';
+import { addToParticipantsSheet } from '@/lib/participantsSheet';
 
 
 function fmt12h(hhmm: string | null): string {
@@ -165,6 +166,9 @@ export async function POST({ request }: { request: Request }) {
 
       if (appError) throw new Error(appError.message);
 
+      await addToParticipantsSheet(data.event_id, {
+        name: data.full_name, phone: data.phone, email: data.email.toLowerCase(), city: data.city,
+      });
       await sendEmails(data, eventLabel).catch((e) => console.error('Satsang registration email error:', e));
     }
 
