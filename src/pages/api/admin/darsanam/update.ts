@@ -38,7 +38,9 @@ export async function POST({ request, cookies }: { request: Request; cookies: an
   // Block double-booking — same event, same date, same slot, held by someone
   // else whose application isn't in a terminal (freed-up) status.
   const effectiveDate = confirmed_date ?? (app.confirmed_date as string);
-  if (effectiveDate) {
+  const { data: eventInfo } = await supabaseAdmin
+    .from("events").select("category").eq("id", app.event_id).maybeSingle();
+  if (effectiveDate && eventInfo?.category !== "satsang") {
     const { data: clash } = await supabaseAdmin
       .from("prasna_applications")
       .select("id, contacts(full_name)")

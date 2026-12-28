@@ -26,8 +26,9 @@ const [{ data: appsRaw, error }, { data: paymentRows }, { data: allEventRows }] 
   // whoever already applied to it.
   supabaseAdmin
     .from('events')
-    .select('id, name, event_date, event_end_date, dakshina_paise, currency, location_address, location_map_url, is_active')
-    .eq('category', 'darsanam')
+    .select('id, name, description, category, event_date, event_end_date, dakshina_paise, currency, location_address, location_map_url, is_active')
+    // Satsang events carry the Athmeeya Darsanam too: one registration covers both.
+    .in('category', ['darsanam', 'satsang'])
     .order('event_date', { ascending: false, nullsFirst: true }),
 ]);
 
@@ -46,6 +47,8 @@ const allPrasnaEvents = (allEventRows ?? []).map((e: any) => ({
   location_address: (e.location_address as string) ?? null,
   location_map_url: (e.location_map_url as string) ?? null,
   is_active: (e.is_active as boolean) ?? true,
+  category: (e.category as string) ?? 'darsanam',
+  description: (e.description as string) ?? null,
 }));
 
 // Future/undated events, derived from the same fetch — for the filter pills on the table
@@ -99,7 +102,7 @@ const rows = (apps ?? []).map((app: any) => {
 });
 ---
 
-<AdminLayout title="Athmeeya Darsanam">
+<AdminLayout title="Satsang & Athmeeya Darsanam">
 
   {error && (
     <div style="margin-bottom:16px;padding:12px 16px;border-radius:10px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);font-size:13px;color:#f87171">

@@ -138,29 +138,32 @@ export async function POST({ request }: { request: Request }) {
 
     if (contactError || !contact) throw new Error(contactError?.message ?? 'Contact upsert failed');
 
-    const { data: existingReg } = await supabaseAdmin
-      .from('event_registrations')
+    // Every Satsang now includes the Athmeeya Darsanam, so a registration is
+    // stored as an application: it shows in Admin → Satsang & Darsanam with the
+    // full approve / confirm / notes workflow. One per devotee per event.
+    const { data: existingApp } = await supabaseAdmin
+      .from('prasna_applications')
       .select('id')
       .eq('contact_id', contact.id)
       .eq('event_id', data.event_id)
+      .not('status', 'in', '(rejected,cancelled,archived)')
+      .limit(1)
       .maybeSingle();
 
-    if (!existingReg) {
-      const { error: regError } = await supabaseAdmin
-        .from('event_registrations')
+    if (!existingApp) {
+      const { error: appError } = await supabaseAdmin
+        .from('prasna_applications')
         .insert({
           contact_id: contact.id,
           event_id: data.event_id,
-          event_name: eventLabel.name,
-          name: data.full_name,
-          email: data.email.toLowerCase(),
-          phone: data.phone,
-          amount_paise: 0,
-          status: 'confirmed',
-          attendance_mode: attendanceMode,
+          preferred_dates: eventLabel.name,
+          status: 'pending',
+          agreed_terms: true,
+          agreed_nature_of_reading: true,
+          practitioner_notes: attendanceMode === 'online' ? 'Attending online.' : null,
         });
 
-      if (regError) throw new Error(regError.message);
+      if (appError) throw new Error(appError.message);
 
       await sendEmails(data, eventLabel).catch((e) => console.error('Satsang registration email error:', e));
     }

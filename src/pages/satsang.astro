@@ -90,6 +90,7 @@ const SATSANGS = satsangRows.map((ev: any) => ({
       <div id="success-panel" class="hidden success-panel">
         <h3>Registered.</h3>
         <p>A confirmation has been sent to your email. We look forward to having you with us.</p>
+        <button type="button" id="register-another" class="btn btn-primary-gold register-another">Register another person</button>
       </div>
 
       <form id="satsang-form" novalidate>
@@ -212,11 +213,31 @@ const SATSANGS = satsangRows.map((ev: any) => ({
         eventSelect.value = id;
         toggleAttendanceField();
       }
+      showForm();
       document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
     });
   });
 
   eventSelect?.addEventListener('change', toggleAttendanceField);
+
+  // After a registration, show an empty form again for the next person.
+  function showForm() {
+    if (!form || !form.classList.contains('hidden')) return;
+    form.reset();
+    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Register';
+    successPanel?.classList.add('hidden');
+    form.classList.remove('hidden');
+    formHeading?.classList.remove('hidden');
+    toggleAttendanceField();
+  }
+  document.getElementById('register-another')?.addEventListener('click', () => {
+    showForm();
+    document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
+  });
+  // Coming back to the page (browser back/forward) starts with the form too.
+  window.addEventListener('pageshow', (e) => { if (e.persisted) showForm(); });
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -434,6 +455,9 @@ const SATSANGS = satsangRows.map((ev: any) => ({
   margin-bottom: 0.8rem;
 }
 
+.success-panel .register-another {
+  margin-top: 18px;
+}
 .success-panel p {
   color: var(--text-muted);
 }

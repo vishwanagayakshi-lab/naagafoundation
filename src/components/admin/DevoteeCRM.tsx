@@ -248,7 +248,7 @@ function DevoteePanel({ devotee, onClose, onUpdated }: {
         <div style={{ display: "flex", gap: 8 }}>
           <a href="/admin/darsanam"
              style={{ flex: 1, textAlign: "center", padding: "9px 12px", borderRadius: 8, border: "1px solid #2d4a3b", background: "rgba(63,174,132,0.12)", color: "#3fae84", fontSize: 12, fontWeight: 600, textDecoration: "none" }}>
-            Darsanam Records →
+            Satsang &amp; Darsanam →
           </a>
           <a href={`mailto:${devotee.email}`}
              style={{ flex: 1, textAlign: "center", padding: "9px 12px", borderRadius: 8, border: "1px solid #243b31", background: "#141f19", color: "#a9bdb0", fontSize: 12, fontWeight: 600, textDecoration: "none" }}>

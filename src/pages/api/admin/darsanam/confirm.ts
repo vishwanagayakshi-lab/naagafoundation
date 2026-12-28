@@ -18,7 +18,7 @@ export async function POST({ request, cookies }: { request: Request; cookies: an
     return Response.json({ ok: false, error: "Invalid request body" }, { status: 400 });
   }
 
-  if (!id || !confirmed_slot || !confirmed_date || !dakshina_amount) {
+  if (!id || !confirmed_slot || !confirmed_date || dakshina_amount == null || isNaN(Number(dakshina_amount)) || Number(dakshina_amount) < 0) {
     return Response.json({ ok: false, error: "id, confirmed_slot, confirmed_date and dakshina_amount are required" }, { status: 400 });
   }
 
@@ -35,9 +35,19 @@ export async function POST({ request, cookies }: { request: Request; cookies: an
 
   const contact = app.contacts as Record<string, string>;
 
+  // Satsang & Athmeeya Darsanam: everyone shares the event's one time window,
+  // so there is no per-person slot to double-book; a free one needs no payment.
+  const { data: eventInfo } = await supabaseAdmin
+    .from("events").select("category").eq("id", app.event_id).maybeSingle();
+  const isSatsang = eventInfo?.category === "satsang";
+  const isFree = Number(dakshina_amount) === 0;
+  if (isFree && !isSatsang) {
+    return Response.json({ ok: false, error: "Please enter a valid dakshina amount." }, { status: 400 });
+  }
+
   // Block double-booking — same event, same date, same slot, held by someone
   // else whose application isn't in a terminal (freed-up) status.
-  const { data: clash } = await supabaseAdmin
+  const { data: clash } = isSatsang ? { data: null } : await supabaseAdmin
     .from("prasna_applications")
     .select("id, contacts(full_name)")
     .eq("event_id", app.event_id)
@@ -71,7 +81,9 @@ export async function POST({ request, cookies }: { request: Request; cookies: an
     .eq("source_id", String(id))
     .maybeSingle();
 
-  if (existingPayment?.payment_status === "paid" && payment_method === "online") {
+  if (isFree) {
+    // Free event — nothing to collect.
+  } else if (existingPayment?.payment_status === "paid" && payment_method === "online") {
     // Already paid — fine, proceed to confirm.
   } else if (payment_method === "online") {
     return Response.json({ ok: false, error: "Payment not yet received — the devotee must pay via the link sent in the payment request email first." }, { status: 400 });
@@ -97,7 +109,9 @@ export async function POST({ request, cookies }: { request: Request; cookies: an
     currency,
     payment_method,
   };
-  if (existingPayment) {
+  if (isFree) {
+    // No payment row for a free event.
+  } else if (existingPayment) {
     await supabaseAdmin.from("payments").update(paymentFields).eq("id", existingPayment.id);
   } else {
     await supabaseAdmin.from("payments").insert({

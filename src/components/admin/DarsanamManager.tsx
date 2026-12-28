@@ -209,10 +209,13 @@ function DetailPanel({
     () => prasnaEvents.find(ev => ev.id === (app.event_id as string)),
     [prasnaEvents, app.event_id],
   );
+  // Satsang & Athmeeya Darsanam registrations: one shared time window for
+  // everyone (no fixed per-person slots), and the event may be free.
+  const isSatsang = matchedEvent?.category === "satsang";
 
   // Pre-fill from the devotee's stated preference (participants page) when
   // there's no confirmed slot yet — a hint only, admin can freely change it.
-  const [slot, setSlot] = useState((app.confirmed_slot as string) || (app.preferred_slot as string) || "");
+  const [slot, setSlot] = useState((app.confirmed_slot as string) || (app.preferred_slot as string) || (isSatsang ? (matchedEvent?.description ?? "") : ""));
   // Defaults to the matched event's date — still a plain editable date input,
   // so it can be corrected before Confirm/Send if the actual day differs
   // (e.g. a multi-day batch, or the applicant is slotted into a different day).
@@ -222,8 +225,12 @@ function DetailPanel({
   const [amount, setAmount] = useState(
     app.dakshina_amount ? String(app.dakshina_amount)
       : matchedEvent?.dakshina_paise ? String(matchedEvent.dakshina_paise / 100)
+      : isSatsang ? "0"
       : "10000"
   );
+  // 0 is a valid amount only for a free Satsang & Athmeeya Darsanam event.
+  const isFree = isSatsang && amount.trim() !== "" && Number(amount) === 0;
+  const amountValid = amount.trim() !== "" && !isNaN(Number(amount)) && (Number(amount) > 0 || isFree);
   const [currency, setCurrency] = useState((app.currency as string) || matchedEvent?.currency || "INR");
   const [paymentMethod, setPaymentMethod] = useState<"online" | "venue">((app.payment_method as "online" | "venue") || "online");
   const [loading, setLoading] = useState<string | null>(null);
@@ -244,6 +251,7 @@ function DetailPanel({
   const TERMINAL = ["rejected", "cancelled", "archived"];
   const takenSlots = useMemo(() => {
     const map = new Map<string, string>(); // slot time -> applicant name holding it
+    if (isSatsang) return map;
     for (const a of allApplications) {
       if (String(a.id) === String(app.id)) continue;
       if (a.event_id !== app.event_id) continue;
@@ -253,7 +261,7 @@ function DetailPanel({
       map.set(a.confirmed_slot as string, (a.full_name as string) || "another applicant");
     }
     return map;
-  }, [allApplications, app.id, app.event_id, confirmedDate]);
+  }, [allApplications, app.id, app.event_id, confirmedDate, isSatsang]);
 
   const inputStyle: React.CSSProperties = {
     width: "100%", padding: "9px 12px", borderRadius: 7, fontSize: 13,
@@ -372,8 +380,8 @@ function DetailPanel({
     setError("");
     if (!slot.trim()) { setError("Please select the confirmed time slot."); return; }
     if (!confirmedDate.trim()) { setError("Please select the confirmed session date."); return; }
-    if (!amount || isNaN(Number(amount)) || Number(amount) <= 0) { setError("Please enter a valid dakshina amount."); return; }
-    if (paymentMethod === "online" && !isPaid) { setError("Payment hasn't been received yet."); return; }
+    if (!amountValid) { setError("Please enter a valid dakshina amount."); return; }
+    if (paymentMethod === "online" && !isPaid && !isFree) { setError("Payment hasn't been received yet."); return; }
     if (takenSlots.has(slot.trim())) { setError(`That slot is already taken by ${takenSlots.get(slot.trim())} for this session.`); return; }
     setLoading("confirm");
     try {
@@ -389,7 +397,7 @@ function DetailPanel({
       onUpdated({
         ...app, status: "confirmed", confirmed_slot: slot.trim(), confirmed_date: confirmedDate,
         dakshina_amount: Number(amount),
-        payment_status: paymentMethod === "online" ? "paid" : "unpaid", payment_method: paymentMethod, currency,
+        payment_status: isFree ? "unpaid" : paymentMethod === "online" ? "paid" : "unpaid", payment_method: paymentMethod, currency,
       });
       setSuccess("Confirmed and email sent.");
     } catch { setError("Network error. Please try again."); }
@@ -401,7 +409,7 @@ function DetailPanel({
     setError("");
     if (!slot.trim()) { setError("Please select a session slot."); return; }
     if (!confirmedDate.trim()) { setError("Please select a session date."); return; }
-    if (!isPaid && (!amount || isNaN(Number(amount)) || Number(amount) <= 0)) { setError("Please enter a valid dakshina amount."); return; }
+    if (!isPaid && !amountValid) { setError("Please enter a valid dakshina amount."); return; }
     if (takenSlots.has(slot.trim())) { setError(`That slot is already taken by ${takenSlots.get(slot.trim())} for this session.`); return; }
     setLoading(resend_email ? "resend" : "save");
     try {
@@ -766,7 +774,10 @@ function DetailPanel({
                 already confirmed to someone else for this same event + date
                 are disabled, so the same time can't be double-booked. */}
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              <label style={{ fontSize: 12, color: "#a9bdb0" }}>Session Slot</label>
+              <label style={{ fontSize: 12, color: "#a9bdb0" }}>{isSatsang ? "Time (shown in the email)" : "Session Slot"}</label>
+              {isSatsang ? (
+                <input value={slot} onChange={e => setSlot(e.target.value)} placeholder="e.g. Satsang 5:00 PM · Darsanam 6:30 – 8:00 PM" style={inputStyle} />
+              ) : (
               <select value={slot} onChange={e => setSlot(e.target.value)} style={inputStyle}>
                 <option value="">— select slot —</option>
                 {PRASNA_SLOTS.map(s => {
@@ -780,7 +791,8 @@ function DetailPanel({
                 {/* Keep a legacy free-typed value selectable if it doesn't match the fixed list */}
                 {slot && !PRASNA_SLOTS.some(s => s.time === slot) && <option value={slot}>{slot} (legacy)</option>}
               </select>
-              {!confirmedDate && <span style={{ fontSize: 11, color: "#6f8579" }}>Pick a session date above to see which slots are already taken.</span>}
+              )}
+              {!isSatsang && !confirmedDate && <span style={{ fontSize: 11, color: "#6f8579" }}>Pick a session date above to see which slots are already taken.</span>}
               <PreferredSlotControl app={app} onUpdated={onUpdated} />
             </div>
 
@@ -792,7 +804,7 @@ function DetailPanel({
               </label>
               <div style={{ display: "flex", gap: 8 }}>
                 <input
-                  type="number" min="1"
+                  type="number" min={isSatsang ? "0" : "1"}
                   value={isPaid ? String(app.dakshina_amount ?? "") : amount}
                   onChange={e => !isPaid && setAmount(e.target.value)}
                   readOnly={isPaid}
@@ -868,15 +880,18 @@ function DetailPanel({
             {/* Primary action buttons */}
             {isPending || isApproved ? (
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                {isApproved && (
+                {isApproved && !isFree && (
                   <button onClick={handleSendPaymentRequest} disabled={busy} title="Comm #2 — for online, creates and emails a real payment link, before a slot is assigned" style={{ ...btnBase, width: "100%", background: "rgba(128,101,168,0.08)", color: "#3fae84", border: "1.5px solid rgba(128,101,168,0.25)", opacity: busy ? 0.6 : 1, cursor: busy ? "not-allowed" : "pointer" }}>
                     {loading === "payment-request" ? "Sending…" : app.payment_requested_at ? "Resend Payment Request" : "Send Payment Request"}
                   </button>
                 )}
-                {isPending && (
+                {isPending && !isFree && (
                   <p style={{ margin: 0, fontSize: 11.5, color: "#6f8579" }}>Approve this application first to send the payment request.</p>
                 )}
-                {paymentMethod === "online" && !isPaid ? (
+                {isFree && (
+                  <p style={{ margin: 0, fontSize: 11.5, color: "#6f8579" }}>Free event (dakshina 0): confirm directly, no payment needed.</p>
+                )}
+                {paymentMethod === "online" && !isPaid && !isFree ? (
                   <p style={{ margin: 0, fontSize: 11.5, color: "#6f8579" }}>Waiting for the devotee to pay before this session can be confirmed.</p>
                 ) : (
                   <button onClick={handleConfirm} disabled={busy} style={{ ...btnBase, width: "100%", background: "linear-gradient(135deg,#3fae84,#16573f)", color: "#fff", opacity: busy ? 0.6 : 1, cursor: busy ? "not-allowed" : "pointer", boxShadow: "0 2px 8px rgba(128,101,168,0.3)" }}>
@@ -980,7 +995,7 @@ type PrasnaEvent = {
   id: string; name: string; event_date: string | null; event_end_date?: string | null;
   dakshina_paise?: number; currency?: string;
   location_address?: string | null; location_map_url?: string | null;
-  is_active?: boolean;
+  is_active?: boolean; category?: string; description?: string | null;
 };
 
 export default function DarsanamManager({ data: initialData, filename = "darsanam-applications", prasnaEvents = [], allPrasnaEvents = [] }: { data: App[]; filename?: string; prasnaEvents?: PrasnaEvent[]; allPrasnaEvents?: PrasnaEvent[] }) {
