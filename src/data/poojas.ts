@@ -81,6 +81,10 @@ export const POOJAS: Pooja[] = [
     descMl: 'പുതിയ വീട്ടിലെ ഗൃഹപ്രവേശ പൂജയും ഹോമവും' },
 ];
 
+/** The temple's request form, in the reader's language. */
+export const requestFormUrl = (locale: string) =>
+  `https://www.nagayakshi.org/${locale === 'en' ? '' : `${locale}/`}pooja-request`;
+
 /** The temple's request form with this pooja already chosen. */
 export const requestUrl = (nameEn?: string | null) =>
   `https://nagayakshi.org/pooja-request?${nameEn ? `homam=${encodeURIComponent(nameEn)}` : 'type=request'}`;

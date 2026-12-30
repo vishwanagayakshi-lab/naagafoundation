@@ -1,10 +1,13 @@
 ---
 export const prerender = false;
+import PoojaBasic from '../../components/poojas/PoojaBasic.astro';
 import PoojaDetail from '../../components/poojas/PoojaDetail.astro';
 import { loadPublicPoojas } from '../../lib/poojas';
 
-const pooja = (await loadPublicPoojas()).find((p) => p.page && p.id === Astro.params.id);
+const poojas = await loadPublicPoojas();
+const pooja = poojas.find((p) => p.id === Astro.params.id);
 if (!pooja) return new Response('Not found', { status: 404 });
+const related = poojas.filter((p) => p.group === pooja.group && p.id !== pooja.id);
 ---
 
-<PoojaDetail locale="en" pooja={pooja} />
+{pooja.page ? <PoojaDetail locale="en" pooja={pooja} /> : <PoojaBasic locale="en" pooja={pooja} related={related} />}

@@ -2,6 +2,7 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { LOCALES, LABELS, type Locale } from '../i18n/locales';
 import { tNav } from '../i18n/componentMessages';
+import { requestFormUrl } from '../data/poojas';
 
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const t = tNav(locale);
@@ -33,6 +34,7 @@ const homeHref = getRelativeLocaleUrl(locale, '');
           <li><a href={href('private-consultation')}>{t.privateConsultation}</a></li>
           <li><a href={href('satsang')}>{t.satsang}</a></li>
           <li><a href={poojasHref}>{t.poojas}</a></li>
+          <li><a href={requestFormUrl(locale)}>{t.poojaRequest}</a></li>
           <li><a href={materialsHref}>{t.materials}</a></li>
         </ul>
       </li>
@@ -68,6 +70,7 @@ const homeHref = getRelativeLocaleUrl(locale, '');
       <li><a href={href('naaga-vidya')}>{t.nagaVidya}</a></li>
       <li><a href={href('satsang')}>{t.satsang}</a></li>
       <li><a href={poojasHref}>{t.poojas}</a></li>
+      <li><a href={requestFormUrl(locale)}>{t.poojaRequest}</a></li>
       <li><a href={materialsHref}>{t.materials}</a></li>
       <li><a href={href('about')}>{t.about}</a></li>
       <li><a href={href('team')}>{t.team}</a></li>

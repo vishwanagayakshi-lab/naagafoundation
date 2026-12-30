@@ -86,7 +86,6 @@ export default function PoojasManager({ initial, groups, tableError }: {
       </div>
       <label className="po-check"><input type="checkbox" checked={draft.visible} onChange={(e) => change({ visible: e.target.checked })} /> Show on the Poojas &amp; Homams page</label>
       {draft.page && <p className="po-hint">This pooja also has a “Read more” page. The text of that page is not changed here.</p>}
-      {!draft.builtIn && <p className="po-hint">The temple’s request form does not list this pooja, so its request button opens the form without a pooja chosen. The devotee can describe it under “Something else?”.</p>}
       {error && <p className="po-error" role="alert">{error}</p>}
       <div className="po-actions">
         <button type="submit" className="po-main" disabled={busy || !dirty}>{busy ? 'Saving…' : 'Save'}</button>

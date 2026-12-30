@@ -1,0 +1,12 @@
+---
+// One pooja in a list. The whole card opens its page.
+import type { AdminPooja } from '../../lib/poojas';
+const { locale, pooja: p } = Astro.props as { locale: 'en' | 'ml'; pooja: AdminPooja };
+const ml = locale === 'ml';
+---
+<li class:list={['pj-item', { 'is-featured': p.page }]} id={p.id}>
+  <h3><a href={`${ml ? '/ml' : ''}/poojas/${p.id}`}>{ml ? p.nameMl : p.nameEn}</a></h3>
+  <span class="pj-alt" lang={ml ? 'en' : 'ml'}>{ml ? p.nameEn : p.nameMl}</span>
+  <p>{ml ? p.descMl : p.descEn}</p>
+  <span class="pj-go" aria-hidden="true">→</span>
+</li>

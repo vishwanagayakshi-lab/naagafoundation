@@ -8,6 +8,7 @@ export interface NavMessages {
   nagaVidya: string;
   satsang: string;
   poojas: string;
+  poojaRequest: string;
   materials: string;
   about: string;
   team: string;
@@ -22,17 +23,17 @@ const nav: Record<Locale, NavMessages> = {
     darsanam: 'Athmeeya Darsanam',
     nagaVidya: 'Naaga Vidya',
     satsang: 'Satsang',
-    poojas: 'Poojas & Homams', materials: 'Pooja Materials',
+    poojas: 'Poojas & Homams', poojaRequest: 'Pooja Request', materials: 'Pooja Materials',
     about: 'About',
     team: 'Our Team',
     contact: 'Contact',
     more: 'More',
   },
-  ml: { offerings: 'സേവനങ്ങൾ', privateConsultation: 'സ്വകാര്യ കൂടിയാലോചന', darsanam: 'ആത്മീയ ദർശനം', nagaVidya: 'നാഗ വിദ്യ', satsang: 'സത്സംഗം', poojas: 'പൂജകളും ഹോമങ്ങളും', materials: 'പൂജാ സാമഗ്രികൾ', about: 'ഞങ്ങളെക്കുറിച്ച്', team: 'ഞങ്ങളുടെ ടീം', contact: 'ബന്ധപ്പെടുക', more: 'കൂടുതൽ' },
-  ta: { offerings: 'சேவைகள்', privateConsultation: 'தனிப்பட்ட ஆலோசனை', darsanam: 'ஆத்மீய தரிசனம்', nagaVidya: 'நாக வித்யா', satsang: 'சத்சங்கம்', poojas: 'பூஜைகள் & ஹோமங்கள்', materials: 'பூஜை பொருட்கள்', about: 'எங்களைப் பற்றி', team: 'எங்கள் குழு', contact: 'தொடர்பு', more: 'மேலும்' },
-  te: { offerings: 'సేవలు', privateConsultation: 'వ్యక్తిగత సంప్రదింపు', darsanam: 'ఆత్మీయ దర్శనం', nagaVidya: 'నాగ విద్య', satsang: 'సత్సంగం', poojas: 'పూజలు & హోమాలు', materials: 'పూజా సామగ్రి', about: 'మా గురించి', team: 'మా బృందం', contact: 'సంప్రదించండి', more: 'మరిన్ని' },
-  kn: { offerings: 'ಸೇವೆಗಳು', privateConsultation: 'ಖಾಸಗಿ ಸಮಾಲೋಚನೆ', darsanam: 'ಆತ್ಮೀಯ ದರ್ಶನಂ', nagaVidya: 'ನಾಗ ವಿದ್ಯಾ', satsang: 'ಸತ್ಸಂಗ', poojas: 'ಪೂಜೆಗಳು & ಹೋಮಗಳು', materials: 'ಪೂಜಾ ಸಾಮಗ್ರಿ', about: 'ನಮ್ಮ ಬಗ್ಗೆ', team: 'ನಮ್ಮ ತಂಡ', contact: 'ಸಂಪರ್ಕಿಸಿ', more: 'ಇನ್ನಷ್ಟು' },
-  hi: { offerings: 'Offerings', privateConsultation: 'Private Consultation', darsanam: 'Athmeeya Darsanam', nagaVidya: 'Naaga Vidya', satsang: 'Satsang', poojas: 'Poojas & Homams', materials: 'Pooja Materials', about: 'About', team: 'Our Team', contact: 'Contact', more: 'More' },
+  ml: { offerings: 'സേവനങ്ങൾ', privateConsultation: 'സ്വകാര്യ കൂടിയാലോചന', darsanam: 'ആത്മീയ ദർശനം', nagaVidya: 'നാഗ വിദ്യ', satsang: 'സത്സംഗം', poojas: 'പൂജകളും ഹോമങ്ങളും', poojaRequest: 'പൂജാ അപേക്ഷ', materials: 'പൂജാ സാമഗ്രികൾ', about: 'ഞങ്ങളെക്കുറിച്ച്', team: 'ഞങ്ങളുടെ ടീം', contact: 'ബന്ധപ്പെടുക', more: 'കൂടുതൽ' },
+  ta: { offerings: 'சேவைகள்', privateConsultation: 'தனிப்பட்ட ஆலோசனை', darsanam: 'ஆத்மீய தரிசனம்', nagaVidya: 'நாக வித்யா', satsang: 'சத்சங்கம்', poojas: 'பூஜைகள் & ஹோமங்கள்', poojaRequest: 'பூஜை கோரிக்கை', materials: 'பூஜை பொருட்கள்', about: 'எங்களைப் பற்றி', team: 'எங்கள் குழு', contact: 'தொடர்பு', more: 'மேலும்' },
+  te: { offerings: 'సేవలు', privateConsultation: 'వ్యక్తిగత సంప్రదింపు', darsanam: 'ఆత్మీయ దర్శనం', nagaVidya: 'నాగ విద్య', satsang: 'సత్సంగం', poojas: 'పూజలు & హోమాలు', poojaRequest: 'పూజ అభ్యర్థన', materials: 'పూజా సామగ్రి', about: 'మా గురించి', team: 'మా బృందం', contact: 'సంప్రదించండి', more: 'మరిన్ని' },
+  kn: { offerings: 'ಸೇವೆಗಳು', privateConsultation: 'ಖಾಸಗಿ ಸಮಾಲೋಚನೆ', darsanam: 'ಆತ್ಮೀಯ ದರ್ಶನಂ', nagaVidya: 'ನಾಗ ವಿದ್ಯಾ', satsang: 'ಸತ್ಸಂಗ', poojas: 'ಪೂಜೆಗಳು & ಹೋಮಗಳು', poojaRequest: 'ಪೂಜಾ ವಿನಂತಿ', materials: 'ಪೂಜಾ ಸಾಮಗ್ರಿ', about: 'ನಮ್ಮ ಬಗ್ಗೆ', team: 'ನಮ್ಮ ತಂಡ', contact: 'ಸಂಪರ್ಕಿಸಿ', more: 'ಇನ್ನಷ್ಟು' },
+  hi: { offerings: 'Offerings', privateConsultation: 'Private Consultation', darsanam: 'Athmeeya Darsanam', nagaVidya: 'Naaga Vidya', satsang: 'Satsang', poojas: 'Poojas & Homams', poojaRequest: 'Pooja Request', materials: 'Pooja Materials', about: 'About', team: 'Our Team', contact: 'Contact', more: 'More' },
 };
 
 export function tNav(locale: string): NavMessages {

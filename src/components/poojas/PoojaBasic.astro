@@ -1,0 +1,105 @@
+---
+// Page of a pooja that has no full text in src/data/poojaPages yet. Built from its name and
+// description, so edits in /admin/poojas and newly added poojas appear here by themselves.
+import Layout from '../../layouts/Layout.astro';
+import PoojaCard from './PoojaCard.astro';
+import { POOJA_GROUPS, requestUrl } from '../../data/poojas';
+import { POOJA_TEXTS } from '../../data/poojaTexts';
+import { getSessionUser } from '../../lib/supabase';
+import type { AdminPooja } from '../../lib/poojas';
+import './poojas.css';
+
+const { locale, pooja, related } = Astro.props as { locale: 'en' | 'ml'; pooja: AdminPooja; related: AdminPooja[] };
+const ml = locale === 'ml';
+const entry = POOJA_TEXTS[pooja.id];
+// Unpublished text is shown only to a signed-in admin, or on localhost.
+const show = entry && (entry.published || import.meta.env.DEV || !!(await getSessionUser(Astro.cookies)));
+const x = show ? entry[locale] : null;
+const group = POOJA_GROUPS.find((g) => g.id === pooja.group);
+const name = ml ? pooja.nameMl : pooja.nameEn;
+const desc = ml ? pooja.descMl : pooja.descEn;
+const t = ml
+  ? { site: 'നാഗ ഫൗണ്ടേഷൻ', back: 'എല്ലാ പൂജകളും ഹോമങ്ങളും', request: 'ഈ പൂജയ്ക്ക് അപേക്ഷിക്കുക', call: 'വിളിക്കുക: +91 9946373522', wa: 'വാട്സ്ആപ്പ് ചെയ്യുക',
+      how: 'എങ്ങനെ അപേക്ഷിക്കാം',
+      s1: 'അപേക്ഷ അയയ്ക്കുക', b1: 'നാഗയക്ഷി ക്ഷേത്രത്തിന്റെ അപേക്ഷാ ഫോം പൂരിപ്പിക്കുക.',
+      s2: 'ക്ഷേത്രം നിങ്ങളെ ബന്ധപ്പെടും', b2: 'പൂജയുടെ എല്ലാ വിവരങ്ങളും ക്ഷേത്രം നിങ്ങളെ അറിയിക്കും. സംശയമുണ്ടെങ്കിൽ വിളിക്കുകയോ വാട്സ്ആപ്പ് ചെയ്യുകയോ ചെയ്യാം.',
+      about: 'ഈ പൂജയെക്കുറിച്ച്', steps: 'എങ്ങനെയാണ് നടത്തുന്നത്', forWhom: 'എപ്പോഴാണ് ഇത് തിരഞ്ഞെടുക്കുന്നത്', when: 'അനുയോജ്യമായ ദിവസങ്ങൾ', dates: 'തീയതിയും സമയവും ക്ഷേത്രം നിങ്ങളെ അറിയിക്കും.', tradition: 'ഐതിഹ്യം',
+      draft: 'കരട്: പ്രസിദ്ധീകരിക്കുന്നതുവരെ ഭക്തർക്ക് ഈ വിവരണം കാണാനാവില്ല.',
+      more: 'ഈ വിഭാഗത്തിലെ മറ്റ് പൂജകൾ' }
+  : { site: 'Naaga Foundation', back: 'All poojas & homams', request: 'Request this pooja', call: 'Call: +91 9946373522', wa: 'WhatsApp us',
+      how: 'How to request',
+      s1: 'Send your request', b1: 'Fill in the Nagayakshi temple’s request form.',
+      s2: 'The temple contacts you', b2: 'The temple will give you all the details of the pooja. If you have a question first, call or send a WhatsApp message.',
+      about: 'About this pooja', steps: 'How it is done', forWhom: 'Why devotees choose it', when: 'Suitable days', dates: 'The temple will confirm the date and time with you.', tradition: 'The tradition',
+      draft: 'Draft: devotees cannot see this text until it is published.',
+      more: 'More in this group' };
+---
+
+<Layout title={`${name} | ${t.site}`} description={desc}>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" />
+  <article class="pj">
+    <header class="pj-hero">
+      <div class="pj-hero-in">
+        <a class="pj-back" href={`${ml ? '/ml' : ''}/poojas`}>← {t.back}</a>
+        <span class="pj-eyebrow">{ml ? group?.ml : group?.en}</span>
+        <h1>{name}</h1>
+        <span class="pj-alt" lang={ml ? 'en' : 'ml'}>{ml ? pooja.nameEn : pooja.nameMl}</span>
+        <p>{desc}</p>
+        <div class="pj-hero-cta"><a class="pj-btn" href={requestUrl(pooja.requestName)}>{t.request}</a></div>
+      </div>
+    </header>
+
+    {x && (
+      <Fragment>
+        {!entry.published && <div class="pj-wrap"><p class="pj-draft">{t.draft}</p></div>}
+        <div class="pj-wrap pj-detail">
+          <div class="pj-main">
+            <section>
+              <h2>{t.about}</h2>
+              {x.about.map((p) => <p>{p}</p>)}
+            </section>
+            <section>
+              <h2>{t.steps}</h2>
+              {x.steps.map((s) => <div class="pj-variant"><h3>{s.title}</h3><p>{s.body}</p></div>)}
+            </section>
+          </div>
+          <aside>
+            <h2>{t.forWhom}</h2>
+            <ul>{x.forWhom.map((i) => <li>{i}</li>)}</ul>
+            <h2>{t.when}</h2>
+            <ul>{x.when.map((i) => <li>{i}</li>)}</ul>
+            <p>{t.dates}</p>
+          </aside>
+        </div>
+        <div class="pj-band">
+          <div class="pj-wrap pj-story">
+            <span class="pj-eyebrow">{t.tradition}</span>
+            <h2>{x.story.title}</h2>
+            {x.story.body.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+      </Fragment>
+    )}
+
+    <div class="pj-wrap pj-steps">
+      <h2>{t.how}</h2>
+      <div>
+        <section><h3>{t.s1}</h3><p>{t.b1}</p></section>
+        <section><h3>{t.s2}</h3><p>{t.b2}</p></section>
+      </div>
+      <p class="pj-contact">
+        <a class="pj-btn is-line" href="tel:+919946373522">{t.call}</a>
+        <a class="pj-btn is-line" href="https://wa.me/919946373522">{t.wa}</a>
+      </p>
+    </div>
+
+    <div class="pj-wrap pj-related">
+      {related.length > 0 && (
+        <section class="pj-group">
+          <h2>{t.more}</h2>
+          <ul>{related.map((p) => <PoojaCard locale={locale} pooja={p} />)}</ul>
+        </section>
+      )}
+    </div>
+  </article>
+</Layout>

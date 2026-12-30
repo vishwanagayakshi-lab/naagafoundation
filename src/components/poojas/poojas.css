@@ -39,15 +39,19 @@ html[lang='ml'] .pj :is(h1, h2, h3) { letter-spacing: 0; }
 .pj-group { padding-top: 3.2rem; scroll-margin-top: 6.5rem; }
 .pj-group h2 { font-size: 1.5rem; line-height: 1.4; margin-bottom: 1.1rem; }
 .pj-group ul { list-style: none; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
-.pj-item { display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; padding: 1.3rem 1.4rem 1.1rem; background: var(--bg-elevated); border: 1px solid var(--border-light); border-radius: 12px; scroll-margin-top: 9rem; }
+.pj-item { position: relative; padding: 1.3rem 3.2rem 1.4rem 1.4rem; background: var(--bg-elevated); border: 1px solid var(--border-light); border-radius: 12px; scroll-margin-top: 9rem; transition: border-color 0.2s; }
 .pj-item.is-featured { background: linear-gradient(135deg, var(--jade-dark), var(--bg-panel)); border-color: var(--jade); }
+.pj-item:hover, .pj-item:focus-within { border-color: var(--jade-glow); }
 .pj-item h3 { font-size: 1.15rem; line-height: 1.4; }
+.pj-item h3 a { color: inherit; text-decoration: none; }
+.pj-item h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
+.pj-item h3 a:focus-visible { outline: none; }
+.pj-item h3 a:focus-visible::after { outline: 2px solid var(--jade-glow); outline-offset: 3px; }
 .pj-alt { display: block; color: var(--bronze-light); font-size: 0.98rem; line-height: 1.5; margin-bottom: 0.5rem; }
 .pj-item p { color: var(--text-muted); line-height: 1.6; }
-.pj-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
-.pj-links a { padding: 0.35rem 0; color: var(--text-light); text-underline-offset: 4px; text-decoration-color: var(--jade-light); }
-.pj-links a:hover { color: var(--jade-glow); }
-.pj-links .pj-request { color: var(--jade-glow); font-weight: 600; }
+.pj-go { position: absolute; top: 1.3rem; right: 1.3rem; color: var(--jade-glow); font-size: 1.15rem; line-height: 1.4; transition: transform 0.2s; }
+.pj-item:hover .pj-go { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .pj-go { transition: none; } }
 
 .pj-foot { display: grid; gap: 2rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin: 4rem 0 6rem; padding-top: 2.5rem; border-top: 1px solid var(--border-light); }
 .pj-foot h2 { font-size: 1.25rem; line-height: 1.5; margin-bottom: 0.4rem; }
@@ -81,6 +85,14 @@ html[lang='ml'] .pj :is(h1, h2, h3) { letter-spacing: 0; }
 .pj-story blockquote p::before { content: '“'; }
 .pj-story blockquote p::after { content: '”'; }
 .pj-story cite { display: block; margin-top: 0.6rem; font-size: 0.98rem; font-style: normal; color: var(--bronze-light); }
+
+.pj-hero-in > .pj-alt { font-size: 1.15rem; margin-bottom: 0.9rem; }
+.pj-hero-cta { margin-top: 1.8rem; }
+.pj-contact { margin-top: 2rem; }
+.pj-related { padding-bottom: 6rem; }
+.pj-draft { margin-top: 1.5rem; padding: 0.8rem 1.1rem; border: 1px dashed var(--bronze-light); border-radius: 9px; color: var(--bronze-light); }
+.pj-main section > p + p { margin-top: 1rem; }
+.pj-detail aside p { margin-top: 0.8rem; color: var(--text-muted); font-size: 0.98rem; }
 
 .pj-steps { padding-top: 4.5rem; }
 .pj-steps > div { display: grid; gap: 2.2rem 3.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); margin-top: 1.6rem; }

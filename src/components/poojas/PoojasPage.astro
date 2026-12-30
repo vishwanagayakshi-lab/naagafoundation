@@ -1,30 +1,25 @@
 ---
 // Shared by /poojas and /ml/poojas.
 import Layout from '../../layouts/Layout.astro';
-import { POOJA_GROUPS, requestUrl } from '../../data/poojas';
+import PoojaCard from './PoojaCard.astro';
+import { POOJA_GROUPS, requestFormUrl } from '../../data/poojas';
 import { loadPublicPoojas } from '../../lib/poojas';
-import { loadPublicPoojaLists } from '../../lib/poojaLists';
-import { getSessionUser } from '../../lib/supabase';
 import './poojas.css';
 
 const { locale } = Astro.props as { locale: 'en' | 'ml' };
 const ml = locale === 'ml';
-const base = ml ? '/ml' : '';
-// Draft lists are linked only for a signed-in admin, or while testing on localhost.
 const poojas = await loadPublicPoojas();
 const groups = POOJA_GROUPS.filter((g) => poojas.some((p) => p.group === g.id));
-const seeDrafts = import.meta.env.DEV || !!(await getSessionUser(Astro.cookies));
-const materials = new Map((await loadPublicPoojaLists(seeDrafts)).map((p) => [p.id, p]));
 const t = ml
   ? { title: 'പൂജകളും ഹോമങ്ങളും | നാഗ ഫൗണ്ടേഷൻ', eyebrow: 'ദൈവിക വഴിപാടുകൾ', h1: 'പൂജകളും ഹോമങ്ങളും',
-      sub: 'സംരക്ഷണത്തിനും ക്ഷേമത്തിനും പിതൃക്കൾക്കും വീടിനും വേണ്ടിയുള്ള പൂജകൾ. ഒരു പൂജ തിരഞ്ഞെടുത്ത് അപേക്ഷിക്കുക, ക്ഷേത്രം നിങ്ങളെ ബന്ധപ്പെടും.',
-      request: 'അപേക്ഷിക്കുക', more: 'വിശദമായി വായിക്കുക', materials: 'സാമഗ്രികളുടെ പട്ടിക', jump: 'പൂജാ വിഭാഗങ്ങൾ',
-      otherH: 'പട്ടികയിൽ ഇല്ലേ?', otherP: 'നിങ്ങൾ അന്വേഷിക്കുന്ന പൂജ ഇവിടെ ഇല്ലെങ്കിലോ ഉറപ്പില്ലെങ്കിലോ, നിങ്ങളുടെ ആവശ്യം ഫോമിൽ എഴുതുക.', otherCta: 'ആവശ്യം അറിയിക്കുക',
+      sub: 'സംരക്ഷണത്തിനും ക്ഷേമത്തിനും പിതൃക്കൾക്കും വീടിനും വേണ്ടിയുള്ള പൂജകൾ.',
+      jump: 'പൂജാ വിഭാഗങ്ങൾ',
+      otherH: 'പൂജയ്ക്ക് അപേക്ഷിക്കുക', otherP: 'നാഗയക്ഷി ക്ഷേത്രത്തിന്റെ അപേക്ഷാ ഫോമിൽ നിങ്ങളുടെ പൂജ തിരഞ്ഞെടുക്കുക. പട്ടികയിൽ ഇല്ലെങ്കിലോ ഉറപ്പില്ലെങ്കിലോ, നിങ്ങളുടെ ആവശ്യം അവിടെ എഴുതുക.', otherCta: 'അപേക്ഷാ ഫോം തുറക്കുക',
       callH: 'നേരിട്ട് ബന്ധപ്പെടാൻ താൽപ്പര്യമുണ്ടോ?', callP: 'നിങ്ങളുടെ പൂജ അപേക്ഷയ്ക്ക് ഉടൻ സഹായം ലഭിക്കാൻ ഫോണിലൂടെയോ വാട്സ്ആപ്പിലൂടെയോ ഞങ്ങളെ ബന്ധപ്പെടുക.', call: 'വിളിക്കുക: +91 9946373522', wa: 'വാട്സ്ആപ്പ് ചെയ്യുക' }
   : { title: 'Poojas & Homams | Naaga Foundation', eyebrow: 'Divine offerings', h1: 'Poojas & Homams',
-      sub: 'Poojas for protection, wellbeing, your ancestors and your home. Choose one and send a request; the temple will contact you with all the details.',
-      request: 'Request this pooja', more: 'Read more', materials: 'Materials list', jump: 'Pooja groups',
-      otherH: 'Not in the list?', otherP: 'If you cannot find the pooja you want, or are not sure, describe your request on the form.', otherCta: 'Describe your request',
+      sub: 'Poojas for protection, wellbeing, your ancestors and your home.',
+      jump: 'Pooja groups',
+      otherH: 'Request a pooja', otherP: 'Choose your pooja on the Nagayakshi temple’s request form. If it is not listed, or you are not sure, describe what you need there.', otherCta: 'Open the request form',
       callH: 'Prefer to speak to us directly?', callP: 'Reach us by phone or WhatsApp for immediate help with your pooja request.', call: 'Call: +91 9946373522', wa: 'WhatsApp us' };
 ---
 
@@ -50,20 +45,7 @@ const t = ml
         <section id={g.id} class="pj-group">
           <h2>{ml ? g.ml : g.en}</h2>
           <ul>
-            {poojas.filter((p) => p.group === g.id).map((p) => (
-              <li class:list={['pj-item', { 'is-featured': p.page }]} id={p.id}>
-                <div class="pj-item-text">
-                  <h3>{ml ? p.nameMl : p.nameEn}</h3>
-                  <span class="pj-alt" lang={ml ? 'en' : 'ml'}>{ml ? p.nameEn : p.nameMl}</span>
-                  <p>{ml ? p.descMl : p.descEn}</p>
-                </div>
-                <div class="pj-links">
-                  <a class="pj-request" href={requestUrl(p.requestName)}>{t.request}<span class="pj-sr">: {ml ? p.nameMl : p.nameEn}</span></a>
-                  {p.page && <a href={`${base}/poojas/${p.id}`}>{t.more}<span class="pj-sr">: {ml ? p.nameMl : p.nameEn}</span></a>}
-                  {materials.has(p.id) && <a href={`${base}/pooja-materials?pooja=${p.id}`}>{t.materials}{!materials.get(p.id)?.published && ` (${ml ? 'കരട്' : 'draft'})`}<span class="pj-sr">: {ml ? p.nameMl : p.nameEn}</span></a>}
-                </div>
-              </li>
-            ))}
+            {poojas.filter((p) => p.group === g.id).map((p) => <PoojaCard locale={locale} pooja={p} />)}
           </ul>
         </section>
       ))}
@@ -72,7 +54,7 @@ const t = ml
         <section>
           <h2>{t.otherH}</h2>
           <p>{t.otherP}</p>
-          <a class="pj-btn" href={requestUrl()}>{t.otherCta}</a>
+          <a class="pj-btn" href={requestFormUrl(locale)}>{t.otherCta}</a>
         </section>
         <section>
           <h2>{t.callH}</h2>

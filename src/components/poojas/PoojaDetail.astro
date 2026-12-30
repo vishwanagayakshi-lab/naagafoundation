@@ -3,8 +3,6 @@
 import Layout from '../../layouts/Layout.astro';
 import { requestUrl } from '../../data/poojas';
 import type { AdminPooja } from '../../lib/poojas';
-import { loadPublicPoojaLists } from '../../lib/poojaLists';
-import { getSessionUser } from '../../lib/supabase';
 import './poojas.css';
 
 const { locale, pooja } = Astro.props as { locale: 'en' | 'ml'; pooja: AdminPooja };
@@ -12,8 +10,6 @@ const pages = import.meta.glob<any>('../../data/poojaPages/*.json', { eager: tru
 const t = pages[`../../data/poojaPages/${pooja.id}.${locale}.json`];
 const ml = locale === 'ml';
 const base = ml ? '/ml' : '';
-const seeDrafts = import.meta.env.DEV || !!(await getSessionUser(Astro.cookies));
-const materials = (await loadPublicPoojaLists(seeDrafts)).find((p) => p.id === pooja.id);
 
 // The two texts name a few fields differently.
 const d = t.details;
@@ -41,7 +37,6 @@ const facts = [[t.hero.freqLabel, t.hero.freqValue], [t.hero.durationLabel, t.he
           {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
         <a class="pj-btn" href={requestUrl(pooja.requestName)}>{ml ? 'ഈ പൂജയ്ക്ക് അപേക്ഷിക്കുക' : 'Request this pooja'}</a>
-        {materials && <a class="pj-btn is-line" href={`${base}/pooja-materials?pooja=${pooja.id}`}>{ml ? 'സാമഗ്രികളുടെ പട്ടിക' : 'Materials list'}{!materials.published && (ml ? ' (കരട്)' : ' (draft)')}</a>}
       </div>
     </header>
 
