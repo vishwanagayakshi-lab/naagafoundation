@@ -95,7 +95,7 @@ export default function PoojaListsManager({ materials, initialLists, tableError 
     <div className="pl"><style>{CSS}</style>
       {warning}
       <div className="pl-top">
-        <p>One list for each pooja or homam. Devotees see a list only after you switch on “Show to devotees”.</p>
+        <p>One list for each pooja or homam. The lists of the original poojas are visible to devotees with a “Draft” label until you mark them as confirmed. A list you add stays hidden until you switch on “Show to devotees”.</p>
         <button type="button" className="pl-main" onClick={() => open(blank())}>New pooja list</button>
       </div>
       <ul className="pl-lists">
@@ -107,7 +107,7 @@ export default function PoojaListsManager({ materials, initialLists, tableError 
                 <strong>{p.nameEn}</strong><span lang="ml">{p.nameMl}</span>
                 <small>{p.lines.length} materials{checks > 0 && ` · ${checks} to confirm`}</small>
               </button>
-              <span className={p.published ? 'pl-tag is-on' : 'pl-tag'}>{p.published ? 'Shown to devotees' : 'Draft'}</span>
+              <span className={p.published ? 'pl-tag is-on' : 'pl-tag'}>{p.published ? 'Shown to devotees' : p.builtIn ? 'Shown as draft' : 'Hidden'}</span>
               <button type="button" onClick={() => open({ ...toDraft(p), id: null, nameEn: `${p.nameEn} (copy)`, published: false, edited: false, builtIn: false }, true)}>Copy</button>
             </li>
           );
@@ -133,14 +133,14 @@ export default function PoojaListsManager({ materials, initialLists, tableError 
           <button type="button" aria-pressed={show === 'chosen'} onClick={() => setShow('chosen')}>Chosen {chosen.length}</button>
           {checks > 0 && <button type="button" aria-pressed={show === 'check'} onClick={() => setShow('check')}>To confirm {checks}</button>}
         </div>
-        <label className="pl-pub"><input type="checkbox" checked={draft.published} onChange={(e) => change({ published: e.target.checked })} /> Show to devotees</label>
+        <label className="pl-pub"><input type="checkbox" checked={draft.published} onChange={(e) => change({ published: e.target.checked })} /> {draft.builtIn ? 'Confirmed by the temple (removes the Draft label)' : 'Show to devotees'}</label>
         {draft.id && draft.edited && <button type="button" disabled={busy} onClick={remove}>{draft.builtIn ? 'Restore original' : 'Delete'}</button>}
         <button type="button" className="pl-main" disabled={busy || !dirty} onClick={save}>{busy ? 'Saving…' : dirty ? 'Save' : 'Saved'}</button>
         {error && <p className="pl-error" role="alert">{error}</p>}
       </div>
 
       {draft.builtIn && !draft.edited && <p className="pl-warn"><strong>Starter list.</strong> The items and quantities are an example taken
-        from one filled sheet. Tick or untick items, correct the quantities and save. Switch on “Show to devotees” only after checking everything.</p>}
+        from one filled sheet. Tick or untick items, correct the quantities and save. Tick “Confirmed by the temple” only after checking everything.</p>}
       {rows.length === 0 && <p className="pl-none">Nothing to show here. Choose “All materials” to add items.</p>}
       {CATEGORIES.map((c) => {
         const own = rows.filter((m) => m.category === c.id);

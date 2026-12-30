@@ -14,7 +14,7 @@ const STORE = 'nf-pooja-materials-v1';
 
 const T = {
   en: {
-    language: 'Language', both: 'English + മലയാളം', search: 'Search in English or Malayalam', all: 'All',
+    language: 'Language', both: 'English + മലയാളം', search: 'Search in English or Malayalam', all: 'All categories', allShort: 'All', category: 'Category',
     library: 'All materials', myList: 'My list', add: 'Add to list', added: 'In my list', remove: 'Remove',
     qty: 'Quantity', unit: 'Unit', noPhoto: 'Photo coming soon', none: 'No material matches your search.',
     clearSearch: 'Clear search', where: 'Where to buy', tip: 'Buying tip', close: 'Close', details: 'Details',
@@ -26,11 +26,11 @@ const T = {
     incoming: (n: number) => `This link contains a list of ${n} items. You already have a different list on this device.`,
     useIncoming: 'Use the list from the link', keepMine: 'Keep my list',
     shareText: 'Pooja materials list', listTitle: 'Pooja Materials List', date: 'Date', tick: 'Done',
-    poojas: 'Choose your pooja', poojasSub: 'Get its full materials list, with quantities.', draft: 'Draft', draftNote: 'Example list. The items and quantities still have to be confirmed by the temple.', note: 'Note',
+    poojas: 'Choose your pooja', morePoojas: (n: number) => `View all ${n} poojas`, fewerPoojas: 'Show fewer', poojasSub: 'Get its full materials list, with quantities.', draft: 'Draft', draftNote: 'Example list. The items and quantities still have to be confirmed by the temple.', note: 'Note',
     setAside: (n: number) => `Your earlier list (${n} ${n === 1 ? 'item' : 'items'}) was set aside.`, bringBack: 'Bring it back',
   },
   ml: {
-    language: 'ഭാഷ', both: 'English + മലയാളം', search: 'മലയാളത്തിലോ ഇംഗ്ലീഷിലോ തിരയുക', all: 'എല്ലാം',
+    language: 'ഭാഷ', both: 'English + മലയാളം', search: 'മലയാളത്തിലോ ഇംഗ്ലീഷിലോ തിരയുക', all: 'എല്ലാ വിഭാഗങ്ങളും', allShort: 'എല്ലാം', category: 'വിഭാഗം',
     library: 'എല്ലാ സാമഗ്രികളും', myList: 'എന്റെ പട്ടിക', add: 'പട്ടികയിൽ ചേർക്കുക', added: 'പട്ടികയിലുണ്ട്', remove: 'ഒഴിവാക്കുക',
     qty: 'അളവ്', unit: 'യൂണിറ്റ്', noPhoto: 'ചിത്രം ഉടൻ ചേർക്കും', none: 'ഈ പേരിൽ സാമഗ്രികളൊന്നുമില്ല.',
     clearSearch: 'തിരച്ചിൽ മായ്ക്കുക', where: 'എവിടെ കിട്ടും', tip: 'വാങ്ങുമ്പോൾ ശ്രദ്ധിക്കുക', close: 'അടയ്ക്കുക', details: 'വിവരങ്ങൾ',
@@ -42,7 +42,7 @@ const T = {
     incoming: (n: number) => `ഈ ലിങ്കിൽ ${n} സാധനങ്ങളുടെ പട്ടികയുണ്ട്. ഈ ഫോണിൽ മറ്റൊരു പട്ടിക നേരത്തേയുണ്ട്.`,
     useIncoming: 'ലിങ്കിലെ പട്ടിക എടുക്കുക', keepMine: 'എന്റെ പട്ടിക മതി',
     shareText: 'പൂജാ സാമഗ്രികളുടെ പട്ടിക', listTitle: 'പൂജാ സാമഗ്രികളുടെ പട്ടിക', date: 'തീയതി', tick: 'ശരി',
-    poojas: 'പൂജ തിരഞ്ഞെടുക്കുക', poojasSub: 'അളവുകൾ സഹിതം മുഴുവൻ സാമഗ്രികളുടെ പട്ടിക കിട്ടും.', draft: 'കരട്', draftNote: 'മാതൃകാ പട്ടിക. സാധനങ്ങളും അളവുകളും ക്ഷേത്രം ഇനിയും ഉറപ്പാക്കാനുണ്ട്.', note: 'കുറിപ്പ്',
+    poojas: 'പൂജ തിരഞ്ഞെടുക്കുക', morePoojas: (n: number) => `എല്ലാ ${n} പൂജകളും കാണുക`, fewerPoojas: 'ചുരുക്കി കാണിക്കുക', poojasSub: 'അളവുകൾ സഹിതം മുഴുവൻ സാമഗ്രികളുടെ പട്ടിക കിട്ടും.', draft: 'കരട്', draftNote: 'മാതൃകാ പട്ടിക. സാധനങ്ങളും അളവുകളും ക്ഷേത്രം ഇനിയും ഉറപ്പാക്കാനുണ്ട്.', note: 'കുറിപ്പ്',
     setAside: (n: number) => `നിങ്ങളുടെ മുൻപത്തെ പട്ടിക (${n} സാധനങ്ങൾ) മാറ്റിവെച്ചിട്ടുണ്ട്.`, bringBack: 'അത് തിരികെ എടുക്കുക',
   },
 };
@@ -69,6 +69,7 @@ export default function MaterialsLibrary({ items, poojas, categories, locale }: 
   const [mode, setMode] = useState<Mode>('both');
   const [view, setView] = useState<'library' | 'list'>('library');
   const [query, setQuery] = useState('');
+  const [allPoojas, setAllPoojas] = useState(false);
   const [cat, setCat] = useState('all');
   const [list, setList] = useState<List>({});
   const [incoming, setIncoming] = useState<Incoming | null>(null);
@@ -263,14 +264,20 @@ export default function MaterialsLibrary({ items, poojas, categories, locale }: 
           </div>
         </div>
         {view === 'library' && (
-          <div className="pm-bar-row">
+          <div className="pm-bar-row pm-find">
             <input className="pm-search" type="search" value={query} placeholder={t.search} aria-label={t.search}
               onChange={(e) => setQuery(e.target.value)} />
+            {/* Phones choose the category here; larger screens use the buttons below. */}
+            <select className="pm-select" value={cat} aria-label={t.category}
+              onChange={(e) => { setCat(e.target.value as typeof cat); if (top.current && top.current.getBoundingClientRect().top < 0) top.current.scrollIntoView(); }}>
+              <option value="all">{t.all}</option>
+              {categories.map((c) => <option key={c.id} value={c.id}>{catName(c)}</option>)}
+            </select>
           </div>
         )}
         {view === 'library' && (
           <div className="pm-chips" onClick={(e) => (e.target as HTMLElement).closest('button')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })}>
-            <button type="button" aria-pressed={cat === 'all'} onClick={() => setCat('all')}>{t.all}</button>
+            <button type="button" aria-pressed={cat === 'all'} onClick={() => setCat('all')}>{t.allShort}</button>
             {categories.map((c) => (
               <button key={c.id} type="button" aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>
                 {catName(c)}
@@ -295,7 +302,8 @@ export default function MaterialsLibrary({ items, poojas, categories, locale }: 
           {poojas.length > 0 && !q && cat === 'all' && (
             <section className="pm-poojas">
               <h2>{t.poojas}<span>{t.poojasSub}</span></h2>
-              <ul>
+              {/* Phones show the first six until the button is pressed (materials.css). */}
+              <ul className={allPoojas ? 'is-all' : undefined}>
                 {poojas.map((p) => (
                   <li key={p.id}>
                     <button type="button" className="pm-pooja" onClick={() => choose(p)}>
@@ -306,6 +314,12 @@ export default function MaterialsLibrary({ items, poojas, categories, locale }: 
                   </li>
                 ))}
               </ul>
+              {poojas.length > 6 && (
+                <button type="button" className="pm-btn pm-more" aria-expanded={allPoojas} onClick={(e) => {
+                  setAllPoojas(!allPoojas);
+                  if (allPoojas) e.currentTarget.closest('section')?.scrollIntoView();
+                }}>{allPoojas ? t.fewerPoojas : t.morePoojas(poojas.length)}</button>
+              )}
             </section>
           )}
           {shown.length === 0 && (

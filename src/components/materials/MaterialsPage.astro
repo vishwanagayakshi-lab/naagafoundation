@@ -9,7 +9,7 @@ import { CATEGORIES } from '../../data/poojaMaterials';
 import './materials.css';
 
 const { locale } = Astro.props as { locale: 'en' | 'ml' };
-// Draft lists are visible only to a signed-in admin, or while testing on localhost.
+// Unpublished lists added in admin are visible only to a signed-in admin, or while testing on localhost.
 const seeDrafts = import.meta.env.DEV || !!(await getSessionUser(Astro.cookies));
 const [items, poojas] = await Promise.all([loadPublicMaterials(), loadPublicPoojaLists(seeDrafts)]);
 const t = locale === 'ml'

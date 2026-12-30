@@ -41,6 +41,14 @@ html[lang='ml'] .pm-hero .eyebrow { font-family: 'Noto Sans Malayalam', sans-ser
 }
 .pm-chips button:hover { border-color: var(--jade-light); color: var(--text-light); }
 .pm-chips button[aria-pressed='true'] { background: var(--text-light); border-color: var(--text-light); color: var(--bg-base); }
+/* A dropdown replaces the category buttons on phones only. */
+.pm-find { flex-wrap: nowrap; }
+.pm-find .pm-search { flex: 1; min-width: 0; }
+.pm-select {
+  min-width: 0; padding: 0.7rem 0.8rem; font-size: 1rem; color: var(--text-light); cursor: pointer; text-overflow: ellipsis;
+  background: var(--bg-elevated); border: 1px solid var(--border-light); border-radius: 10px;
+}
+.pm-select:hover { border-color: var(--jade-light); }
 
 /* ── Buttons ── */
 .pm-btn {
@@ -95,6 +103,7 @@ html[lang='ml'] .pm-hero .eyebrow { font-family: 'Noto Sans Malayalam', sans-ser
 }
 
 /* ── Pooja lists ── */
+@media (min-width: 761px) { .pm-select, .pm-more { display: none; } }
 .pm-poojas ul { list-style: none; display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .pm-pooja { width: 100%; height: 100%; padding: 1rem 1.2rem; text-align: left; cursor: pointer; color: var(--text-light); background: linear-gradient(135deg, var(--jade-dark), var(--bg-panel)); border: 1px solid var(--jade); border-radius: 12px; }
 .pm-pooja:hover { border-color: var(--jade-glow); }
@@ -151,8 +160,16 @@ html[lang='ml'] .pm-hero .eyebrow { font-family: 'Noto Sans Malayalam', sans-ser
 @media (max-width: 760px) {
   .pm { padding: 6rem 1rem 6rem; }
   .pm-bar { margin: 0 -1rem; padding: 0.6rem 1rem; top: 62px; gap: 0.55rem; }
-  /* One swipeable row on phones; the chosen category is scrolled fully into view. */
-  .pm-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pm-bar { grid-template-columns: minmax(0, 1fr); }
+  .pm-chips { display: none; }
+  .pm-find { gap: 0.5rem; }
+  .pm-search::placeholder { text-overflow: ellipsis; }
+  .pm-find .pm-search, .pm-find .pm-select { flex: 1 1 0; }
+  .pm-poojas { scroll-margin-top: 15rem; }
+  .pm-poojas ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .pm-poojas ul:not(.is-all) li:nth-child(n + 7) { display: none; }
+  .pm-pooja { padding: 0.8rem 0.85rem; }
+  .pm-more { width: 100%; margin-top: 0.8rem; }
   .pm-tabs, .pm-lang { width: 100%; }
   .pm-tabs button, .pm-lang button { flex: 1; padding: 0.4rem 0.4rem; font-size: 0.88rem; }
   .pm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }

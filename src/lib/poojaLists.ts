@@ -27,10 +27,14 @@ export async function loadPoojaLists(): Promise<{ lists: AdminPoojaList[]; error
   return { lists: [...base.values()].sort((a, b) => a.nameEn.localeCompare(b.nameEn)), error: null };
 }
 
-/** Lists for the devotee page. Internal notes stay on the server; drafts only when asked for. */
+/**
+ * Lists for the devotee page. The built-in poojas' lists always show, marked as drafts until
+ * confirmed; other unpublished lists only when asked for. Internal notes stay on the server.
+ */
 export async function loadPublicPoojaLists(includeDrafts: boolean): Promise<PublicPoojaList[]> {
-  const { lists } = await loadPoojaLists();
-  return lists.filter((p) => p.lines.length && (p.published || includeDrafts)).map(({ id, nameEn, nameMl, published, lines }) => ({
+  const [{ lists }, { poojas }] = await Promise.all([loadPoojaLists(), loadPoojas()]);
+  const hidden = new Set(poojas.filter((p) => !p.visible).map((p) => p.id));
+  return lists.filter((p) => p.lines.length && !hidden.has(p.id) && (p.published || p.builtIn || includeDrafts)).map(({ id, nameEn, nameMl, published, lines }) => ({
     id, nameEn, nameMl, published,
     lines: lines.map(({ m, qty, unit, noteEn, noteMl }) => ({ m, qty, unit, noteEn, noteMl })),
   }));
