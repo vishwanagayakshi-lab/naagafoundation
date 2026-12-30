@@ -1,0 +1,12 @@
+---
+export const prerender = false;
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import MaterialsManager from '@/components/admin/MaterialsManager';
+import { loadMaterials } from '@/lib/materials';
+
+const { items, error } = await loadMaterials();
+---
+
+<AdminLayout title="Pooja Materials">
+  <MaterialsManager client:load initialItems={items} tableError={error} />
+</AdminLayout>

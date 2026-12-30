@@ -1,0 +1,71 @@
+{
+  "hero": {
+    "badge": "Supreme Ritual",
+    "title": "Shaiva Vaishnava Shaktheya Homam",
+    "tagline": "A grand fire ritual uniting the three great traditions of Hinduism — Shaivism, Vaishnavism, and Shaktism — acknowledging them as different facets of a single supreme reality",
+    "freqLabel": "Frequency",
+    "freqValue": "Annual / Special Occasions",
+    "durationLabel": "Duration",
+    "durationValue": "Full Day Ritual",
+    "ctaEnquire": "Enquire",
+    "ctaLearnMore": "Learn More",
+    "priceLabel": "Amount",
+    "priceValue": "On Request"
+  },
+  "details": {
+    "heading": "What is Shaiva Vaishnava Shaktheya Homam?",
+    "introText": "The Shaiva Vaishnava Shaktheya Homam is a holistic fire ritual that brings together the three primary paths of Hinduism — Shaivism, Vaishnavism, and Shaktism — in a single, unified ceremony. It recognises Sadashiva (Shiva), Maha Vishnu, and Devi (Sakthi) not as separate deities but as different facets of one supreme reality. Performed for collective welfare and personal transformation, it combines three principal homams: Mahaganapathi Homam, Maha Rudra Homa, and Lalitha Parameswari Homa.",
+    "coreHeading": "The Three Core Homams",
+    "coreBody": "Each homam within this combined ritual addresses a specific divine principle. Together they create an unbroken chain of sacred fire — opening with obstacle removal, moving through purification, and culminating in the invocation of cosmic maternal energy — to bring complete divine grace to the devotee.",
+    "purposeLabel": "Purpose",
+    "traditionLabel": "Tradition",
+    "variants": [
+      { "title": "1. Mahaganapathi Homam", "purpose": "Removing obstacles and invoking auspicious beginnings", "tradition": "Performed at the outset of all major rituals; Lord Ganapati is propitiated first to ensure the entire ceremony proceeds without interruption or impediment" },
+      { "title": "2. Maha Rudra Homa", "purpose": "Purification, spiritual liberation, and Shiva's transformative grace", "tradition": "Shaiva path; invokes Sadashiva through Sri Rudram, Namakam-Chamakam, and Maha Mrityunjaya japa for the removal of karmic afflictions and all doshas" },
+      { "title": "3. Lalitha Parameswari Homa", "purpose": "Invoking cosmic mother power, Sakthi's dynamic energy for manifestation", "tradition": "Shakta path; worships Devi as Lalitha Tripura Sundari through Lalitha Sahasranama and Durga Saptashati for courage, victory, prosperity, and cosmic balance" }
+    ]
+  },
+  "sidebar": {
+    "quickFactsHeading": "Quick Facts",
+    "quickFacts": [
+      "Unites Shaivism, Vaishnavism & Shaktism",
+      "Three homams in one ceremony",
+      "Performed for collective welfare",
+      "Requires experienced Vedic priests",
+      "Performed on major auspicious occasions"
+    ],
+    "bestForHeading": "Best For",
+    "bestFor": [
+      "Complete life transformation",
+      "Severe planetary afflictions",
+      "Major business ventures",
+      "Marriage & family harmony",
+      "Health crises & recovery",
+      "Spiritual advancement",
+      "Cosmic balance & welfare"
+    ]
+  },
+  "tradition": {
+    "label": "Vedic Foundations",
+    "heading": "The Philosophy of Unified Worship",
+    "imageAlt": "Shaiva Vaishnava Shaktheya Homam ritual",
+    "storyHeading": "Three Paths, One Supreme Reality",
+    "storyBody1": "The deepest teaching behind this homam is that Shaivism, Vaishnavism, and Shaktism are not competing traditions but three roads leading to the same summit. Sadashiva represents the unchanging transcendent absolute; Maha Vishnu embodies the sustaining, preserving principle that upholds dharma; and Devi Sakthi is the living dynamic energy through which all creation moves. None is higher or lower — they are inseparable aspects of a single, ultimate reality.",
+    "storyBody2": "By performing all three homams together, the ritual dismantles the boundaries between traditions. Devotees of any sampradaya find their chosen deity honoured within the ceremony, making this one of the most inclusive and universally beneficial fire rituals in the Vedic tradition. It is performed primarily for collective welfare — the well-being of families, communities, and the world at large.",
+    "quote": "He who sees Shiva in Vishnu, Vishnu in Shakti, and Shakti in Shiva — such a devotee alone transcends the cycle of birth and death. For the wise know that the three are but one supreme reality.",
+    "quoteAttribution": "— Skanda Purana, Teachings on Divine Unity",
+    "structureHeading": "The Complete Ritual Structure",
+    "structureSteps": [
+      { "title": "Opening: Mahaganapathi Homam", "body": "The ceremony begins with the Mahaganapathi Homam to invoke Lord Ganapati's blessings and clear all obstacles before the principal rituals commence. The sacred fire is established with proper Vedic rites, and Navagraha puja is performed to harmonise planetary energies for all participants." },
+      { "title": "Central Phase: Maha Rudra Homa", "body": "The Shaiva tradition is honoured through the Maha Rudra Homa — one of the most powerful purificatory rituals in the Vedic canon. Sri Rudram, Namakam and Chamakam are chanted continuously as sacred offerings of ghee, sesame, and medicinal herbs are made into the fire. This phase invokes Sadashiva's transformative grace for the removal of karmic bondages and all forms of dosha." },
+      { "title": "Culmination: Lalitha Parameswari Homa", "body": "The ceremony reaches its height with the Lalitha Parameswari Homa, invoking Devi as Lalitha Tripura Sundari — the cosmic mother who is the source of all power and manifestation. Lalitha Sahasranama and Durga Saptashati are recited as offerings are made for prosperity, victory, courage, and cosmic balance. Final aarti honours all three divine aspects simultaneously, and prasadam is distributed for collective blessings." }
+    ]
+  },
+  "booking": {
+    "heading": "Enquire About Shaiva Vaishnava Shaktheya Homam",
+    "body1": "Performed on auspicious occasions for complete divine transformation",
+    "body2": "Requires advance planning for proper ritual preparation",
+    "ctaEnquire": "Enquire Now",
+    "ctaCall": "Call: +91 9946373522"
+  }
+}

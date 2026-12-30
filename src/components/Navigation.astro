@@ -11,6 +11,11 @@ const strippedPath = Astro.url.pathname.replace(new RegExp(`^/(${localePrefixPat
 const pagePath = strippedPath === '/' ? '' : strippedPath.replace(/^\//, '');
 
 const href = (path: string) => getRelativeLocaleUrl(locale, path);
+// Only English and Malayalam versions exist; other languages open the English page.
+const materialsHref = locale === 'ml' ? '/ml/pooja-materials' : '/pooja-materials';
+const poojasHref = locale === 'ml' ? '/ml/poojas' : '/poojas';
+// Offer only the languages a page exists in.
+const pageLocales = /^pooja(s|-materials)(\/|$)/.test(pagePath) ? LOCALES.filter((l) => l === 'en' || l === 'ml') : LOCALES;
 const homeHref = getRelativeLocaleUrl(locale, '');
 ---
 
@@ -27,6 +32,8 @@ const homeHref = getRelativeLocaleUrl(locale, '');
         <ul class="dropdown-menu">
           <li><a href={href('private-consultation')}>{t.privateConsultation}</a></li>
           <li><a href={href('satsang')}>{t.satsang}</a></li>
+          <li><a href={poojasHref}>{t.poojas}</a></li>
+          <li><a href={materialsHref}>{t.materials}</a></li>
         </ul>
       </li>
       <li><a href={href('naaga-vidya')}>{t.nagaVidya}</a></li>
@@ -41,7 +48,7 @@ const homeHref = getRelativeLocaleUrl(locale, '');
       <li class="nav-dropdown lang-dropdown">
         <a href={getRelativeLocaleUrl(locale, pagePath)} class="dropdown-toggle lang-toggle">{LABELS[locale]} <span class="dropdown-arrow">&#9662;</span></a>
         <ul class="dropdown-menu">
-          {LOCALES.map((loc) => (
+          {pageLocales.map((loc) => (
             <li><a href={getRelativeLocaleUrl(loc, pagePath)} aria-current={loc === locale ? 'true' : undefined}>{LABELS[loc]}</a></li>
           ))}
         </ul>
@@ -60,12 +67,14 @@ const homeHref = getRelativeLocaleUrl(locale, '');
       <li><a href={href('private-consultation')}>{t.privateConsultation}</a></li>
       <li><a href={href('naaga-vidya')}>{t.nagaVidya}</a></li>
       <li><a href={href('satsang')}>{t.satsang}</a></li>
+      <li><a href={poojasHref}>{t.poojas}</a></li>
+      <li><a href={materialsHref}>{t.materials}</a></li>
       <li><a href={href('about')}>{t.about}</a></li>
       <li><a href={href('team')}>{t.team}</a></li>
       <li><a href={href('contact')}>{t.contact}</a></li>
     </ul>
     <div class="mobile-lang-switch">
-      {LOCALES.map((loc) => (
+      {pageLocales.map((loc) => (
         <a
           href={getRelativeLocaleUrl(loc, pagePath)}
           class:list={['mobile-lang-link', { active: loc === locale }]}

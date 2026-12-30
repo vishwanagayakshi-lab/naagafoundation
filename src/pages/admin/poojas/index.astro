@@ -1,0 +1,13 @@
+---
+export const prerender = false;
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import PoojasManager from '@/components/admin/PoojasManager';
+import { loadPoojas } from '@/lib/poojas';
+import { POOJA_GROUPS } from '@/data/poojas';
+
+const { poojas, error } = await loadPoojas();
+---
+
+<AdminLayout title="Poojas & Homams">
+  <PoojasManager client:load initial={poojas} groups={POOJA_GROUPS} tableError={error} />
+</AdminLayout>

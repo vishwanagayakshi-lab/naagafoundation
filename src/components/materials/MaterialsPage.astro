@@ -1,0 +1,32 @@
+---
+// Shared by /pooja-materials and /ml/pooja-materials.
+import Layout from '../../layouts/Layout.astro';
+import MaterialsLibrary from './MaterialsLibrary';
+import { loadPublicMaterials } from '../../lib/materials';
+import { loadPublicPoojaLists } from '../../lib/poojaLists';
+import { getSessionUser } from '../../lib/supabase';
+import { CATEGORIES } from '../../data/poojaMaterials';
+import './materials.css';
+
+const { locale } = Astro.props as { locale: 'en' | 'ml' };
+// Draft lists are visible only to a signed-in admin, or while testing on localhost.
+const seeDrafts = import.meta.env.DEV || !!(await getSessionUser(Astro.cookies));
+const [items, poojas] = await Promise.all([loadPublicMaterials(), loadPublicPoojaLists(seeDrafts)]);
+const t = locale === 'ml'
+  ? { title: 'പൂജാ സാമഗ്രികൾ | നാഗ ഫൗണ്ടേഷൻ', eyebrow: 'പൂജയ്ക്കും ഹോമത്തിനും', h1: 'പൂജാ സാമഗ്രികൾ',
+      sub: 'ചിത്രം നോക്കി സാധനം തിരിച്ചറിയുക, ആവശ്യമുള്ളവ തിരഞ്ഞെടുക്കുക, പട്ടിക പ്രിന്റ് ചെയ്യുകയോ പങ്കിടുകയോ ചെയ്യുക.' }
+  : { title: 'Pooja Materials | Naaga Foundation', eyebrow: 'For poojas & homams', h1: 'Pooja Materials',
+      sub: 'See what each item looks like, choose the ones you need, then print or share your list.' };
+---
+
+<Layout title={t.title} description={t.sub}>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" />
+  <div class="pm">
+    <header class="pm-hero">
+      <span class="eyebrow">{t.eyebrow}</span>
+      <h1>{t.h1}</h1>
+      <p>{t.sub}</p>
+    </header>
+    <MaterialsLibrary client:load items={items} poojas={poojas} categories={CATEGORIES} locale={locale} />
+  </div>
+</Layout>

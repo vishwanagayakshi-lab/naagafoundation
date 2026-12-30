@@ -1,0 +1,10 @@
+---
+export const prerender = false;
+import PoojaDetail from '../../../components/poojas/PoojaDetail.astro';
+import { loadPublicPoojas } from '../../../lib/poojas';
+
+const pooja = (await loadPublicPoojas()).find((p) => p.page && p.id === Astro.params.id);
+if (!pooja) return new Response('Not found', { status: 404 });
+---
+
+<PoojaDetail locale="ml" pooja={pooja} />

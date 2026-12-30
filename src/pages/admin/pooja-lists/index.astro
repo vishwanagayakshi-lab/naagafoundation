@@ -1,0 +1,13 @@
+---
+export const prerender = false;
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import PoojaListsManager from '@/components/admin/PoojaListsManager';
+import { loadMaterials } from '@/lib/materials';
+import { loadPoojaLists } from '@/lib/poojaLists';
+
+const [{ items }, { lists, error }] = await Promise.all([loadMaterials(), loadPoojaLists()]);
+---
+
+<AdminLayout title="Pooja Lists">
+  <PoojaListsManager client:load materials={items} initialLists={lists} tableError={error} />
+</AdminLayout>

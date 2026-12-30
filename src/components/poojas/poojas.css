@@ -1,0 +1,94 @@
+/* Poojas & Homams: /poojas, /poojas/{id} and the Malayalam versions */
+.pj { font-family: 'Jost', 'Noto Sans Malayalam', sans-serif; }
+.pj h1, .pj h2, .pj h3 { font-family: 'Cinzel', 'Noto Sans Malayalam', serif; }
+html[lang='ml'] .pj :is(h1, h2, h3) { letter-spacing: 0; }
+.pj :focus-visible { outline: 2px solid var(--jade-glow); outline-offset: 3px; }
+.pj-wrap { max-width: 1160px; margin: 0 auto; padding: 0 1.25rem; }
+.pj-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── Hero ── */
+.pj-hero {
+  padding: 9rem 1.25rem 4rem;
+  background: linear-gradient(90deg, rgba(10, 15, 12, 0.94) 25%, rgba(10, 15, 12, 0.55)), linear-gradient(0deg, var(--bg-base), transparent 45%), url('/images/naaga-ritual-courtyard.jpg') center 60% / cover;
+}
+.pj-hero-in { max-width: 1120px; margin: 0 auto; }
+.pj-hero-in > p { max-width: 38rem; font-size: 1.12rem; }
+.pj h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.25; margin-bottom: 0.9rem; max-width: 20ch; }
+.pj-eyebrow { display: block; color: var(--bronze-light); font-weight: 500; margin-bottom: 0.4rem; }
+.pj-back { display: inline-block; margin-bottom: 1.6rem; color: var(--jade-glow); text-decoration: none; }
+.pj-back:hover { text-decoration: underline; }
+.pj-facts { display: flex; flex-wrap: wrap; gap: 1rem 2.6rem; margin: 1.8rem 0 2rem; }
+.pj-facts dt { font-size: 0.92rem; color: var(--text-muted); }
+.pj-facts dd { font-weight: 600; font-size: 1.08rem; }
+
+.pj-btn {
+  display: inline-block; margin: 0 0.6rem 0.6rem 0; padding: 0.75rem 1.4rem; border-radius: 9px; text-decoration: none; font-weight: 600; line-height: 1.4;
+  background: var(--bronze-light); border: 1px solid var(--bronze-light); color: var(--bg-base);
+}
+.pj-btn:hover { background: #efc67c; }
+.pj-btn.is-line { background: rgba(10, 15, 12, 0.5); border-color: var(--jade); color: var(--text-light); }
+.pj-btn.is-line:hover { border-color: var(--jade-glow); }
+
+/* ── Group links ── */
+.pj-jump { position: sticky; top: 66px; z-index: 20; background: var(--bg-base); border-bottom: 1px solid var(--border-light); }
+.pj-jump ul { list-style: none; display: flex; gap: 0.4rem 1.8rem; max-width: 1160px; margin: 0 auto; padding: 0 1.25rem; overflow-x: auto; scrollbar-width: none; }
+.pj-jump a { display: block; padding: 0.9rem 0; white-space: nowrap; color: var(--text-muted); text-decoration: none; }
+.pj-jump a:hover { color: var(--jade-glow); }
+
+/* ── Pooja cards ── */
+.pj-group { padding-top: 3.2rem; scroll-margin-top: 6.5rem; }
+.pj-group h2 { font-size: 1.5rem; line-height: 1.4; margin-bottom: 1.1rem; }
+.pj-group ul { list-style: none; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+.pj-item { display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; padding: 1.3rem 1.4rem 1.1rem; background: var(--bg-elevated); border: 1px solid var(--border-light); border-radius: 12px; scroll-margin-top: 9rem; }
+.pj-item.is-featured { background: linear-gradient(135deg, var(--jade-dark), var(--bg-panel)); border-color: var(--jade); }
+.pj-item h3 { font-size: 1.15rem; line-height: 1.4; }
+.pj-alt { display: block; color: var(--bronze-light); font-size: 0.98rem; line-height: 1.5; margin-bottom: 0.5rem; }
+.pj-item p { color: var(--text-muted); line-height: 1.6; }
+.pj-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+.pj-links a { padding: 0.35rem 0; color: var(--text-light); text-underline-offset: 4px; text-decoration-color: var(--jade-light); }
+.pj-links a:hover { color: var(--jade-glow); }
+.pj-links .pj-request { color: var(--jade-glow); font-weight: 600; }
+
+.pj-foot { display: grid; gap: 2rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin: 4rem 0 6rem; padding-top: 2.5rem; border-top: 1px solid var(--border-light); }
+.pj-foot h2 { font-size: 1.25rem; line-height: 1.5; margin-bottom: 0.4rem; }
+.pj-foot p { color: var(--text-muted); margin-bottom: 1.2rem; }
+
+/* ── Full page ── */
+.pj-detail { display: grid; gap: 3rem 4rem; padding-top: 3rem; padding-bottom: 5rem; }
+.pj-detail h2, .pj-story h2, .pj-steps h2, .pj-close h2 { font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.4; margin-bottom: 0.9rem; }
+.pj-main { max-width: 44rem; }
+.pj-main section + section { margin-top: 2.8rem; }
+.pj-variant { padding: 1.3rem 0; border-top: 1px solid var(--border-light); }
+.pj-variant:first-of-type { margin-top: 1.6rem; }
+.pj-variant h3 { font-size: 1.1rem; color: var(--bronze-light); margin-bottom: 0.5rem; }
+.pj-variant dl div { margin-top: 0.4rem; }
+.pj-variant dt { display: inline; font-weight: 600; }
+.pj-variant dt::after { content: ': '; }
+.pj-variant dd { display: inline; color: var(--text-muted); }
+.pj-detail aside { align-self: start; padding: 1.6rem 1.7rem; background: var(--bg-elevated); border: 1px solid var(--border-light); border-radius: 12px; }
+.pj-detail aside h2 { font-size: 1.12rem; margin-bottom: 0.6rem; }
+.pj-detail aside ul { padding-left: 1.1rem; color: var(--text-muted); list-style: disc; }
+.pj-detail aside li { padding: 0.2rem 0; }
+.pj-detail aside li::marker { color: var(--jade-light); }
+.pj-detail aside ul + h2 { margin-top: 1.6rem; }
+@media (min-width: 900px) { .pj-detail { grid-template-columns: minmax(0, 1fr) 310px; } }
+
+.pj-band { background: var(--bg-alt); padding: 4.5rem 0; }
+.pj-story > * { max-width: 46rem; }
+.pj-story h3 { font-size: 1.2rem; line-height: 1.5; color: var(--bronze-light); margin: 0.4rem 0 0.8rem; }
+.pj-story > p + p { margin-top: 1rem; }
+.pj-story blockquote { margin-top: 2.2rem; font-size: 1.15rem; line-height: 1.75; color: var(--text-light); }
+.pj-story blockquote p::before { content: '“'; }
+.pj-story blockquote p::after { content: '”'; }
+.pj-story cite { display: block; margin-top: 0.6rem; font-size: 0.98rem; font-style: normal; color: var(--bronze-light); }
+
+.pj-steps { padding-top: 4.5rem; }
+.pj-steps > div { display: grid; gap: 2.2rem 3.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); margin-top: 1.6rem; }
+.pj-steps h3 { font-size: 1.1rem; line-height: 1.5; margin-bottom: 0.4rem; }
+.pj-steps p, .pj-main p, .pj-story > p { color: var(--text-muted); }
+.pj-close { margin: 4.5rem 0 6rem; padding: 2.4rem 1.6rem; background: linear-gradient(135deg, var(--jade-dark), var(--bg-panel)); border-radius: 14px; }
+.pj-close p { margin-bottom: 1.4rem; }
+
+@media (max-width: 640px) {
+  .pj-hero { padding: 7rem 1.25rem 2.8rem; background: linear-gradient(0deg, var(--bg-base), rgba(10, 15, 12, 0.78) 60%), url('/images/naaga-ritual-courtyard.jpg') 62% center / cover; }
+}

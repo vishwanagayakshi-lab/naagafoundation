@@ -1,0 +1,101 @@
+---
+// Full page of one pooja: /poojas/{id} and /ml/poojas/{id}.
+import Layout from '../../layouts/Layout.astro';
+import { requestUrl } from '../../data/poojas';
+import type { AdminPooja } from '../../lib/poojas';
+import { loadPublicPoojaLists } from '../../lib/poojaLists';
+import { getSessionUser } from '../../lib/supabase';
+import './poojas.css';
+
+const { locale, pooja } = Astro.props as { locale: 'en' | 'ml'; pooja: AdminPooja };
+const pages = import.meta.glob<any>('../../data/poojaPages/*.json', { eager: true, import: 'default' });
+const t = pages[`../../data/poojaPages/${pooja.id}.${locale}.json`];
+const ml = locale === 'ml';
+const base = ml ? '/ml' : '';
+const seeDrafts = import.meta.env.DEV || !!(await getSessionUser(Astro.cookies));
+const materials = (await loadPublicPoojaLists(seeDrafts)).find((p) => p.id === pooja.id);
+
+// The two texts name a few fields differently.
+const d = t.details;
+const partsHeading = d.weaponsHeading ?? d.coreHeading;
+const partsBody = d.weaponsBody ?? d.coreBody;
+const variants = d.variants.map((v: any) => ({
+  title: v.title,
+  rows: v.for ? [[d.forLabel, v.for], [d.includesLabel, v.includes]] : [[d.purposeLabel, v.purpose], [d.traditionLabel, v.tradition]],
+}));
+const stepsHeading = t.tradition.variantsHeading ?? t.tradition.structureHeading;
+const steps = t.tradition.variantDetails ?? t.tradition.structureSteps;
+const facts = [[t.hero.freqLabel, t.hero.freqValue], [t.hero.durationLabel, t.hero.durationValue], [t.hero.priceLabel, t.hero.priceValue]];
+---
+
+<Layout title={`${t.hero.title} | Naaga Foundation`} description={t.hero.tagline}>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" />
+  <article class="pj">
+    <header class="pj-hero">
+      <div class="pj-hero-in">
+        <a class="pj-back" href={`${base}/poojas`}>← {ml ? 'എല്ലാ പൂജകളും ഹോമങ്ങളും' : 'All poojas & homams'}</a>
+        <span class="pj-eyebrow">{t.hero.badge}</span>
+        <h1>{t.hero.title}</h1>
+        <p>{t.hero.tagline}</p>
+        <dl class="pj-facts">
+          {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <a class="pj-btn" href={requestUrl(pooja.requestName)}>{ml ? 'ഈ പൂജയ്ക്ക് അപേക്ഷിക്കുക' : 'Request this pooja'}</a>
+        {materials && <a class="pj-btn is-line" href={`${base}/pooja-materials?pooja=${pooja.id}`}>{ml ? 'സാമഗ്രികളുടെ പട്ടിക' : 'Materials list'}{!materials.published && (ml ? ' (കരട്)' : ' (draft)')}</a>}
+      </div>
+    </header>
+
+    <div class="pj-wrap pj-detail">
+      <div class="pj-main">
+        <section>
+          <h2>{d.heading}</h2>
+          <p>{d.introText}</p>
+        </section>
+        <section>
+          <h2>{partsHeading}</h2>
+          <p>{partsBody}</p>
+          {variants.map((v: any) => (
+            <div class="pj-variant">
+              <h3>{v.title}</h3>
+              <dl>{v.rows.map(([k, x]: string[]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
+            </div>
+          ))}
+        </section>
+      </div>
+      <aside>
+        <h2>{t.sidebar.quickFactsHeading}</h2>
+        <ul>{t.sidebar.quickFacts.map((x: string) => <li>{x}</li>)}</ul>
+        <h2>{t.sidebar.bestForHeading}</h2>
+        <ul>{t.sidebar.bestFor.map((x: string) => <li>{x}</li>)}</ul>
+      </aside>
+    </div>
+
+    <div class="pj-band">
+      <div class="pj-wrap pj-story">
+        <span class="pj-eyebrow">{t.tradition.label}</span>
+        <h2>{t.tradition.heading}</h2>
+        <h3>{t.tradition.storyHeading}</h3>
+        <p>{t.tradition.storyBody1}</p>
+        <p>{t.tradition.storyBody2}</p>
+        <blockquote>
+          <p>{t.tradition.quote}</p>
+          <cite>{t.tradition.quoteAttribution}</cite>
+        </blockquote>
+      </div>
+    </div>
+
+    <div class="pj-wrap pj-steps">
+      <h2>{stepsHeading}</h2>
+      <div>{steps.map((s: any) => <section><h3>{s.title}</h3><p>{s.body}</p></section>)}</div>
+    </div>
+
+    <div class="pj-wrap">
+      <section class="pj-close">
+        <h2>{t.booking.heading}</h2>
+        <p>{t.booking.body1}<br />{t.booking.body2}</p>
+        <a class="pj-btn" href={requestUrl(pooja.requestName)}>{t.booking.ctaEnquire}</a>
+        <a class="pj-btn is-line" href="tel:+919946373522">{t.booking.ctaCall}</a>
+      </section>
+    </div>
+  </article>
+</Layout>
